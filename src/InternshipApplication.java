@@ -2,6 +2,7 @@ package src;
 
 import java.time.LocalDate;
 
+
 public class InternshipApplication {
     private Student student;
     private Internship internship;
