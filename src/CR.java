@@ -1,3 +1,4 @@
-public class CompanyRepresentative {
+package src;
+public class CR {
 
 }
