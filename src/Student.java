@@ -49,7 +49,7 @@ public class Student extends User {
         
                     for (int i = 0; i < applications.size(); i++) {
                         InternshipApplication app = applications.get(i);
-                        System.out.println((i + 1) + ". " + app.getInternship().getTitle() + " & Status is: " + app.getStatus());
+                        System.out.println((i + 1) + ". " + app.getInternship().getTitle() + " & Status is: " + app.getApplicationStatus());
         }
     }
          
