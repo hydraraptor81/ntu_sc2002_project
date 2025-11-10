@@ -44,15 +44,10 @@ public class repository {
         ArrayList<ArrayList<String>> data = openFile(filePath);
         boolean isFirstLine = true;
         for (ArrayList<String> row : data){
-<<<<<<< HEAD
             if (isFirstLine) {
             isFirstLine = false;
             continue;
             }
-=======
-            try {
-            System.out.println(row.get(0) +" "+ row.get(1)+ " password "+ row.get(3));
->>>>>>> 8f1b3668395bb198db1460ea2597efc990fb4b6a
             CCStaff newStaff = new CCStaff(row.get(0), row.get(1), "password", row.get(3));
             staff.add(newStaff);
             } catch (IllegalArgumentException e){
@@ -70,7 +65,6 @@ public class repository {
 
     public ArrayList<Student> loadStudents(String filePath){
         ArrayList<ArrayList<String>> data = openFile(filePath);
-<<<<<<< HEAD
         boolean isFirstLine = true;
         for (ArrayList<String> row : data){
             if (isFirstLine) {
@@ -79,20 +73,7 @@ public class repository {
             }
             Student newStudent = new Student(row.get(0), row.get(1), "password", Integer.parseInt(row.get(3)), row.get(2));
             students.add(newStudent);
-=======
-        if (!data.isEmpty() && data.get(0).get(0).equalsIgnoreCase("UserID")){
-            data.remove(0); // Remove header row if present
-        }
-        for (ArrayList<String> row : data){
-            try {
-                System.out.println(row.get(0) +" "+ row.get(1) + " password " + Integer.parseInt(row.get(3)) + " "+ row.get(2));
-                Student newStudent = new Student(row.get(0), row.get(1), "password", Integer.parseInt(row.get(3)), row.get(2));
-                students.add(newStudent); 
-            } catch (IllegalArgumentException e){
-                System.err.println("Error creating student with ID " + row.get(0) + ": " + e.getMessage());
-            }
->>>>>>> 8f1b3668395bb198db1460ea2597efc990fb4b6a
-        }
+       }
         return students;
     }
     public ArrayList<Internship> sortDefault(ArrayList<Internship> unsorted){
