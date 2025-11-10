@@ -48,15 +48,20 @@ public class repository {
             isFirstLine = false;
             continue;
             }
+            try {
             CCStaff newStaff = new CCStaff(row.get(0), row.get(1), "password", row.get(3));
             staff.add(newStaff);
+            } catch (IllegalArgumentException e){
+                System.err.println("Error creating staff with ID " + row.get(0) + ": " + e.getMessage());
+            }
         }
         return staff;
     }
-
+    
     public void viewInternships(){
         for (int i = 0; i < internships.size(); i++){
             Internship internship = internships.get(i);
+            
         }
     }
 
@@ -68,8 +73,12 @@ public class repository {
             isFirstLine = false;
             continue;
             }
-            Student newStudent = new Student(row.get(0), row.get(1), "password", Integer.parseInt(row.get(3)), row.get(2));
-            students.add(newStudent);
+            try {
+                Student newStudent = new Student(row.get(0), row.get(1), "password", Integer.parseInt(row.get(3)), row.get(2));
+                students.add(newStudent); 
+            } catch (IllegalArgumentException e){
+                System.err.println("Error creating student with ID " + row.get(0) + ": " + e.getMessage());
+            }
         }
         return students;
     }

@@ -25,7 +25,7 @@ public class App {
                     String userID = sc.nextLine().trim();
                     System.out.println("Pls enter Password:");
                     String password = sc.nextLine();
-                    if (userID.length() == 9 && userID.charAt(0) == 'U'){
+                    if (userID.length() == 9 && (userID.charAt(0) == 'U'|| userID.charAt(0) =='u')){
                         // Student login
                         Student loggedInStudent = null;
                         for (Student student : repo.getStudents()){
