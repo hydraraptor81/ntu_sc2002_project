@@ -2,6 +2,7 @@ package src;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
+import static src.InputUtil.getValidatedChoice;
 
 public class CR extends User{
     private String companyName;
@@ -9,7 +10,6 @@ public class CR extends User{
     private String position;
     private boolean approved = false;
     private ArrayList<Internship> createdInternships = new ArrayList<>();
-    private static Scanner sc = new Scanner(System.in);
 
     public CR(String userID, String name, String password,String companyName, String department, String position){
         super(userID, name, password);
@@ -25,7 +25,7 @@ public class CR extends User{
     public ArrayList<Internship> getCreatedInternships(){return createdInternships;}
     public void setApproved(boolean approved){this.approved=approved;}
 
-    public void menuCR(repository repo){
+    public void menuCR(repository repo, Scanner sc){
         int choice;
         if (!isApproved()){
             System.out.println("Your account is not approved yet. Pls wait for CC Staff to approve it.");
@@ -36,16 +36,14 @@ public class CR extends User{
             System.out.println("1. View Created Internships");
             System.out.println("2. Create Internship");
             System.out.println("3. Logout");
-            choice = sc.nextInt();
-            sc.nextLine(); // Consume newline
-
+            choice = getValidatedChoice(sc, 1, 3);
             switch (choice){
                 case 1:
                     viewCreatedInternships();
                     if (createdInternships.isEmpty()) break;
                     System.out.println("Pls enter internship number");
-                    int index = sc.nextInt() - 1;
-                    sc.nextLine(); // Consume newline
+                    int index;
+                    index = getValidatedChoice(sc, 1, 5) - 1;
 
                     if (index < 0 || index >= createdInternships.size()) {
                         System.out.println("Invalid internship number.");
@@ -59,9 +57,7 @@ public class CR extends User{
                         System.out.println("2. Change Slots");
                         System.out.println("3. Toggle Visibility");
                         System.out.println("4. Back to Main Menu");
-                        sel = sc.nextInt();
-                        sc.nextLine(); // Consume newline
-
+                        sel = getValidatedChoice(sc, 1, 4);
                         switch (sel) {
                            case 1:
                                 viewApplications(internship);
@@ -73,9 +69,7 @@ public class CR extends User{
                                     System.out.println("1. Approve Application");
                                     System.out.println("2. Reject Application");
                                     System.out.println("3. Back to Internship Menu");
-                                    appChoice = sc.nextInt();
-                                    sc.nextLine(); // Consume newline
-
+                                    appChoice = getValidatedChoice(sc, 1, 3);
                                     switch (appChoice) {
                                         case 1:
                                             approveApplication(internship, appUserID);
@@ -93,8 +87,8 @@ public class CR extends User{
                             case 2:
                                 System.out.println("Current slots: " + internship.getSlots());
                                 System.out.println("Enter new number of slots:");
-                                int newSlots = sc.nextInt();
-                                sc.nextLine(); // Consume newline
+                                int newSlots;
+                                newSlots = getValidatedChoice(sc, 1, 10);
                                 changeSlots(internship, newSlots);
                                 System.out.println("Slots updated successfully.");
                                 break;
@@ -121,9 +115,8 @@ public class CR extends User{
                     System.out.println("1. Basic");
                     System.out.println("2. Intermediate");
                     System.out.println("3. Advanced");
-                    int levelChoice = sc.nextInt();
-                    sc.nextLine(); // Consume newline
-
+                    int levelChoice;
+                    levelChoice = getValidatedChoice(sc, 0, 3);
                     InternshipLevel level = InternshipLevel.BASIC;
                     switch (levelChoice) {
                         case 1:
@@ -143,8 +136,8 @@ public class CR extends User{
                     String preferredMajors = sc.nextLine();
 
                     System.out.println("Enter Number of Slots:");
-                    int slots = sc.nextInt();
-                    sc.nextLine(); // Consume newline
+                    int slots;
+                    slots = getValidatedChoice(sc, 0, 10);
 
                     System.out.println("Enter Opening Date (YYYY-MM-DD):");
                     String openingDateStr = sc.nextLine();
@@ -171,7 +164,6 @@ public class CR extends User{
                     break;
                 case 3:
                     System.out.println(logout(this.getUserID()));
-                    sc.close();
                     break;
                 default:
                     System.out.println("Invalid choice. Please try again.");

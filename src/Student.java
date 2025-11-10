@@ -41,6 +41,19 @@ public class Student extends User {
                 break;
             case 3:
                 // View My Applications
+
+
+                if (applications.isEmpty()) {
+                    System.out.println("You have not applied for any internships yet.");
+            } else {
+
+                    for (int i = 0; i < applications.size(); i++) {
+                        InternshipApplication app = applications.get(i);
+                        System.out.println((i + 1) + ". " + app.getInternship().getTitle() + " & Status is: " + app.getApplicationStatus());
+        }
+    }
+
+
                 break;
             default:
                 System.out.println("Invalid choice. Please try again.");
@@ -55,9 +68,22 @@ public class Student extends User {
     public Internship getAcceptedInternship() {return acceptedInternship;}
 
     public String applyForInternship(Internship internship){
-        if (yearOfStudy > 2 && internship.getLevel() != InternshipLevel.BASIC){
-            return "You are not eligible to apply for this internship.";
+        if (applications.size() >= 3) {
+        return "You have reached the cap of 3 internship applications. You are not allowed to apply for more internships.";
+    }
+        if (yearOfStudy < 3 && internship.getLevel() != InternshipLevel.BASIC){
+            return "You are not eligible to apply for this internship, only basic internships are allowed for year 1 and 2s.";
         }
+
+        if (internship.getPreferredMajor() != null && !internship.getPreferredMajor().equalsIgnoreCase(this.major)) {
+             return "You are not eligible for this internship; not preferred major";
+                 }
+
+        for (InternshipApplication app : applications) {
+            if (app.getInternship().equals(internship)) {
+                return "You have already applied for this internship, so unable to apply again.";
+        }
+    }
         InternshipApplication application = new InternshipApplication(this, internship);
         applications.add(application);
         internship.addApplication(application);

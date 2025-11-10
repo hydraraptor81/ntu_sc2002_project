@@ -2,6 +2,7 @@ package src;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+import static src.InputUtil.getValidatedChoice;
 
 public class App {
     public static void main(String[] args) {
@@ -9,16 +10,16 @@ public class App {
         repo.loadCCStaff("csv/CCStaff.txt");
         repo.loadStudents("csv/Student.txt");
         Scanner sc = new Scanner(System.in);
-        System.out.println("Welcome to the Internship Management System!");
-        System.out.println("=== Internship Placement Management System ===");
-        System.out.println("1. Login");
-        System.out.println("2. Register (Company Representative)");
-        System.out.println("3. Change Password");
-        System.out.println("0. Exit");
-        int choice = sc.nextInt();
-        sc.nextLine();
+        int choice;
         do {
-           switch (choice) {
+            System.out.println("Welcome to the Internship Management System!");
+            System.out.println("=== Internship Placement Management System ===");
+            System.out.println("1. Login");
+            System.out.println("2. Register (Company Representative)");
+            System.out.println("3. Change Password");
+            System.out.println("0. Exit");
+            choice = getValidatedChoice(sc, 0, 3);
+          switch (choice) {
                 case 1:
                     // Handle login
                     System.out.println("Pls enter UserID:");
@@ -62,7 +63,7 @@ public class App {
                             if (loggedInUser instanceof CCStaff){
                                 ((CCStaff) loggedInUser).menuCCStaff(repo);
                             } else if (loggedInUser instanceof CR){
-                                ((CR) loggedInUser).menuCR(repo);
+                                ((CR) loggedInUser).menuCR(repo, sc);
                             }
                         } else {
                             System.out.println("Invalid credentials. Please try again.");
@@ -108,6 +109,7 @@ public class App {
                             }
                         }
                     }
+                    break;
                 case 0:
                     System.out.println("Exiting the system. Goodbye!");
                     sc.close();
