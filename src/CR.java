@@ -98,7 +98,6 @@ public class CR extends User{
                                 changeSlots(internship, newSlots);
                                 System.out.println("Slots updated successfully.");
                                 break;
-<<<<<<< HEAD
                             case 3:
                                 toggleVisibility(internship);
                                 System.out.println("Visibility toggled successfully.");
