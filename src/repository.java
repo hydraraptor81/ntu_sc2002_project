@@ -57,20 +57,6 @@ public class repository {
         }
         return staff;
     }
-    
-    public void viewInternships(repository repo, UserPreferences prefs){
-        ArrayList<Internship> filteredInternships = new ArrayList<>();
-        for (int i = 0; i < internships.size(); i++){
-            Internship internship = internships.get(i);
-            if (prefs.passesFilters(internship)){
-                filteredInternships.add(internship);
-            }
-        }
-        Comparator<Internship> comparator = prefs.getComparator();
-        for (int i = 0; i < filteredInternships.size(); i++){
-            ;
-        }
-    }
 
     public ArrayList<Student> loadStudents(String filePath){
         ArrayList<ArrayList<String>> data = openFile(filePath);

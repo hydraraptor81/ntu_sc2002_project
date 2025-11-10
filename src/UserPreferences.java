@@ -55,7 +55,7 @@ public class UserPreferences {
         }
 
         if (majorFilter != null && !majorFilter.isEmpty()) {
-            if (internship.getPreferredMajor() == null || !internship.getPreferredMajor().contains(majorFilter)) {
+            if (internship.getPreferredMajor() == null || !internship.getPreferredMajor().equalsIgnoreCase(majorFilter)) {
                 return false;
             }
         }

@@ -1,5 +1,5 @@
 package src;
 
-public enum ApplicationStatus {
-    PENDING, SUCCESSFUL, UNSUCCESSFUL, ACCEPTED
+public enum SortBy{
+    COMPANYNAME, CLOSINGDATE, OPENINGDATE, LEVEL, TITLE
 }
