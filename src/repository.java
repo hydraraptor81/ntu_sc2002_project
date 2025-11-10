@@ -50,9 +50,6 @@ public class repository {
             }
             CCStaff newStaff = new CCStaff(row.get(0), row.get(1), "password", row.get(3));
             staff.add(newStaff);
-            } catch (IllegalArgumentException e){
-                System.err.println("Error creating staff with ID " + row.get(0) + ": " + e.getMessage());
-            }
         }
         return staff;
     }
@@ -73,7 +70,7 @@ public class repository {
             }
             Student newStudent = new Student(row.get(0), row.get(1), "password", Integer.parseInt(row.get(3)), row.get(2));
             students.add(newStudent);
-       }
+        }
         return students;
     }
     public ArrayList<Internship> sortDefault(ArrayList<Internship> unsorted){
