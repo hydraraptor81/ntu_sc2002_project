@@ -2,10 +2,10 @@ package src;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+import static src.InputUtil.getValidatedChoice;
 
 public class CCStaff extends User {
     private final String staffDepartment;
-    private static Scanner sc = new Scanner(System.in);
 
     public CCStaff(String userID, String name, String password, String staffDepartment) {
         super(userID, name, password);
@@ -15,7 +15,7 @@ public class CCStaff extends User {
         return staffDepartment;
     }
 
-    public void menuCCStaff(repository repo){
+    public void menuCCStaff(repository repo, Scanner sc){
         int choice;
 	    do {
 	        System.out.println("Welcome, " + this.getName() + " (Department: " + this.getStaffDepartment() + ")");
@@ -26,7 +26,7 @@ public class CCStaff extends User {
 	        System.out.println("5. Reject Withdrawal Request");
 	        System.out.println("6. Generate Report");
 	        System.out.println("7. Logout");
-	        choice = sc.nextInt();
+	        choice = getValidatedChoice(sc, 1, 7);
 	        switch (choice){
 	            case 1:
 	                viewPendingCompanyReps(repo);

@@ -37,7 +37,7 @@ public class App {
                         }
                         if (loggedInStudent != null){
                             System.out.println("Login Successful! Welcome, " + loggedInStudent.getName());
-                            loggedInStudent.menuStudent(repo);
+                            loggedInStudent.menuStudent(repo,sc);
                         } else {
                             System.out.println("Invalid Student credentials. Please try again.");
                         }
@@ -61,9 +61,9 @@ public class App {
                         if (loggedInUser != null){
                             System.out.println("Login Successful! Welcome, " + loggedInUser.getName());
                             if (loggedInUser instanceof CCStaff){
-                                ((CCStaff) loggedInUser).menuCCStaff(repo);
+                                ((CCStaff) loggedInUser).menuCCStaff(repo,sc);
                             } else if (loggedInUser instanceof CR){
-                                ((CR) loggedInUser).menuCR(repo, sc);
+                                ((CR) loggedInUser).menuCR(repo,sc);
                             }
                         } else {
                             System.out.println("Invalid credentials. Please try again.");

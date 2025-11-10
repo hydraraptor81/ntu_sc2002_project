@@ -6,13 +6,14 @@ import java.util.Scanner;
 import java.util.stream.Collectors;
 import java.util.ArrayList;
 import java.util.Comparator;
+import static src.InputUtil.getValidatedChoice;
 
 public class Student extends User {
     private int yearOfStudy;
     private String major;
     private ArrayList<InternshipApplication> applications;
     private Internship acceptedInternship;
-    private static Scanner sc = new Scanner(System.in);
+    private UserPreferences prefs = new UserPreferences();
 
 
     public Student(String UserID, String Name, String Password, int yearOfStudy, String major){
@@ -24,38 +25,38 @@ public class Student extends User {
         this.major = major;
         this.applications = new ArrayList<>();
         this.acceptedInternship = null;
+        prefs.setDefault();
     }
     public int getYearOfStudy() {return yearOfStudy;}
     public String getMajor() {return major;}
     public ArrayList<InternshipApplication> getApplications() {return applications;}
     public Internship getAcceptedInternship() {return acceptedInternship;}
+    public UserPreferences getPrefs() {return prefs;}
     
     private boolean isValidStudentID(String userID) {
         return userID.matches("U\\d{7}[A-Za-z]");
     }
 
-    public void menuStudent(repository repo){
+    public void menuStudent(repository repo, Scanner sc){
         int choice;
         do{
         System.out.println("Welcome, " + this.getName() + " (Student)");
         System.out.println("1. View Available Internships");
-        System.out.println("2. Apply for Internship");
-        System.out.println("3. View My Applications");
-        System.out.println("4. Logout");
-        choice = sc.nextInt();
+        System.out.println("2. View My Applications");
+        System.out.println("3. Logout");
+        choice = getValidatedChoice(sc, 1, 3);
         switch (choice){
             case 1:
                 // View Available Internships
-                UserPreferences prefs = new UserPreferences();
-                prefs.setDefault();
                 int filterChoice;
                 do{
                     System.out.println("1. View All Internships");
                     System.out.println("2. Set Filters");
                     System.out.println("3. Set Sorting");
                     System.out.println("4. Clear Filters and Sorting");
-                    System.out.println("5. Back to Main Menu");
-                    filterChoice = sc.nextInt();
+                    System.out.println("5. Apply for Internships");
+                    System.out.println("6. Back to Main Menu");
+                    filterChoice = getValidatedChoice(sc, 1, 6);
                     switch (filterChoice){
                         case 1:
                             viewInternships(repo, prefs);
@@ -71,8 +72,7 @@ public class Student extends User {
                                 System.out.println("5. Closing Date To");
                                 System.out.println("6. Company Name");
                                 System.out.println("7. Back");
-                                setFilterChoice = sc.nextInt();
-                                sc.nextLine(); // Consume newline
+                                setFilterChoice = getValidatedChoice(sc, 1, 7);
                                 switch (setFilterChoice){
                                     case 1:
                                         System.out.println("Enter Major to filter by:");
@@ -121,7 +121,7 @@ public class Student extends User {
                                 System.out.println("4. Closing Date");
                                 System.out.println("5. Closing Date");
                                 System.out.println("6. Back");
-                                setSortby = sc.nextInt();
+                                setSortby = getValidatedChoice(sc, 1, 6);
                                 switch (setSortby){
                                     case 1:
                                         prefs.setSortBy(SortBy.TITLE);
@@ -153,41 +153,45 @@ public class Student extends User {
                             System.out.println("Filters cleared.");
                             break;
                         case 5:
+                            ArrayList<Internship> filteredInternships = viewInternships(repo, prefs);
+                            System.out.println("Enter the internship number to apply for:");
+                            int index  = getValidatedChoice(sc, 1, filteredInternships.size()+1);
+                            String result = applyForInternship(filteredInternships.get(index));
+                            System.out.println(result);
                             break;
                         default:
                             System.out.println("Invalid choice.");
-                }}while (filterChoice != 5);
+                }}while (filterChoice != 6);
                 break;
             case 2:
-                // Apply for Internship
-            
-                break;
-            case 3:
                 // View My Applications
                 viewMyApplications();
+                if (!viewMyApplications())  break;
                 System.out.println("1. Accept an Internship (Only for Successful Applications)");
                 System.out.println("2. Back to Main Menu");
-                int appChoice = sc.nextInt();
+                int appChoice = getValidatedChoice(sc, 1, 2);
                 if (appChoice == 1){
                     System.out.println("Enter the internship number to accept:");
-                    int internNum = sc.nextInt() - 1;
-                    if (internNum < 0 || internNum >= applications.size()){
-                        System.out.println("Invalid internship number.");
-                        break;
-                    }
+                    int internNum = getValidatedChoice(sc, 1, applications.size()+1) - 1;
                     InternshipApplication appToAccept = applications.get(internNum);
-                    acceptInternship(appToAccept.getInternship());
+                    boolean result = acceptInternship(appToAccept.getInternship());
+                    if (result){        
                     System.out.println("Internship accepted successfully.");
+                    }   
+                    else {
+                        System.out.println("Failed to accept internship.");
+                    }
                 }
+                System.out.println("Returning to Main Menu.");
                 break;
             default:
                 System.out.println("Invalid choice. Please try again.");
-        }}while (choice != 4);
+        }}while (choice != 3);
     }
 
 
     
-    public void viewInternships(repository repo, UserPreferences prefs){
+    public ArrayList<Internship> viewInternships(repository repo, UserPreferences prefs){
         ArrayList<Internship> filteredInternships = new ArrayList<>();
         ArrayList<Internship> internships = repo.getInternships();
         for (int i = 0; i < internships.size(); i++){
@@ -204,12 +208,13 @@ public class Student extends User {
             Internship internship = filteredInternships.get(i);
             System.out.println(internship.toString());
         }
+        return filteredInternships;
     }
     
     public String applyForInternship(Internship internship){
         if (applications.size() >= 3) {
-        return "You have reached the cap of 3 internship applications. You are not allowed to apply for more internships.";
-    }
+            return "You have reached the cap of 3 internship applications. You are not allowed to apply for more internships.";
+        }
         if (yearOfStudy < 3 && internship.getLevel() != InternshipLevel.BASIC){
             return "You are not eligible to apply for this internship, only basic internships are allowed for year 1 and 2s.";
         }
@@ -229,36 +234,42 @@ public class Student extends User {
         return "Application Submitted Successfully";
     }
 
-    public void viewMyApplications(){
+    public boolean viewMyApplications(){
         if (applications.isEmpty()){
             System.out.println("No applications found.");
-            return;
+            return false;
         }
         for (int i = 0; i < applications.size(); i++){
             InternshipApplication application = applications.get(i);
             System.out.println((i+1) + ". " + application.toString());
         }
+        return true;
     }
-    public void acceptInternship(Internship internship){
+    public boolean acceptInternship(Internship internship){
         if (acceptedInternship != null){
             System.out.println("You have already accepted an internship.");
-            return;
+            return false;
         }
+        int index = -1;
         for (int i = 0; i < applications.size(); i++){
-            InternshipApplication application = applications.get(i);
-            if (application.getInternship() == internship){
-                if (application.getApplicationStatus() != ApplicationStatus.SUCCESSFUL){
+            InternshipApplication app = applications.get(i);
+            if (app.getInternship() == internship){
+                index = i;
+                if (app.getApplicationStatus() != ApplicationStatus.SUCCESSFUL){
                     System.out.println("You cannot accept an unsuccessful application.");
-                    return;
+                    return false;
                 }
-                acceptedInternship = internship;
-                application.setApplicationStatus(ApplicationStatus.ACCEPTED);
-            } else {
-                application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
-                application.getInternship().changeSlots(application.getInternship().getSlots()+1);
-                application.getInternship().reject(application.getStudent().getUserID());
             }
         }
+        if (index != -1) {
+            for (int j = 0; j < applications.size(); j++){
+                InternshipApplication application = applications.get(j);
+                if (j != index)
+                    application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
+                    application.getInternship().changeSlots(application.getInternship().getSlots()+1);
+                    application.getInternship().reject(application.getStudent().getUserID());
+            }return true;
+        }return false;
     }
 
 }
