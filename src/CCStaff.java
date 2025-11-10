@@ -86,7 +86,7 @@ public class CCStaff extends User {
 	                // Logout
 	            }
 	    } while (choice != 7);
-    }
+   }
     public void viewPendingCompanyReps(repository repo){
         ArrayList<CR> pendingReps = repo.getPendingCompanyReps();
         if (pendingReps.isEmpty()){

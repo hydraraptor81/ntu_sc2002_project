@@ -24,12 +24,14 @@ public class Student extends User {
         this.acceptedInternship = null;
     }
     public void menuStudent(repository repo){
+        int choice;
+        do{
         System.out.println("Welcome, " + this.getName() + " (Student)");
         System.out.println("1. View Available Internships");
         System.out.println("2. Apply for Internship");
         System.out.println("3. View My Applications");
         System.out.println("4. Logout");
-        int choice = sc.nextInt();
+        choice = sc.nextInt();
         switch (choice){
             case 1:
                 // View Available Internships
@@ -40,12 +42,9 @@ public class Student extends User {
             case 3:
                 // View My Applications
                 break;
-            case 4:
-                // Logout
-                break;
             default:
                 System.out.println("Invalid choice. Please try again.");
-        }while (choice != 4);
+        }}while (choice != 4);
     }
     private boolean isValidStudentID(String userID) {
         return userID.matches("U\\d{7}[A-Za-z]");

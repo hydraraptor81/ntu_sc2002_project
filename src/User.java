@@ -17,20 +17,28 @@ public abstract class User {
         return "Name Updated Successfully";
     }
     public boolean login(String UserID, String Password){
-        return this.UserID.equals(UserID) && this.Password.equals(Password);
-    }
-    public String logout(String UserID){
-        if(this.UserID.equals(UserID)){
-            return "Logout Successful";
+        if(this.UserID.equalsIgnoreCase(UserID) && this.Password.equals(Password)){
+            System.out.println("Login Successful");
+            return true;
         }
-        return "Logout Failed";
+        return false;
+    }
+    public boolean logout(String UserID){
+        if(this.UserID.equalsIgnoreCase(UserID)){
+            System.out.println("Logout Successful");
+            return true;
+        }
+        System.out.println("Logout Failed");
+        return false;
     };
 
-    public String changePassword(String UserID, String oldPassword, String newPassword){
-        if(this.UserID.equals(UserID) && this.Password.equals(oldPassword)){
+    public boolean changePassword(String UserID, String oldPassword, String newPassword){
+        if(this.UserID.equalsIgnoreCase(UserID) && this.Password.equals(oldPassword)){
             this.Password = newPassword;
-            return "Password Changed Successfully";
+            System.out.println("Password Changed Successfully");
+            return true;
         }
-        return "Password Change Failed";
+        System.out.println("Password Change Failed");
+        return false;
     };
 }

@@ -63,7 +63,7 @@ public class CR extends User{
                         sc.nextLine(); // Consume newline
 
                         switch (sel) {
-                            case 1:
+                           case 1:
                                 viewApplications(internship);
                                 if (internship.getApplications().isEmpty()) break;
                                 System.out.println("Enter Application UserID to Approve/Reject:");
@@ -98,6 +98,7 @@ public class CR extends User{
                                 changeSlots(internship, newSlots);
                                 System.out.println("Slots updated successfully.");
                                 break;
+<<<<<<< HEAD
                             case 3:
                                 toggleVisibility(internship);
                                 System.out.println("Visibility toggled successfully.");

@@ -18,7 +18,7 @@ public class App {
         int choice = sc.nextInt();
         sc.nextLine();
         do {
-            switch (choice) {
+           switch (choice) {
                 case 1:
                     // Handle login
                     System.out.println("Pls enter UserID:");
@@ -71,32 +71,7 @@ public class App {
                     break;
                 case 2:
                     // Handle registration (Company Representative)
-                    System.out.println("=== Company Representative Registration ===");
-                    System.out.println("Pls enter Company Email:");
-                    String companyEmail = sc.nextLine().trim();
-                    if (companyEmail.isEmpty()) {
-                        System.out.println("Email cannot be empty. Registration aborted.");
-                        break;
-                    }
-                    System.out.println("Pls enter Name:");
-                    String name = sc.nextLine().trim();
-                    System.out.println("Pls enter Password:");
-                    String pw = sc.nextLine();
-                    System.out.println("Pls confirm Password:");
-                    String confirmPw = sc.nextLine();
-                    if (!pw.equals(confirmPw)){
-                        System.out.println("Passwords do not match. Registration failed.");
-                        break;
-                    }
-                    System.out.println("Pls enter Company Name:");
-                    String companyName = sc.nextLine().trim();
-                    System.out.println("Pls enter Department:");
-                    String department = sc.nextLine().trim();
-                    System.out.println("Pls enter Position:");
-                    String position = sc.nextLine().trim();
-                    CR newCR = new CR(companyEmail, name,pw,companyName,department,position);
-                    repo.getPendingCompanyReps().add(newCR);
-                    System.out.println("Registration Successful! Your account is pending approval by CC Staff.");
+                   boolean result = handleRegistration.registerUser(repo,sc);
                     break;
                 case 3:
                     // Handle password change
