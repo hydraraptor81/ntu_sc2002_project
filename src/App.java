@@ -9,15 +9,16 @@ public class App {
         repo.loadCCStaff("csv/CCStaff.txt");
         repo.loadStudents("csv/Student.txt");
         Scanner sc = new Scanner(System.in);
-        System.out.println("Welcome to the Internship Management System!");
-        System.out.println("=== Internship Placement Management System ===");
-        System.out.println("1. Login");
-        System.out.println("2. Register (Company Representative)");
-        System.out.println("3. Change Password");
-        System.out.println("0. Exit");
-        int choice = sc.nextInt();
-        sc.nextLine();
+        int choice;
         do {
+            System.out.println("Welcome to the Internship Management System!");
+            System.out.println("=== Internship Placement Management System ===");
+            System.out.println("1. Login");
+            System.out.println("2. Register (Company Representative)");
+            System.out.println("3. Change Password");
+            System.out.println("0. Exit");
+            choice = sc.nextInt();
+            sc.nextLine();
            switch (choice) {
                 case 1:
                     // Handle login
