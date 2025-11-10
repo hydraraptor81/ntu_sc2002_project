@@ -60,7 +60,9 @@ public class Student extends User {
             return "You are not eligible to apply for this internship, only basic internships are allowed for year 1 and 2s.";
         }
 
-        if 
+        if (internship.getPreferredMajor() != null && !internship.getPreferredMajor().equalsIgnoreCase(this.major)) {
+             return "You are not eligible for this internship; not preferred major"
+                 }
         InternshipApplication application = new InternshipApplication(this, internship);
         applications.add(application);
         internship.addApplication(application);
