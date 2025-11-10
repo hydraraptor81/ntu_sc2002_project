@@ -12,7 +12,7 @@ public class Internship {
     private ArrayList<String> preferredMajor;
     private LocalDate openDate;
     private LocalDate closeDate;
-    private String status; // "Pending", "Approved", "Rejected", "Filled"
+    private String status = "Pending"; // "Pending", "Approved", "Rejected", "Filled"
     private String companyName;
     private CR representative;
     private int maxSlots;

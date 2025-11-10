@@ -22,6 +22,7 @@ public class InternshipApplication {
     public Internship getInternship() { return internship; }
     public String getStatus() { return status; }
     public LocalDate getApplicationDate() { return applicationDate; }
+    public boolean getWithdrawalRequested() { return withdrawalRequested; }
 
     public void setStatus(String status) { this.status = status; }
     public void setWithdrawalRequested(boolean withdrawalRequested) { this.withdrawalRequested = withdrawalRequested; }
