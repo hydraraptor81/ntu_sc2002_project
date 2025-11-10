@@ -16,6 +16,8 @@ public class CCStaff extends User {
     }
 
     public void menuCCStaff(repository repo){
+        int choice;
+        do{
         System.out.println("Welcome, " + this.getName() + " (Department: " + this.getStaffDepartment() + ")");
         System.out.println("1. Approve Company Representative");
         System.out.println("2. Approve Internship Opportunity");
@@ -24,7 +26,7 @@ public class CCStaff extends User {
         System.out.println("5. Reject Withdrawal Request");
         System.out.println("6. Generate Report");
         System.out.println("7. Logout");
-        int choice = sc.nextInt();
+        choice = sc.nextInt();
         switch (choice){
             case 1:
                 viewPendingCompanyReps(repo);
@@ -82,7 +84,7 @@ public class CCStaff extends User {
                 System.out.println("Logging out...");
                 break;
                 // Logout
-        } while (choice != 7);
+        } }while (choice != 7);
     }
     public void viewPendingCompanyReps(repository repo){
         ArrayList<CR> pendingReps = repo.getPendingCompanyReps();

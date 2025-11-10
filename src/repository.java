@@ -43,8 +43,13 @@ public class repository {
     public ArrayList<CCStaff> loadCCStaff(String filePath){
         ArrayList<ArrayList<String>> data = openFile(filePath);
         for (ArrayList<String> row : data){
+            try {
+            System.out.println(row.get(0) +" "+ row.get(1)+ " password "+ row.get(3));
             CCStaff newStaff = new CCStaff(row.get(0), row.get(1), "password", row.get(3));
             staff.add(newStaff);
+            } catch (IllegalArgumentException e){
+                System.err.println("Error creating staff with ID " + row.get(0) + ": " + e.getMessage());
+            }
         }
         return staff;
     }
@@ -57,9 +62,17 @@ public class repository {
 
     public ArrayList<Student> loadStudents(String filePath){
         ArrayList<ArrayList<String>> data = openFile(filePath);
+        if (!data.isEmpty() && data.get(0).get(0).equalsIgnoreCase("UserID")){
+            data.remove(0); // Remove header row if present
+        }
         for (ArrayList<String> row : data){
-            Student newStudent = new Student(row.get(0), row.get(1), "password", Integer.parseInt(row.get(3)), row.get(2));
-            students.add(newStudent); 
+            try {
+                System.out.println(row.get(0) +" "+ row.get(1) + " password " + Integer.parseInt(row.get(3)) + " "+ row.get(2));
+                Student newStudent = new Student(row.get(0), row.get(1), "password", Integer.parseInt(row.get(3)), row.get(2));
+                students.add(newStudent); 
+            } catch (IllegalArgumentException e){
+                System.err.println("Error creating student with ID " + row.get(0) + ": " + e.getMessage());
+            }
         }
         return students;
     }

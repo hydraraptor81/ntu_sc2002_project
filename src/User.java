@@ -15,24 +15,29 @@ public abstract class User {
         this.Name = Name;
         return "Name Updated Successfully";
     }
-    public String login(String UserID, String Password){
-        if(this.UserID.equals(UserID) && this.Password.equals(Password)){
-            return "Login Successful";
+    public boolean login(String UserID, String Password){
+        if(this.UserID.equalsIgnoreCase(UserID) && this.Password.equals(Password)){
+            System.out.println("Login Successful");
+            return true;
         }
-        return "Login Failed";
+        return false;
     }
-    public String logout(String UserID){
-        if(this.UserID.equals(UserID)){
-            return "Logout Successful";
+    public boolean logout(String UserID){
+        if(this.UserID.equalsIgnoreCase(UserID)){
+            System.out.println("Logout Successful");
+            return true;
         }
-        return "Logout Failed";
+        System.out.println("Logout Failed");
+        return false;
     };
 
-    public String changePassword(String UserID, String oldPassword, String newPassword){
-        if(this.UserID.equals(UserID) && this.Password.equals(oldPassword)){
+    public boolean changePassword(String UserID, String oldPassword, String newPassword){
+        if(this.UserID.equalsIgnoreCase(UserID) && this.Password.equals(oldPassword)){
             this.Password = newPassword;
-            return "Password Changed Successfully";
+            System.out.println("Password Changed Successfully");
+            return true;
         }
-        return "Password Change Failed";
+        System.out.println("Password Change Failed");
+        return false;
     };
 }

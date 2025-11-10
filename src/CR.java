@@ -24,6 +24,8 @@ public class CR extends User{
     public void setApproved(boolean approved){this.approved=approved;}
 
     public void menuCR(repository repo){
+        int choice;
+        do{
         if (!isApproved()){
             System.out.println("Your account is not approved yet. Pls wait for CC Staff to approve it.");
             return;
@@ -32,10 +34,16 @@ public class CR extends User{
         System.out.println("1. View Created Internships");
         System.out.println("2. Create Internship");
         System.out.println("3. Logout");
-        int choice = sc.nextInt();
+        choice = sc.nextInt();
         switch (choice){
             case 1:
                 viewCreatedInternships();
+                if (createdInternships.size() == 0){
+                    System.out.println("No internships created yet.");
+                    break;
+                }
+                int sel;
+                do{
                 System.out.println("Pls enter internship number");
                 int index = sc.nextInt() - 1;
                 Internship internship = createdInternships.get(index);
@@ -43,16 +51,18 @@ public class CR extends User{
                 System.out.println("2. Change Slots");
                 System.out.println("3. Toggle Visibility");
                 System.out.println("4. Back to Main Menu");
-                int sel = sc.nextInt();
+                sel = sc.nextInt();
                 switch (sel) {
                     case 1:
                         viewApplications(internship);
                         System.out.println("Enter Application UserID to Approve/Reject:");
                         String appUserID = sc.next();
+                        int appChoice;
+                        do{
                         System.out.println("1. Approve Application");
                         System.out.println("2. Reject Application");
                         System.out.println("3. Back to Main Menu");
-                        int appChoice = sc.nextInt();
+                        appChoice = sc.nextInt();
                         switch (appChoice) {
                             case 1:
                                 approveApplication(internship, appUserID);
@@ -60,7 +70,7 @@ public class CR extends User{
                             case 2:
                                 rejectApplication(internship, appUserID);
                                 break;
-                        }while (appChoice != 3);
+                        }}while (appChoice != 3);
                         break;
                     case 2:
                         System.out.println("current slots: " + internship.getSlots());
@@ -73,7 +83,7 @@ public class CR extends User{
                         toggleVisibility(internship);
                         System.out.println("Visibility toggled successfully."); 
                         break;
-                }while (sel != 4);
+                }}while (sel != 4);
                 break;
             case 2:
                 System.out.println("Creating Internship:");
@@ -122,7 +132,7 @@ public class CR extends User{
                 break;
             default:
                 System.out.println("Invalid choice. Please try again.");
-        } while (choice != 3);
+        } }while (choice != 3);
     }
     
     public void createInternship(String title,String description,String level,String companyName,CR companyRepresentativeInCharge, ArrayList<String> prefferedMajors,int slots,LocalDate openingDate,LocalDate closingDate,repository repo){

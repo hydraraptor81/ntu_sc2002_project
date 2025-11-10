@@ -6,16 +6,18 @@ import java.util.Scanner;
 public class App {
     public static void main(String[] args) {
         repository repo = new repository();
-        repo.loadCCStaff("src/csv/CCStaff.txt");
-        repo.loadStudents("src/csv/Student.txt");
+        repo.loadCCStaff("src/csv/sample_staff_list.csv");
+        repo.loadStudents("src/csv/sample_student_list.csv");
         Scanner sc = new Scanner(System.in);
         System.out.println("Welcome to the Internship Management System!");
-        System.out.println("=== Internship Placement Management System ===");
+        int choice;
+        do{
+            System.out.println("=== Internship Placement Management System ===");
             System.out.println("1. Login");
             System.out.println("2. Register (Company Representative)");
             System.out.println("3. Change Password");
             System.out.println("0. Exit");
-            int choice = sc.nextInt();
+            choice = sc.nextInt();
             switch (choice) {
                 case 1:
                     // Handle login
@@ -83,7 +85,7 @@ public class App {
                         String confirmPw = sc.next();
                         if (!pw.equals(confirmPw)){
                             System.out.println("Passwords do not match. Registration failed.");
-                            break;
+                            continue;
                         } else {
                             dontMatch = false;
                         }
@@ -139,7 +141,7 @@ public class App {
                     return;
                 default:
                     System.out.println("Invalid choice. Please try again.");
-            }while (choice != 0);
+            }}while (choice != 0);
 
     }
     
