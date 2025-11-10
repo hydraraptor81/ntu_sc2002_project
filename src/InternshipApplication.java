@@ -6,8 +6,8 @@ import java.time.LocalDate;
 public class InternshipApplication {
     private Student student;
     private Internship internship;
-    private String status = "Pending";  // "Pending", "Successful", "Unsuccessful","Accepted", "Rejected", "Withdrawn"
     private LocalDate applicationDate;
+    private ApplicationStatus applicationStatus = ApplicationStatus.PENDING;
     private boolean withdrawalRequested = false;
     private boolean withdrawalApproved = false;
 
@@ -20,11 +20,11 @@ public class InternshipApplication {
     // ======= Getters and Setters =======
     public Student getStudent() { return student; }
     public Internship getInternship() { return internship; }
-    public String getStatus() { return status; }
+    public ApplicationStatus getApplicationStatus() { return applicationStatus; }
     public LocalDate getApplicationDate() { return applicationDate; }
     public boolean getWithdrawalRequested() { return withdrawalRequested; }
-
-    public void setStatus(String status) { this.status = status; }
+    public boolean isWithdrawalApproved() { return withdrawalApproved; }
+    public void setApplicationStatus(ApplicationStatus status) { this.applicationStatus = status; }
     public void setWithdrawalRequested(boolean withdrawalRequested) { this.withdrawalRequested = withdrawalRequested; }
 
     // ======= Functional Methods =======
@@ -33,31 +33,15 @@ public class InternshipApplication {
     }
     public void approveWithdrawal() {
         this.withdrawalApproved = true;
-        this.status = "Withdrawn";
-        
-        for (int i = 0;i<internship.getApplications().size();i++ ){
-            InternshipApplication application = internship.getApplications().get(i);
-            if (application.getStudent().UserID == student.UserID){
-                internship.getApplications().remove(i);
-                return;
-            }
+        if (applicationStatus == ApplicationStatus.PENDING) {
+            internship.getPending().remove(this);
+        } else if (applicationStatus == ApplicationStatus.ACCEPTED) {
+            internship.getAccepted().remove(this);
+            internship.changeSlots(internship.getSlots() + 1);
         }
-        for (int i = 0;i<internship.getPending().size();i++ ){
-            InternshipApplication application = internship.getPending().get(i);
-            if (application.getStudent().UserID == student.UserID){
-                internship.getPending().remove(i);
-                internship.changeSlots(internship.getSlots()+1);
-                return;
-            }
-        }
-        for (int i = 0;i<internship.getPending().size();i++ ){
-            InternshipApplication application = internship.getAccepted().get(i);
-            if (application.getStudent().UserID == student.UserID){
-                internship.getAccepted().remove(i);
-                internship.changeSlots(internship.getSlots()+1);
-                return;
-            }
-        }
+        internship.getApplications().remove(this);
+        System.out.println("Withdrawal approved");
+
     }
     public void rejectWithdrawal() {
         this.withdrawalRequested = false;
@@ -67,7 +51,7 @@ public class InternshipApplication {
         return "Application{" +
                 "student=" + student.getName() +
                 ", internship=" + internship.getTitle() +
-                ", status='" + status + '\'' +
+                ", status='" + applicationStatus + '\'' +
                 ", date=" + applicationDate +
                 '}';
     }

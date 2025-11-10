@@ -43,7 +43,7 @@ public class UserPreferences {
         return (majorFilter       != null && !majorFilter.isEmpty())  ||
                (levelFilter       != null && !levelFilter.isEmpty())  ||
                (statusFilter      != null && !statusFilter.isEmpty()) ||
-               closingDateFrom    != null                             || 
+               closingDateFrom    != null                             ||
                closingDateTo      != null                             ||
                (companyNameFilter != null && !companyNameFilter.isEmpty());
     }
@@ -60,13 +60,13 @@ public class UserPreferences {
         }
 
         if (levelFilter != null && !levelFilter.isEmpty()) {
-            if (internship.getLevel() == null || !internship.getLevel().equalsIgnoreCase(levelFilter)) {
+            if (internship.getLevel() == null || !internship.getLevel().name().equalsIgnoreCase(levelFilter)) {
                 return false;
             }
         }
 
         if (statusFilter != null && !statusFilter.isEmpty()) {
-            if (internship.getStatus() == null || !internship.getStatus().equalsIgnoreCase(statusFilter)) {
+            if (internship.getStatus() == null || !internship.getStatus().name().equalsIgnoreCase(statusFilter)) {
                 return false;
             }
         }
@@ -105,13 +105,13 @@ public class UserPreferences {
 
             case "closingdate":
                 return Comparator.comparing(Internship::getCloseDate, (d1, d2) -> {
-                    if (d1 == null && d2 == null) 
+                    if (d1 == null && d2 == null)
                         return 0;
 
-                    if (d1 == null) 
+                    if (d1 == null)
                         return -1;
 
-                    if (d2 == null) 
+                    if (d2 == null)
                         return 1;
 
                     return d1.compareTo(d2);
@@ -119,13 +119,13 @@ public class UserPreferences {
 
             case "openingdate":
                 return Comparator.comparing(Internship::getOpenDate, (d1, d2) -> {
-                    if (d1 == null && d2 == null) 
+                    if (d1 == null && d2 == null)
                         return 0;
 
-                    if (d1 == null) 
+                    if (d1 == null)
                         return -1;
 
-                    if (d2 == null) 
+                    if (d2 == null)
                         return 1;
 
                     return d1.compareTo(d2);
@@ -133,7 +133,7 @@ public class UserPreferences {
 
             case "level":
                 return Comparator.comparing(i -> {
-                    String level = i.getLevel();
+                    String level = i.getLevel().name();
                     return level == null ? "" : level.toLowerCase();
                 });
 
@@ -146,7 +146,7 @@ public class UserPreferences {
         }
     }
 
-    // Getters and setters 
+    // Getters and setters
     public String getMajorFilter() {
         return majorFilter;
     }

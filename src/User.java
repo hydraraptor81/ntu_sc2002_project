@@ -1,4 +1,5 @@
 package src;
+
 public abstract class User {
     protected String Name, Password;
     protected final String UserID;
@@ -15,11 +16,8 @@ public abstract class User {
         this.Name = Name;
         return "Name Updated Successfully";
     }
-    public String login(String UserID, String Password){
-        if(this.UserID.equals(UserID) && this.Password.equals(Password)){
-            return "Login Successful";
-        }
-        return "Login Failed";
+    public boolean login(String UserID, String Password){
+        return this.UserID.equals(UserID) && this.Password.equals(Password);
     }
     public String logout(String UserID){
         if(this.UserID.equals(UserID)){

@@ -56,7 +56,7 @@ public class Student extends User {
     public Internship getAcceptedInternship() {return acceptedInternship;}
 
     public String applyForInternship(Internship internship){
-        if (yearOfStudy > 2 && !internship.getLevel().equalsIgnoreCase("Basic")){
+        if (yearOfStudy > 2 && internship.getLevel() != InternshipLevel.BASIC){
             return "You are not eligible to apply for this internship.";
         }
         InternshipApplication application = new InternshipApplication(this, internship);

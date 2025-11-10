@@ -6,23 +6,25 @@ import java.util.Scanner;
 public class App {
     public static void main(String[] args) {
         repository repo = new repository();
-        repo.loadCCStaff("src/csv/CCStaff.txt");
-        repo.loadStudents("src/csv/Student.txt");
+        repo.loadCCStaff("csv/CCStaff.txt");
+        repo.loadStudents("csv/Student.txt");
         Scanner sc = new Scanner(System.in);
         System.out.println("Welcome to the Internship Management System!");
         System.out.println("=== Internship Placement Management System ===");
-            System.out.println("1. Login");
-            System.out.println("2. Register (Company Representative)");
-            System.out.println("3. Change Password");
-            System.out.println("0. Exit");
-            int choice = sc.nextInt();
+        System.out.println("1. Login");
+        System.out.println("2. Register (Company Representative)");
+        System.out.println("3. Change Password");
+        System.out.println("0. Exit");
+        int choice = sc.nextInt();
+        sc.nextLine();
+        do {
             switch (choice) {
                 case 1:
                     // Handle login
                     System.out.println("Pls enter UserID:");
-                    String userID = sc.next().trim();
+                    String userID = sc.nextLine().trim();
                     System.out.println("Pls enter Password:");
-                    String password = sc.next();
+                    String password = sc.nextLine();
                     if (userID.length() == 9 && userID.charAt(0) == 'U'){
                         // Student login
                         Student loggedInStudent = null;
@@ -71,29 +73,27 @@ public class App {
                     // Handle registration (Company Representative)
                     System.out.println("=== Company Representative Registration ===");
                     System.out.println("Pls enter Company Email:");
-                    String companyEmail = sc.next().trim();
+                    String companyEmail = sc.nextLine().trim();
+                    if (companyEmail.isEmpty()) {
+                        System.out.println("Email cannot be empty. Registration aborted.");
+                        break;
+                    }
                     System.out.println("Pls enter Name:");
-                    String name = sc.next().trim();
-                    boolean dontMatch = true;
-                    String pw = "";
-                    while (dontMatch){
-                        System.out.println("Pls enter Password:");
-                        pw = sc.next();
-                        System.out.println("Pls confirm Password:");
-                        String confirmPw = sc.next();
-                        if (!pw.equals(confirmPw)){
-                            System.out.println("Passwords do not match. Registration failed.");
-                            break;
-                        } else {
-                            dontMatch = false;
-                        }
+                    String name = sc.nextLine().trim();
+                    System.out.println("Pls enter Password:");
+                    String pw = sc.nextLine();
+                    System.out.println("Pls confirm Password:");
+                    String confirmPw = sc.nextLine();
+                    if (!pw.equals(confirmPw)){
+                        System.out.println("Passwords do not match. Registration failed.");
+                        break;
                     }
                     System.out.println("Pls enter Company Name:");
-                    String companyName = sc.next().trim();
+                    String companyName = sc.nextLine().trim();
                     System.out.println("Pls enter Department:");
-                    String department = sc.next().trim();
+                    String department = sc.nextLine().trim();
                     System.out.println("Pls enter Position:");
-                    String position = sc.next().trim();
+                    String position = sc.nextLine().trim();
                     CR newCR = new CR(companyEmail, name,pw,companyName,department,position);
                     repo.getPendingCompanyReps().add(newCR);
                     System.out.println("Registration Successful! Your account is pending approval by CC Staff.");
@@ -102,11 +102,11 @@ public class App {
                     // Handle password change
                     System.out.println("=== Change Password ===");
                     System.out.println("Pls enter UserID:");
-                    String uid = sc.next().trim();
+                    String uid = sc.nextLine().trim();
                     System.out.println("Pls enter Old Password:");
-                    String oldPw = sc.next();
+                    String oldPw = sc.nextLine();
                     System.out.println("Pls enter New Password:");
-                    String newPw = sc.next();
+                    String newPw = sc.nextLine();
                     User loggedInUser = null;
                     for (Student student : repo.getStudents()){
                         if (student.login(uid,oldPw)){
@@ -139,8 +139,7 @@ public class App {
                     return;
                 default:
                     System.out.println("Invalid choice. Please try again.");
-            }while (choice != 0);
-
+            }
+        } while (choice !=0);
     }
-    
 }

@@ -42,13 +42,18 @@ public class repository {
     }
     public ArrayList<CCStaff> loadCCStaff(String filePath){
         ArrayList<ArrayList<String>> data = openFile(filePath);
+        boolean isFirstLine = true;
         for (ArrayList<String> row : data){
+            if (isFirstLine) {
+            isFirstLine = false;
+            continue;
+            }
             CCStaff newStaff = new CCStaff(row.get(0), row.get(1), "password", row.get(3));
             staff.add(newStaff);
         }
         return staff;
     }
-    
+
     public void viewInternships(){
         for (int i = 0; i < internships.size(); i++){
             Internship internship = internships.get(i);
@@ -57,9 +62,14 @@ public class repository {
 
     public ArrayList<Student> loadStudents(String filePath){
         ArrayList<ArrayList<String>> data = openFile(filePath);
+        boolean isFirstLine = true;
         for (ArrayList<String> row : data){
+            if (isFirstLine) {
+            isFirstLine = false;
+            continue;
+            }
             Student newStudent = new Student(row.get(0), row.get(1), "password", Integer.parseInt(row.get(3)), row.get(2));
-            students.add(newStudent); 
+            students.add(newStudent);
         }
         return students;
     }
