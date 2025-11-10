@@ -71,34 +71,7 @@ public class App {
                     break;
                 case 2:
                     // Handle registration (Company Representative)
-                    System.out.println("=== Company Representative Registration ===");
-                    System.out.println("Pls enter Company Email:");
-                    String companyEmail = sc.next().trim();
-                    System.out.println("Pls enter Name:");
-                    String name = sc.next().trim();
-                    boolean dontMatch = true;
-                    String pw = "";
-                    while (dontMatch){
-                        System.out.println("Pls enter Password:");
-                        pw = sc.next();
-                        System.out.println("Pls confirm Password:");
-                        String confirmPw = sc.next();
-                        if (!pw.equals(confirmPw)){
-                            System.out.println("Passwords do not match. Registration failed.");
-                            continue;
-                        } else {
-                            dontMatch = false;
-                        }
-                    }
-                    System.out.println("Pls enter Company Name:");
-                    String companyName = sc.next().trim();
-                    System.out.println("Pls enter Department:");
-                    String department = sc.next().trim();
-                    System.out.println("Pls enter Position:");
-                    String position = sc.next().trim();
-                    CR newCR = new CR(companyEmail, name,pw,companyName,department,position);
-                    repo.getPendingCompanyReps().add(newCR);
-                    System.out.println("Registration Successful! Your account is pending approval by CC Staff.");
+                    boolean result = handleRegistration.registerUser(repo,sc);
                     break;
                 case 3:
                     // Handle password change
