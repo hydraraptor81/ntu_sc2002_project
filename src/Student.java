@@ -41,18 +41,18 @@ public class Student extends User {
                 break;
             case 3:
                 // View My Applications
-          
-   
+
+
                 if (applications.isEmpty()) {
                     System.out.println("You have not applied for any internships yet.");
             } else {
-        
+
                     for (int i = 0; i < applications.size(); i++) {
                         InternshipApplication app = applications.get(i);
                         System.out.println((i + 1) + ". " + app.getInternship().getTitle() + " & Status is: " + app.getApplicationStatus());
         }
     }
-         
+
 
                 break;
             default:
@@ -67,8 +67,8 @@ public class Student extends User {
     public List<InternshipApplication> getApplications() {return applications;}
     public Internship getAcceptedInternship() {return acceptedInternship;}
 
-    public String applyForInternship(Internship internship){ 
-        if (applications.size() >= 3) { 
+    public String applyForInternship(Internship internship){
+        if (applications.size() >= 3) {
         return "You have reached the cap of 3 internship applications. You are not allowed to apply for more internships.";
     }
         if (yearOfStudy < 3 && internship.getLevel() != InternshipLevel.BASIC){
@@ -76,7 +76,7 @@ public class Student extends User {
         }
 
         if (internship.getPreferredMajor() != null && !internship.getPreferredMajor().equalsIgnoreCase(this.major)) {
-             return "You are not eligible for this internship; not preferred major"
+             return "You are not eligible for this internship; not preferred major";
                  }
 
         for (InternshipApplication app : applications) {
