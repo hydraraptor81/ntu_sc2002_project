@@ -7,13 +7,13 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class UserPreferences {
-    private String    majorFilter;
-    private String    levelFilter;
-    private String    statusFilter;
-    private LocalDate closingDateFrom;
-    private LocalDate closingDateTo;
-    private String    companyNameFilter;
-    private String    sortBy = "title";
+    private String    majorFilter = null;
+    private InternshipLevel    levelFilter = null;
+    private Status    statusFilter = null;
+    private LocalDate closingDateFrom= null;
+    private LocalDate closingDateTo = null;
+    private String    companyNameFilter = null;
+    private SortBy    sortBy;
     private boolean   ascending = true;
 
     public void setDefault() {
@@ -23,7 +23,7 @@ public class UserPreferences {
         closingDateFrom   = null;
         closingDateTo     = null;
         companyNameFilter = null;
-        sortBy            = "title";
+        sortBy            = SortBy.TITLE;
         ascending         = true;
     }
 
@@ -42,14 +42,14 @@ public class UserPreferences {
 
     public boolean hasFilters() {
         return (majorFilter       != null && !majorFilter.isEmpty())  ||
-               (levelFilter       != null && !levelFilter.isEmpty())  ||
-               (statusFilter      != null && !statusFilter.isEmpty()) ||
-               closingDateFrom    != null                             ||
+               (levelFilter       != null)                            ||
+               (statusFilter      != null)                            ||
+               closingDateFrom    != null                             || 
                closingDateTo      != null                             ||
                (companyNameFilter != null && !companyNameFilter.isEmpty());
     }
 
-    private boolean passesFilters(Internship internship) {
+    public boolean passesFilters(Internship internship) {
         if (internship == null) {
             return false;
         }
@@ -60,14 +60,14 @@ public class UserPreferences {
             }
         }
 
-        if (levelFilter != null && !levelFilter.isEmpty()) {
-            if (internship.getLevel() == null || !internship.getLevel().name().equalsIgnoreCase(levelFilter)) {
+        if (levelFilter != null) {
+            if (internship.getLevel() == null || !(internship.getLevel() == (levelFilter))) {
                 return false;
             }
         }
 
-        if (statusFilter != null && !statusFilter.isEmpty()) {
-            if (internship.getStatus() == null || !internship.getStatus().name().equalsIgnoreCase(statusFilter)) {
+        if (statusFilter != null) {
+            if (internship.getStatus() == null || !(internship.getStatus() == (statusFilter))) {
                 return false;
             }
         }
@@ -92,53 +92,49 @@ public class UserPreferences {
         return true;
     }
 
-    private Comparator<Internship> getComparator() {
+    public Comparator<Internship> getComparator() {
         if (sortBy == null) {
-            sortBy = "title";
+            sortBy = SortBy.TITLE;
         }
-        switch (sortBy.toLowerCase()) {
-            case "company":
-            case "companyname":
+        switch (sortBy) {
+            case COMPANYNAME:
                 return Comparator.comparing(i -> {
                     String comp = i.getCompanyName();
                     return comp == null ? "" : comp.toLowerCase();
                 });
 
-            case "closingdate":
+            case CLOSINGDATE:
                 return Comparator.comparing(Internship::getCloseDate, (d1, d2) -> {
-                    if (d1 == null && d2 == null)
+                    if (d1 == null && d2 == null) 
                         return 0;
 
-                    if (d1 == null)
+                    if (d1 == null) 
                         return -1;
 
-                    if (d2 == null)
+                    if (d2 == null) 
                         return 1;
 
                     return d1.compareTo(d2);
                 });
 
-            case "openingdate":
+            case OPENINGDATE:
                 return Comparator.comparing(Internship::getOpenDate, (d1, d2) -> {
-                    if (d1 == null && d2 == null)
+                    if (d1 == null && d2 == null) 
                         return 0;
 
-                    if (d1 == null)
+                    if (d1 == null) 
                         return -1;
 
-                    if (d2 == null)
+                    if (d2 == null) 
                         return 1;
 
                     return d1.compareTo(d2);
                 });
 
-            case "level":
-                return Comparator.comparing(i -> {
-                    String level = i.getLevel().name();
-                    return level == null ? "" : level.toLowerCase();
-                });
+            case LEVEL:
+                return Comparator.comparing(Internship::getLevel);
 
-            case "title":
+            case TITLE:
             default:
                 return Comparator.comparing(i -> {
                     String title = i.getTitle();
@@ -147,7 +143,7 @@ public class UserPreferences {
         }
     }
 
-    // Getters and setters
+    // Getters and setters 
     public String getMajorFilter() {
         return majorFilter;
     }
@@ -156,19 +152,19 @@ public class UserPreferences {
         this.majorFilter = majorFilter;
     }
 
-    public String getLevelFilter() {
+    public InternshipLevel getLevelFilter() {
         return levelFilter;
     }
 
-    public void setLevelFilter(String levelFilter) {
+    public void setLevelFilter(InternshipLevel levelFilter) {
         this.levelFilter = levelFilter;
     }
 
-    public String getStatusFilter() {
+    public Status getStatusFilter() {
         return statusFilter;
     }
 
-    public void setStatusFilter(String statusFilter) {
+    public void setStatusFilter(Status statusFilter) {
         this.statusFilter = statusFilter;
     }
 
@@ -196,11 +192,11 @@ public class UserPreferences {
         this.companyNameFilter = companyNameFilter;
     }
 
-    public String getSortBy() {
+    public SortBy getSortBy() {
         return sortBy;
     }
 
-    public void setSortBy(String sortBy) {
+    public void setSortBy(SortBy sortBy) {
         this.sortBy = sortBy;
     }
 

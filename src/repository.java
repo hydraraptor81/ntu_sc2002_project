@@ -58,10 +58,17 @@ public class repository {
         return staff;
     }
     
-    public void viewInternships(){
+    public void viewInternships(repository repo, UserPreferences prefs){
+        ArrayList<Internship> filteredInternships = new ArrayList<>();
         for (int i = 0; i < internships.size(); i++){
             Internship internship = internships.get(i);
-            
+            if (prefs.passesFilters(internship)){
+                filteredInternships.add(internship);
+            }
+        }
+        Comparator<Internship> comparator = prefs.getComparator();
+        for (int i = 0; i < filteredInternships.size(); i++){
+            ;
         }
     }
 
@@ -81,41 +88,5 @@ public class repository {
             }
         }
         return students;
-    }
-    public ArrayList<Internship> sortDefault(ArrayList<Internship> unsorted){
-        ArrayList<Internship> sorted = unsorted.stream().sorted().collect(java.util.stream.Collectors.toCollection(ArrayList::new));
-        return sorted;
-    }
-    public ArrayList<Internship> sortBySlots(ArrayList<Internship> unsorted){
-        ArrayList<Internship> sorted = unsorted.stream().sorted(Comparator.comparing(Internship::getSlots)).collect(Collectors.toCollection(ArrayList::new));
-        return sorted;
-    }
-    public ArrayList<Internship> sortByOpeningDate(ArrayList<Internship> unsorted){
-        ArrayList<Internship> sorted = unsorted.stream().sorted(Comparator.comparing(Internship::getOpenDate)).collect(Collectors.toCollection(ArrayList::new));
-        return sorted;
-    }
-    public ArrayList<Internship> sortByClosingDate(ArrayList<Internship> unsorted){
-        ArrayList<Internship> sorted = unsorted.stream().sorted(Comparator.comparing(Internship::getCloseDate)).collect(Collectors.toCollection(ArrayList::new));
-        return sorted;
-    }
-    public ArrayList<Internship> sortByCompanyName(ArrayList<Internship> unsorted){
-        ArrayList<Internship> sorted = unsorted.stream().sorted(Comparator.comparing(Internship::getCompanyName)).collect(Collectors.toCollection(ArrayList::new));
-        return sorted;
-    }
-    public ArrayList<Internship> sortByLevel(ArrayList<Internship> unsorted){
-        ArrayList<Internship> sorted = unsorted.stream().sorted(Comparator.comparing(Internship::getLevel)).collect(Collectors.toCollection(ArrayList::new));
-        return sorted;
-    }
-    public ArrayList<Internship> sortByCompanyName(ArrayList<Internship> unsorted, String major){
-        ArrayList<Internship> sorted = unsorted.stream().sorted(Comparator.comparing(Internship::getCompanyName)).collect(Collectors.toCollection(ArrayList::new));
-        return sorted;
-    }
-    public ArrayList<Internship> filterByPreferedMajors(ArrayList<Internship> unsorted, String major){
-        ArrayList<Internship> sorted = unsorted.stream().filter(internship -> internship.getPreferredMajor().contains(major)).collect(Collectors.toCollection(ArrayList::new));
-        return sorted;
-    }
-    public ArrayList<Internship> filterByVisibility(ArrayList<Internship> unsorted){
-        ArrayList<Internship> sorted = unsorted.stream().filter(Internship::isVisible).collect(Collectors.toCollection(ArrayList::new));
-        return sorted;
     }
 }
