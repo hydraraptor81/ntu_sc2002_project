@@ -1,80 +1,195 @@
 package src;
 
-import java.util.List;
+import java.util.ArrayList;
+import java.util.Scanner;
 
 public class CCStaff extends User {
     private final String staffDepartment;
+    private static Scanner sc = new Scanner(System.in);
 
     public CCStaff(String userID, String name, String password, String staffDepartment) {
         super(userID, name, password);
         this.staffDepartment = staffDepartment;
     }
-
     public String getStaffDepartment() {
         return staffDepartment;
     }
 
-    public String approveCompanyRep(CompanyRepresentative rep) {
+    public void menuCCStaff(repository repo){
+        System.out.println("Welcome, " + this.getName() + " (Department: " + this.getStaffDepartment() + ")");
+        System.out.println("1. Approve Company Representative");
+        System.out.println("2. Approve Internship Opportunity");
+        System.out.println("3. Reject Internship Opportunity");
+        System.out.println("4. Approve Withdrawal Request");
+        System.out.println("5. Reject Withdrawal Request");
+        System.out.println("6. Generate Report");
+        System.out.println("7. Logout");
+        int choice = sc.nextInt();
+        switch (choice){
+            case 1:
+                viewPendingCompanyReps(repo);
+                System.out.println("Pls enter representative number to approve:");
+                int repIndex = sc.nextInt() - 1;
+                CR repToApprove = repo.getPendingCompanyReps().get(repIndex);
+                approveCompanyRep(repToApprove);
+                repo.getCompanyReps().add(repToApprove);
+                repo.getPendingCompanyReps().remove(repToApprove);
+                break;
+                // Approve Company Representative
+            case 2:
+                viewPendingInternships(repo);
+                System.out.println("Pls enter internship number to approve:");
+                int internIndex = sc.nextInt() - 1;
+                Internship internToApprove = repo.getPendingInternships().get(internIndex);
+                approveInternshipOpportunity(internToApprove);
+                repo.getInternships().add(internToApprove);
+                repo.getPendingInternships().remove(internToApprove);
+                break;
+                // Approve Internship Opportunity
+            case 3:
+                viewPendingInternships(repo);
+                System.out.println("Pls enter internship number to reject:");
+                int internRejectIndex = sc.nextInt() - 1;
+                Internship internToReject = repo.getPendingInternships().get(internRejectIndex);
+                rejectInternshipOpportunity(internToReject);
+                repo.getPendingInternships().remove(internToReject);
+                break;
+                // Reject Internship Opportunity
+            case 4:
+                viewPendingWithdrawals(repo);
+                System.out.println("Pls enter withdrawal request number to approve:");
+                int withdrawIndex = sc.nextInt() - 1;
+                InternshipApplication appToApprove = repo.getWithdrawals().get(withdrawIndex);
+                approveWithdrawal(appToApprove);
+                repo.getWithdrawals().remove(appToApprove);
+                break;
+                // Approve Withdrawal Request
+            case 5:
+                viewPendingWithdrawals(repo);
+                System.out.println("Pls enter withdrawal request number to reject:");
+                int withdrawRejectIndex = sc.nextInt() - 1;
+                InternshipApplication appToReject = repo.getWithdrawals().get(withdrawRejectIndex);
+                rejectWithdrawal(appToReject);
+                repo.getWithdrawals().remove(appToReject);
+                break;
+                // Reject Withdrawal Request
+            case 6:
+                String report = generateReport(repo.getInternships());
+                System.out.println(report);
+                break;
+                // Generate Report
+            case 7:
+                System.out.println("Logging out...");
+                break;
+                // Logout
+        } while (choice != 7);
+    }
+    public void viewPendingCompanyReps(repository repo){
+        ArrayList<CR> pendingReps = repo.getPendingCompanyReps();
+        if (pendingReps.isEmpty()){
+            System.out.println("No pending company representatives for approval.");
+            return;
+        }
+        System.out.println("Pending Company Representatives:");
+        for (int i = 0; i < pendingReps.size(); i++){
+            CR rep = pendingReps.get(i);
+            System.out.println((i+1) + ". " + rep.getName() + " (Company: " + rep.getCompanyName() + ")");
+        }
+    }
+    public void viewPendingInternships(repository repo){
+        ArrayList<Internship> pendingInternships = repo.getPendingInternships();
+        if (pendingInternships.isEmpty()){
+            System.out.println("No pending internships for approval.");
+            return;
+        }
+        System.out.println("Pending Internships:");
+        for (int i = 0; i < pendingInternships.size(); i++){
+            Internship internship = pendingInternships.get(i);
+            System.out.println((i+1) + ". " + internship.getTitle() + " (Company: " + internship.getCompanyName() + ")");
+        }
+    }
+    public void viewPendingWithdrawals(repository repo){
+        ArrayList<InternshipApplication> withdrawals = repo.getWithdrawals();
+        if (withdrawals.isEmpty()){
+            System.out.println("No pending withdrawal requests.");
+            return;
+        }
+        System.out.println("Pending Withdrawal Requests:");
+        for (int i = 0; i < withdrawals.size(); i++){
+            InternshipApplication application = withdrawals.get(i);
+            System.out.println((i+1) + ". " + application.getStudent().getName() + " (Internship: " + application.getInternship().getTitle() + ")");
+        }
+    }
+    public void approveCompanyRep(CR rep) {
         if (rep == null) {
-            return "Invalid company representative";
+            System.out.println("Invalid company representative");
+            return;
         }
 
         if (!rep.isApproved()) {
             rep.setApproved(true);
-            return "Company representative approved successfully";
+            System.out.println("Company representative approved successfully");
+            return;
         }
-
-        return "Company representative was already approved";
+        System.out.println("Company representative was already approved");
+        return;
     }
 
-    public String approveInternshipOpportunity(Internship internship) {
+    public void approveInternshipOpportunity(Internship internship) {
         if (internship == null) {
-            return "Invalid internship opportunity";
+            System.out.println("invalid internship opportunity");
+            return;
         }
 
         if (internship.getStatus().equalsIgnoreCase("Approved")) {
-            return "Internship opportunity was already approved";
+            System.out.println("Internship opportunity was already approved");
+            return;
         }
 
         internship.setStatus("Approved");
         internship.setVisible(true);
-
-        return "Internship opportunity approved successfully";
+        System.out.println("Internship opportunity approved successfully");
+        return;
     }
 
-    public String rejectInternshipOpportunity(Internship internship) {
+    public void rejectInternshipOpportunity(Internship internship) {
         if (internship == null) {
-            return "Invalid internship opportunity";
+            System.out.println("Invalid internship opportunity");
+            return;
         }
 
         internship.setStatus("Rejected");
         internship.setVisible(false);
-
-        return "Internship opportunity rejected";
+        System.out.println("Internship opportunity rejected");
+        return;
     }
 
-    public String approveWithdrawal(InternshipApplication application) {
+    public void approveWithdrawal(InternshipApplication application) {
         if (application == null) {
-            return "Invalid application";
+            System.out.println("Invalid application");
+            return;
         }
 
         if (!application.getStatus().equalsIgnoreCase("Withdrawn")) {
-            application.withdrawApplication();
-            return "Withdrawal approved";
+            application.approveWithdrawal();
+            System.out.println("Withdrawal approved");
+            return;
         }
-
-        return "Application was already withdrawn";
+        System.out.println("Application was already withdrawn");
+        return;
     }
 
-    public String rejectWithdrawal(InternshipApplication application) {
+    public void rejectWithdrawal(InternshipApplication application) {
         if (application == null) {
-            return "Invalid application";
+            System.out.println("Invalid application");
+            return;
         }
-        
-        return "Withdrawal request rejected";
+        application.rejectWithdrawal();
+        System.out.println("Withdrawal request rejected");
+        return;
     }
 
-    public String generateReport(List<Internship> internships) {
+    public String generateReport(ArrayList<Internship> internships) {
         if (internships == null || internships.isEmpty()) {
             return "No internships to report.";
         }

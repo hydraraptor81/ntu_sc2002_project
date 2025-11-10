@@ -23,7 +23,7 @@ public class CR extends User{
     public ArrayList<Internship> getCreatedInternships(){return createdInternships;}
     public void setApproved(boolean approved){this.approved=approved;}
 
-    public void menuCR(){
+    public void menuCR(repository repo){
         if (!isApproved()){
             System.out.println("Your account is not approved yet. Pls wait for CC Staff to approve it.");
             return;
@@ -81,6 +81,24 @@ public class CR extends User{
                 String title = sc.next();
                 System.out.println("Enter Description:");
                 String description = sc.next();
+                System.out.println("Enter Level:");
+                System.out.println("1. Basic");
+                System.out.println("2. Intermediate");
+                System.out.println("3. Advanced");
+                int levelChoice = sc.nextInt();
+                String level = "";
+                switch (levelChoice) {
+                    case 1:
+                        level = "Basic";
+                        break;
+                    case 2:
+                        level = "Intermediate";
+                        break;
+                    case 3:
+                        level = "Advanced";         
+                    default:
+                        break;
+                }
                 System.out.println("Enter Preferred Majors (comma separated):");
                 String majorsInput = sc.next();
                 ArrayList<String> preferredMajors = new ArrayList<>();
@@ -95,7 +113,7 @@ public class CR extends User{
                 System.out.println("Enter Closing Date (YYYY-MM-DD):");
                 String closingDateStr = sc.next();
                 LocalDate closingDate = LocalDate.parse(closingDateStr);
-                createInternship(title, description, getCompanyName(), this, preferredMajors, slots, openingDate, closingDate);
+                createInternship(title, description,level, getCompanyName(), this, preferredMajors, slots, openingDate, closingDate,repo);
                 System.out.println("Internship Created Successfully!");
                 break;
             case 3:
@@ -107,13 +125,20 @@ public class CR extends User{
         } while (choice != 3);
     }
     
-    public void createInternship(String title,String description,String companyName,CR companyRepresentativeInCharge, ArrayList<String> prefferedMajors,int slots,LocalDate openingDate,LocalDate closingDate){
+    public void createInternship(String title,String description,String level,String companyName,CR companyRepresentativeInCharge, ArrayList<String> prefferedMajors,int slots,LocalDate openingDate,LocalDate closingDate,repository repo){
         if (createdInternships.size() >= 5){
             System.out.println("You have reached the maximum number of created internships (5). Cannot create more.");
             return;
         }
+        for (Internship internship : createdInternships){
+            if (internship.getTitle().equalsIgnoreCase(title)){
+                System.out.println("An internship with this title already exists. Please choose a different title.");
+                return;
+            }
+        }
         Internship newInternshipOpportunity = new Internship(title, description, "Pending", prefferedMajors, openingDate, closingDate, companyName, companyRepresentativeInCharge, slots);
         createdInternships.add(newInternshipOpportunity);
+        repo.getPendingInternships().add(newInternshipOpportunity);
         return;
     }
     public void viewCreatedInternships(){

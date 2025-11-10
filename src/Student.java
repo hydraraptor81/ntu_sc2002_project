@@ -2,6 +2,7 @@
 package src;
 
 import java.util.List;
+import java.util.Scanner;
 import java.util.ArrayList;
 
 public class Student extends User {
@@ -9,6 +10,7 @@ public class Student extends User {
     private String major;
     private List<InternshipApplication> applications;
     private Internship acceptedInternship;
+    private static Scanner sc = new Scanner(System.in);
 
 
     public Student(String UserID, String Name, String Password, int yearOfStudy, String major){
@@ -21,6 +23,30 @@ public class Student extends User {
         this.applications = new ArrayList<>();
         this.acceptedInternship = null;
     }
+    public void menuStudent(repository repo){
+        System.out.println("Welcome, " + this.getName() + " (Student)");
+        System.out.println("1. View Available Internships");
+        System.out.println("2. Apply for Internship");
+        System.out.println("3. View My Applications");
+        System.out.println("4. Logout");
+        int choice = sc.nextInt();
+        switch (choice){
+            case 1:
+                // View Available Internships
+                break;
+            case 2:
+                // Apply for Internship
+                break;
+            case 3:
+                // View My Applications
+                break;
+            case 4:
+                // Logout
+                break;
+            default:
+                System.out.println("Invalid choice. Please try again.");
+        }while (choice != 4);
+    }
     private boolean isValidStudentID(String userID) {
         return userID.matches("U\\d{7}[A-Za-z]");
     }
@@ -30,6 +56,9 @@ public class Student extends User {
     public Internship getAcceptedInternship() {return acceptedInternship;}
 
     public String applyForInternship(Internship internship){
+        if (yearOfStudy > 2 && !internship.getLevel().equalsIgnoreCase("Basic")){
+            return "You are not eligible to apply for this internship.";
+        }
         InternshipApplication application = new InternshipApplication(this, internship);
         applications.add(application);
         internship.addApplication(application);
