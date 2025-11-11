@@ -38,10 +38,11 @@ public class MenuCR {
                 case 1:
                     if (cr.getCreatedInternships().isEmpty()) break;
                     System.out.println("Pls enter internship number");
-                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size()) - 1;
+                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size());
                     if (index == -1){
                         break;
                     }
+                    index -= 1;
                     internship = cr.getCreatedInternships().get(index);
                     cr.viewApplications(internship);
                     if (internship.getApplications().isEmpty()) break;
@@ -73,10 +74,11 @@ public class MenuCR {
                 case 2:
                     if (cr.getCreatedInternships().isEmpty()) break;
                     System.out.println("Pls enter internship number");
-                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size()) - 1;
+                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size());
                     if (index == -1){
                         break;
                     }
+                    index -= 1;
                     internship = cr.getCreatedInternships().get(index);
                     System.out.println("Current slots: " + internship.getSlots());
                     System.out.println("Enter new number of slots:");
@@ -92,10 +94,11 @@ public class MenuCR {
                 case 3:
                     if (cr.getCreatedInternships().isEmpty()) break;
                     System.out.println("Pls enter internship number");
-                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size()) - 1;
+                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size());
                     if (index == -1){
                         break;
                     }
+                    index -= 1;
                     internship = cr.getCreatedInternships().get(index);
                     cr.toggleVisibility(internship);
                     System.out.println("Visibility toggled successfully.");
@@ -155,11 +158,12 @@ public class MenuCR {
                     for (int i = 0; i < VALID_MAJORS.length; i++){
                         System.out.println(i+1 + ". " + VALID_MAJORS[i]);
                     }
-                    int major = getValidatedChoice(sc, 1, VALID_MAJORS.length) - 1;
-                    if (major == -1){
+                    int majorIndex = getValidatedChoice(sc, 1, VALID_MAJORS.length);
+                    if (majorIndex == -1){
                         break;
                     }
-                    String preferredMajors = VALID_MAJORS[major];
+                    majorIndex -= 1;
+                    String preferredMajors = VALID_MAJORS[majorIndex];
                     preferredMajors = preferredMajors.toLowerCase();
 
                     System.out.println("Number of Slots:");

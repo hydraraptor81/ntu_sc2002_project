@@ -25,11 +25,9 @@ public class MenuCCStaff {
             staff.dashboard(repo);
 	        System.out.println("1. Approve Company Representative");
 	        System.out.println("2. Approve/Reject Internship Opportunity");
-	        System.out.println("3. Reject Internship Opportunity");
-	        System.out.println("4. Approve Withdrawal Request");
-	        System.out.println("5. Reject Withdrawal Request");
-	        System.out.println("6. Generate Report");
-	        System.out.println("7. Logout");
+	        System.out.println("3. Approve/Reject Withdrawal Request");
+	        System.out.println("4. Generate Report");
+	        System.out.println("5. Logout");
 	        choice = getValidatedChoice(sc, 1, 7);
             if (choice == -1){
                 return;
@@ -38,10 +36,11 @@ public class MenuCCStaff {
 	            case 1:
 	                staff.viewPendingCompanyReps(repo);
 	                System.out.println("Pls enter representative number to approve:");
-	                int repIndex = getValidatedChoice(sc, 1, repo.getPendingCompanyReps().size()) -1;
+	                int repIndex = getValidatedChoice(sc, 1, repo.getPendingCompanyReps().size());
                     if (repIndex == -1){
                         break;
                     }
+                    repIndex -=1;
 	                CR repToApprove = repo.getPendingCompanyReps().get(repIndex);
 	                staff.approveCompanyRep(repToApprove);
 	                repo.getCompanyReps().add(repToApprove);
@@ -51,10 +50,11 @@ public class MenuCCStaff {
 	            case 2:
 	                staff.viewPendingInternships(repo);
                     System.out.println("Pls enter internship number to approve/reject:");
-	                int internIndex = getValidatedChoice(sc, 1, repo.getPendingInternships().size())-1;
+	                int internIndex = getValidatedChoice(sc, 1, repo.getPendingInternships().size());
                     if (internIndex == -1){
                         break;
                     }
+                    internIndex -= 1;
                     Internship intern = repo.getPendingInternships().get(internIndex);
 
 	                System.out.println("1. Approve Internship Opportunity");
@@ -85,6 +85,7 @@ public class MenuCCStaff {
 	                if (withdrawIndex == -1){
                         break;
                     }
+                    withdrawIndex -= 1;
                     InternshipApplication app = repo.getWithdrawals().get(withdrawIndex);
 	                
                     System.out.println("1. Approve Withdrawal");

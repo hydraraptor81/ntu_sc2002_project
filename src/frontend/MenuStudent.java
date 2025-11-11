@@ -148,10 +148,11 @@ public class MenuStudent {
                         case 5:
                             ArrayList<Internship> filteredInternships = student.viewInternships(repo, prefs);
                             System.out.println("Enter the internship number to apply for:");
-                            int index  = getValidatedChoice(sc, 1, filteredInternships.size())-1;
+                            int index  = getValidatedChoice(sc, 1, filteredInternships.size());
                             if (index == -1){
                                 break;
                             }
+                            index -= 1;
                             String result = student.applyForInternship(filteredInternships.get(index));
                             System.out.println(result);
                             break;
@@ -160,10 +161,11 @@ public class MenuStudent {
             case 2:
                 if (!haveApplied)  break;
                 System.out.println("Enter the internship number to accept:");
-                int internNum = getValidatedChoice(sc, 1, student.getApplications().size()+1) - 1;
+                int internNum = getValidatedChoice(sc, 1, student.getApplications().size()+1);
                 if (internNum == -1){
                     break;
                 }
+                internNum -= 1;
                 InternshipApplication appToAccept = student.getApplications().get(internNum);
                 boolean result = student.acceptInternship(appToAccept.getInternship());
                 if (result){        
