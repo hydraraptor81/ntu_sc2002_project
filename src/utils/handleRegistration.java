@@ -1,5 +1,7 @@
-package src;
+package utils;
 import java.util.Scanner;
+import repo.*;
+import models.*;
 
 public class handleRegistration {
     private static repository repo;

@@ -1,8 +1,9 @@
-package src;
+package models;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import repo.*;
 
 public class Internship {
     private String title;
@@ -50,6 +51,7 @@ public class Internship {
     public LocalDate getCloseDate() { return closeDate; }
     public Status getStatus() { return status; }
     public String getCompanyName() { return companyName; }
+    public CR getRepresentative() { return representative; }
     public boolean isVisible() { return isVisible; }
     public ArrayList<InternshipApplication> getApplications() { return applications; }
     public ArrayList<InternshipApplication> getPending() { return pending; }
@@ -161,7 +163,7 @@ public class Internship {
                 "title='" + title + '\'' +
                 ", level='" + level + '\'' +
                 ", preferredMajor='" + preferredMajor + '\'' +
-                ", status='" + status + '\'' +
+                ", slots='" + availableSlots + '\'' +
                 ", company='" + companyName + '\'' +
                 ", visible=" + isVisible +
                 '}';

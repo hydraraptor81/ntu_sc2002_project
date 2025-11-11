@@ -1,4 +1,4 @@
-package src;
+package repo;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Scanner;
 import java.util.stream.Collectors;
+import models.*;
 
 public class repository {
     private ArrayList<CCStaff> staff = new ArrayList<>();

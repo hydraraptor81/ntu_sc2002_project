@@ -1,9 +1,11 @@
-package src;
+package models;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
-import static src.InputUtil.getValidatedChoice;
+import static utils.InputUtil.getValidatedChoice;
+import static utils.InputUtil.getValidatedDate;
 
+import repo.*;
 public class CR extends User{
     private String companyName;
     private String department;
@@ -134,33 +136,24 @@ public class CR extends User{
 
                     System.out.println("Enter Preferred Major (1 only):");
                     String preferredMajors = sc.nextLine();
+                    preferredMajors = preferredMajors.toLowerCase();
 
                     System.out.println("Enter Number of Slots:");
                     int slots;
                     slots = getValidatedChoice(sc, 0, 10);
 
                     System.out.println("Enter Opening Date (YYYY-MM-DD):");
-                    String openingDateStr = sc.nextLine();
-                    LocalDate openingDate;
-                    try {
-                        openingDate = LocalDate.parse(openingDateStr);
-                    } catch (Exception e) {
-                        System.out.println("Invalid date format. Using today's date.");
-                        openingDate = LocalDate.now();
-                    }
+                    LocalDate openingDate = getValidatedDate(sc);
 
                     System.out.println("Enter Closing Date (YYYY-MM-DD):");
-                    String closingDateStr = sc.nextLine();
-                    LocalDate closingDate;
-                    try {
-                        closingDate = LocalDate.parse(closingDateStr);
-                    } catch (Exception e) {
-                        System.out.println("Invalid date format. Using today's date.");
-                        closingDate = LocalDate.now();
-                    }
+                    LocalDate closingDate = getValidatedDate(sc);
 
-                    createInternship(title, description, level, getCompanyName(), this, preferredMajors, slots, openingDate, closingDate, repo);
+                    boolean result = createInternship(title, description, level, getCompanyName(), this, preferredMajors, slots, openingDate, closingDate, repo);
+                    if (result){
                     System.out.println("Internship Created Successfully!");
+                    } else {
+                    System.out.println("Failed to create internship.");
+                    }
                     break;
                 case 3:
                     System.out.println(logout(this.getUserID()));
@@ -171,7 +164,7 @@ public class CR extends User{
         } while (choice != 3);
     }
 
-    public void createInternship(String title,
+    public boolean createInternship(String title,
                                 String description,
                                 InternshipLevel level,
                                 String companyName,
@@ -183,12 +176,12 @@ public class CR extends User{
                                 repository repo){
         if (createdInternships.size() >= 5){
             System.out.println("You have reached the maximum number of created internships (5). Cannot create more.");
-            return;
+            return false;
         }
         for (Internship internship : createdInternships){
             if (internship.getTitle().equalsIgnoreCase(title)){
                 System.out.println("An internship with this title already exists. Please choose a different title.");
-                return;
+                return false;
             }
         }
         Internship newInternshipOpportunity =
@@ -198,7 +191,7 @@ public class CR extends User{
 
         createdInternships.add(newInternshipOpportunity);
         repo.getPendingInternships().add(newInternshipOpportunity);
-        return;
+        return true;
     }
 
     public void viewCreatedInternships(){

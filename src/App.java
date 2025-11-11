@@ -1,14 +1,15 @@
-package src;
-
 import java.util.ArrayList;
 import java.util.Scanner;
-import static src.InputUtil.getValidatedChoice;
+import static utils.InputUtil.getValidatedChoice;
+import utils.handleRegistration;
+import repo.*;
+import models.*;
 
 public class App {
     public static void main(String[] args) {
         repository repo = new repository();
-        repo.loadCCStaff("csv/CCStaff.txt");
-        repo.loadStudents("csv/Student.txt");
+        repo.loadCCStaff("src/csv/sample_staff_list.csv");
+        repo.loadStudents("src/csv/sample_student_list.csv");
         Scanner sc = new Scanner(System.in);
         int choice;
         do {

@@ -1,12 +1,13 @@
 
-package src;
+package models;
 
 import java.util.List;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 import java.util.ArrayList;
 import java.util.Comparator;
-import static src.InputUtil.getValidatedChoice;
+import static utils.InputUtil.getValidatedChoice;
+import repo.*;
 
 public class Student extends User {
     private int yearOfStudy;
@@ -26,6 +27,10 @@ public class Student extends User {
         this.applications = new ArrayList<>();
         this.acceptedInternship = null;
         prefs.setDefault();
+        prefs.setMajorFilter(major);
+        if (this.yearOfStudy <=2){
+            prefs.setLevelFilter(InternshipLevel.BASIC);
+        }
     }
     public int getYearOfStudy() {return yearOfStudy;}
     public String getMajor() {return major;}
@@ -150,13 +155,17 @@ public class Student extends User {
                             break;
                         case 4:
                             prefs.setDefault();
+                            prefs.setMajorFilter(major);
+                            if (this.yearOfStudy <=2){
+                                prefs.setLevelFilter(InternshipLevel.BASIC);
+                            }
                             System.out.println("Filters cleared.");
                             break;
                         case 5:
                             ArrayList<Internship> filteredInternships = viewInternships(repo, prefs);
                             System.out.println("Enter the internship number to apply for:");
                             int index  = getValidatedChoice(sc, 1, filteredInternships.size()+1);
-                            String result = applyForInternship(filteredInternships.get(index));
+                            String result = applyForInternship(filteredInternships.get(index-1));
                             System.out.println(result);
                             break;
                         default:
@@ -196,7 +205,7 @@ public class Student extends User {
         ArrayList<Internship> internships = repo.getInternships();
         for (int i = 0; i < internships.size(); i++){
             Internship internship = internships.get(i);
-            if (prefs.passesFilters(internship) && internship.isVisible()){
+            if (prefs.passesFilters(internship) && internship.isVisible()){ // restricted to visible internships only
                 filteredInternships.add(internship);
             }
         }
@@ -206,7 +215,7 @@ public class Student extends User {
                 .collect(Collectors.toCollection(ArrayList::new));
         for (int i = 0; i < filteredInternships.size(); i++){
             Internship internship = filteredInternships.get(i);
-            System.out.println(internship.toString());
+            System.out.println(i+1 + ", " + internship.toString());
         }
         return filteredInternships;
     }
@@ -228,9 +237,11 @@ public class Student extends User {
                 return "You have already applied for this internship, so unable to apply again.";
         }
         }
+        if (internship.isOpenForApplications()){
         InternshipApplication application = new InternshipApplication(this, internship);
         applications.add(application);
         internship.addApplication(application);
+        }
         return "Application Submitted Successfully";
     }
 

@@ -1,7 +1,7 @@
-package src;
+package models;
 
 import java.time.LocalDate;
-
+import repo.*;
 
 public class InternshipApplication {
     private Student student;
