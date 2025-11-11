@@ -70,22 +70,37 @@ public class CR extends User{
             return;
         }
         for (int i = 0; i< createdInternships.size(); i++){
-            System.out.println((i+1) + ". " + createdInternships.get(i).getTitle() + " (Status: " + createdInternships.get(i).getStatus() + " Visible: " + createdInternships.get(i).isVisible() + "Slots: " + createdInternships.get(i).getSlots() + "Number of applicants: " + createdInternships.get(i).getApplications().size() + ")");
+            System.out.println((i+1) + ". " + createdInternships.get(i).getTitle() + " (Status: " + createdInternships.get(i).getStatus() + " Visible: " + createdInternships.get(i).isVisible() + " Slots: " + createdInternships.get(i).getSlots() + " Number of applicants: " + createdInternships.get(i).getApplications().size() + ")");
         }
+        System.out.println();
         return;
     }
 
     public void viewApplications(Internship internship){
         ArrayList<InternshipApplication> applications = internship.getApplications();
+        ArrayList<InternshipApplication> pending = internship.getPending();
+        ArrayList<InternshipApplication> accepted = internship.getAccepted();
         if (applications.size() == 0){
             System.out.println("No applications found");
             return;
         }
         System.out.println("Slots available: " + internship.getSlots());
+        System.out.println("Applications:");
         for (int i = 0; i< applications.size(); i++){
             InternshipApplication application = applications.get(i);
             System.out.println("Application " + (i+1) + ": " + application.getStudent().getName() + " (UserID: " + application.getStudent().getUserID() + ")");
         }
+        System.out.println("Pending applications:");
+        for (int i = 0; i< pending.size(); i++){
+            InternshipApplication application = pending.get(i);
+            System.out.println("Application " + (i+1) + ": " + application.getStudent().getName() + " (UserID: " + application.getStudent().getUserID() + ")");
+        }
+        System.out.println("Accepted applications:");
+        for (int i = 0; i< accepted.size(); i++){
+            InternshipApplication application = accepted.get(i);
+            System.out.println("Application " + (i+1) + ": " + application.getStudent().getName() + " (UserID: " + application.getStudent().getUserID() + ")");
+        }
+        System.out.println();
         return;
     }
 

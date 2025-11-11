@@ -24,18 +24,24 @@ public class MenuCCStaff {
 	    do {
             staff.dashboard(repo);
 	        System.out.println("1. Approve Company Representative");
-	        System.out.println("2. Approve Internship Opportunity");
+	        System.out.println("2. Approve/Reject Internship Opportunity");
 	        System.out.println("3. Reject Internship Opportunity");
 	        System.out.println("4. Approve Withdrawal Request");
 	        System.out.println("5. Reject Withdrawal Request");
 	        System.out.println("6. Generate Report");
 	        System.out.println("7. Logout");
 	        choice = getValidatedChoice(sc, 1, 7);
+            if (choice == -1){
+                return;
+            }
 	        switch (choice){
 	            case 1:
 	                staff.viewPendingCompanyReps(repo);
 	                System.out.println("Pls enter representative number to approve:");
-	                int repIndex = sc.nextInt() - 1;
+	                int repIndex = getValidatedChoice(sc, 1, repo.getPendingCompanyReps().size()) -1;
+                    if (repIndex == -1){
+                        break;
+                    }
 	                CR repToApprove = repo.getPendingCompanyReps().get(repIndex);
 	                staff.approveCompanyRep(repToApprove);
 	                repo.getCompanyReps().add(repToApprove);
@@ -44,42 +50,65 @@ public class MenuCCStaff {
 	                // Approve Company Representative
 	            case 2:
 	                staff.viewPendingInternships(repo);
-	                System.out.println("Pls enter internship number to approve:");
-	                int internIndex = sc.nextInt() - 1;
-	                Internship internToApprove = repo.getPendingInternships().get(internIndex);
-	                staff.approveInternshipOpportunity(internToApprove);
-	                repo.getInternships().add(internToApprove);
-	                repo.getPendingInternships().remove(internToApprove);
-	                break;
-	                // Approve Internship Opportunity
+                    System.out.println("Pls enter internship number to approve/reject:");
+	                int internIndex = getValidatedChoice(sc, 1, repo.getPendingInternships().size())-1;
+                    if (internIndex == -1){
+                        break;
+                    }
+                    Internship intern = repo.getPendingInternships().get(internIndex);
+
+	                System.out.println("1. Approve Internship Opportunity");
+                    System.out.println("2. Reject Internship Opportunity");
+	                System.out.println("3. Return to menu");
+                    int selInternIndex = getValidatedChoice(sc, 1, 3);
+                    if (selInternIndex == -1){
+                        break;
+                    }
+                    switch (selInternIndex) {
+                        case 1:// Approve Internship Opportunity
+                            staff.approveInternshipOpportunity(intern);
+                            repo.getInternships().add(intern);
+                            repo.getPendingInternships().remove(intern);
+                            break;
+                        case 2://reject internship opportunity
+                            staff.rejectInternshipOpportunity(intern);
+                            repo.getPendingInternships().remove(intern);
+                            break;
+                        case 3:
+                            break;
+                    }
+                    break;
 	            case 3:
-	                staff.viewPendingInternships(repo);
-	                System.out.println("Pls enter internship number to reject:");
-	                int internRejectIndex = sc.nextInt() - 1;
-	                Internship internToReject = repo.getPendingInternships().get(internRejectIndex);
-	                staff.rejectInternshipOpportunity(internToReject);
-	                repo.getPendingInternships().remove(internToReject);
-	                break;
-	                // Reject Internship Opportunity
-	            case 4:
 	                staff.viewPendingWithdrawals(repo);
 	                System.out.println("Pls enter withdrawal request number to approve:");
-	                int withdrawIndex = sc.nextInt() - 1;
-	                InternshipApplication appToApprove = repo.getWithdrawals().get(withdrawIndex);
-	                staff.approveWithdrawal(appToApprove);
-	                repo.getWithdrawals().remove(appToApprove);
-	                break;
-	                // Approve Withdrawal Request
-	            case 5:
-	                staff.viewPendingWithdrawals(repo);
-	                System.out.println("Pls enter withdrawal request number to reject:");
-	                int withdrawRejectIndex = sc.nextInt() - 1;
-	                InternshipApplication appToReject = repo.getWithdrawals().get(withdrawRejectIndex);
-	                staff.rejectWithdrawal(appToReject);
-	                repo.getWithdrawals().remove(appToReject);
-	                break;
-	                // Reject Withdrawal Request
-	            case 6:
+	                int withdrawIndex = getValidatedChoice(sc, 1, repo.getWithdrawals().size());
+	                if (withdrawIndex == -1){
+                        break;
+                    }
+                    InternshipApplication app = repo.getWithdrawals().get(withdrawIndex);
+	                
+                    System.out.println("1. Approve Withdrawal");
+                    System.out.println("2. Reject Withdrawal");
+	                System.out.println("3. Return to menu");
+                    int selWithdrawIndex = getValidatedChoice(sc, 1, 3);
+                    if (selWithdrawIndex == -1){
+                        break;
+                    }
+                    switch (selWithdrawIndex) {
+                        case 1:// Approve Internship Opportunity
+                            staff.approveWithdrawal(app);
+	                        repo.getWithdrawals().remove(app);
+                            break;
+                        case 2://reject internship opportunity
+                            staff.rejectWithdrawal(app);
+	                        repo.getWithdrawals().remove(app);
+                            break;
+                        case 3:
+                            break;
+                    }
+                    break;
+	                
+	            case 4:
                 // View Available Internships
                     int filterChoice;
                     do{
@@ -89,6 +118,9 @@ public class MenuCCStaff {
                         System.out.println("4. Clear Filters and Sorting");
                         System.out.println("5. Back to Main Menu");
                         filterChoice = getValidatedChoice(sc, 1, 5);
+                        if (filterChoice == -1){
+                            break;
+                        }
                         switch (filterChoice){
                             case 1:
                                 staff.viewInternships(repo, prefs);
@@ -105,6 +137,9 @@ public class MenuCCStaff {
                                     System.out.println("6. Company Name");
                                     System.out.println("7. Back");
                                     setFilterChoice = getValidatedChoice(sc, 1, 7);
+                                    if (setFilterChoice == -1){
+                                        break;
+                                    }
                                     switch (setFilterChoice){
                                         case 1:
                                             System.out.println("Enter Major to filter by:");
@@ -154,6 +189,9 @@ public class MenuCCStaff {
                                     System.out.println("5. Closing Date");
                                     System.out.println("6. Back");
                                     setSortby = getValidatedChoice(sc, 1, 6);
+                                    if (setSortby == -1){
+                                        break;
+                                    }
                                     switch (setSortby){
                                         case 1:
                                             prefs.setSortBy(SortBy.TITLE);
@@ -186,16 +224,14 @@ public class MenuCCStaff {
                                 break;
                             case 5:
                                 break;
-                            default:
-                                System.out.println("Invalid choice.");
                     }}while (filterChoice != 5);
                     break;
 	                // Generate Report
-	            case 7:
+	            case 5:
 	                System.out.println("Logging out...");
 	                break;
 	                // Logout
 	            }
-	    } while (choice != 7);
+	    } while (choice != 5);
    }
 }

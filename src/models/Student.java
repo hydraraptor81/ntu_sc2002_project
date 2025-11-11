@@ -34,8 +34,10 @@ public class Student extends User {
     }
     public int getYearOfStudy() {return yearOfStudy;}
     public String getMajor() {return major;}
+    public String getUserID() {return UserID;}
     public ArrayList<InternshipApplication> getApplications() {return applications;}
     public Internship getAcceptedInternship() {return acceptedInternship;}
+    public void setAcceptedInternship(Internship internship) {acceptedInternship = internship;}
     public UserPreferences getPrefs() {return prefs;}
     
     private boolean isValidStudentID(String userID) {
@@ -44,7 +46,7 @@ public class Student extends User {
 
     public boolean dashboard(){
         System.out.println("=== Student Dashboard ===");
-        System.out.println("UserID: " + this.getUserID() + "Major: " + this.getMajor() + "Year of Study: " + this.getYearOfStudy());
+        System.out.println("UserID: " + this.getUserID() + " Major: " + this.getMajor() + " Year of Study: " + this.getYearOfStudy());
         boolean result = false;
         if (acceptedInternship != null){
             System.out.println("Accepted Internship: " + acceptedInternship.getTitle() + " at " + acceptedInternship.getCompanyName());
@@ -69,8 +71,9 @@ public class Student extends User {
                 .collect(Collectors.toCollection(ArrayList::new));
         for (int i = 0; i < filteredInternships.size(); i++){
             Internship internship = filteredInternships.get(i);
-            System.out.println(i+1 + ", " + internship.toString());
+            System.out.println(i+1 + ". Title: " + internship.getTitle() + " Company: "+internship.getCompanyName()+ " Level: "+internship.getLevel() + " Slots: "+internship.getSlots() + " Opening Date: "+ internship.getOpenDate() + " Closing Date: "+ internship.getCloseDate());
         }
+        System.out.println();
         return filteredInternships;
     }
     
@@ -85,7 +88,9 @@ public class Student extends User {
         if (internship.getPreferredMajor() != null && !internship.getPreferredMajor().equalsIgnoreCase(this.major)) {
              return "You are not eligible for this internship; not preferred major";
                  }
-
+        if (acceptedInternship != null){
+            return "You have already accepted an internship.";
+        }
         for (InternshipApplication app : applications) {
             if (app.getInternship().equals(internship)) {
                 return "You have already applied for this internship, so unable to apply again.";
@@ -95,8 +100,10 @@ public class Student extends User {
         InternshipApplication application = new InternshipApplication(this, internship);
         applications.add(application);
         internship.addApplication(application);
-        }
         return "Application Submitted Successfully";
+        }
+        else{return "Application failed";}
+        
     }
 
     public boolean viewMyApplications(){
@@ -108,6 +115,7 @@ public class Student extends User {
             InternshipApplication application = applications.get(i);
             System.out.println((i+1) + ". " + application.toString());
         }
+        System.out.println();
         return true;
     }
     public boolean acceptInternship(Internship internship){
@@ -129,10 +137,15 @@ public class Student extends User {
         if (index != -1) {
             for (int j = 0; j < applications.size(); j++){
                 InternshipApplication application = applications.get(j);
-                if (j != index)
+                if (j != index){
                     application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
-                    application.getInternship().changeSlots(application.getInternship().getSlots()+1);
                     application.getInternship().reject(application.getStudent().getUserID());
+                }
+                else{
+                    application.setApplicationStatus(ApplicationStatus.ACCEPTED);
+                    application.getInternship().accept(this.UserID);
+                    acceptedInternship = application.getInternship();
+                }
             }return true;
         }return false;
     }

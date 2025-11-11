@@ -9,7 +9,6 @@ import models.Internship;
 import models.InternshipApplication;
 import models.Student;
 import models.UserPreferences;
-import repo.InternshipLevel;
 import repo.*;
 
 public class MenuStudent {
@@ -23,6 +22,9 @@ public class MenuStudent {
         System.out.println("2. Accept Applications (Only for Successful Applications)");
         System.out.println("3. Logout");
         choice = getValidatedChoice(sc, 1, 3);
+        if (choice == -1){
+            return;
+        }
         switch (choice){
             case 1:
                 // View Available Internships
@@ -35,6 +37,9 @@ public class MenuStudent {
                     System.out.println("5. Apply for Internships");
                     System.out.println("6. Back to Main Menu");
                     filterChoice = getValidatedChoice(sc, 1, 6);
+                    if (filterChoice == -1){
+                        break;
+                    }
                     switch (filterChoice){
                         case 1:
                             student.viewInternships(repo, prefs);
@@ -51,6 +56,9 @@ public class MenuStudent {
                                 System.out.println("6. Company Name");
                                 System.out.println("7. Back");
                                 setFilterChoice = getValidatedChoice(sc, 1, 7);
+                                if (setFilterChoice == -1){
+                                    break;
+                                }
                                 switch (setFilterChoice){
                                     case 1:
                                         System.out.println("Enter Major to filter by:");
@@ -100,6 +108,9 @@ public class MenuStudent {
                                 System.out.println("5. Closing Date");
                                 System.out.println("6. Back");
                                 setSortby = getValidatedChoice(sc, 1, 6);
+                                if (setSortby == -1){
+                                    break;
+                                }
                                 switch (setSortby){
                                     case 1:
                                         prefs.setSortBy(SortBy.TITLE);
@@ -137,18 +148,22 @@ public class MenuStudent {
                         case 5:
                             ArrayList<Internship> filteredInternships = student.viewInternships(repo, prefs);
                             System.out.println("Enter the internship number to apply for:");
-                            int index  = getValidatedChoice(sc, 1, filteredInternships.size()+1);
-                            String result = student.applyForInternship(filteredInternships.get(index-1));
+                            int index  = getValidatedChoice(sc, 1, filteredInternships.size())-1;
+                            if (index == -1){
+                                break;
+                            }
+                            String result = student.applyForInternship(filteredInternships.get(index));
                             System.out.println(result);
                             break;
-                        default:
-                            System.out.println("Invalid choice.");
                 }}while (filterChoice != 6);
                 break;
             case 2:
                 if (!haveApplied)  break;
                 System.out.println("Enter the internship number to accept:");
                 int internNum = getValidatedChoice(sc, 1, student.getApplications().size()+1) - 1;
+                if (internNum == -1){
+                    break;
+                }
                 InternshipApplication appToAccept = student.getApplications().get(internNum);
                 boolean result = student.acceptInternship(appToAccept.getInternship());
                 if (result){        

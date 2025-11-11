@@ -46,7 +46,7 @@ public class Internship {
     public String getDescription() { return description; }
     public InternshipLevel getLevel() { return level; }
     public String getPreferredMajor() { return preferredMajor; }
-    public int getSlots() { return totalSlots; }
+    public int getSlots() { return availableSlots; }
     public LocalDate getOpenDate() { return openDate; }
     public LocalDate getCloseDate() { return closeDate; }
     public Status getStatus() { return status; }
@@ -90,8 +90,8 @@ public class Internship {
     }
 
     public boolean hasAvailableSlot() {
-        int confirmed = accepted.size();
-        return confirmed < totalSlots;
+        
+        return availableSlots > 0;
     }
 
     public void updateFilledStatus() {
@@ -104,7 +104,7 @@ public class Internship {
     public void approve(String UserId){
         for (int i = 0;i<applications.size();i++ ){
             InternshipApplication application = applications.get(i);
-            if (application.getStudent().UserID.equals(UserId)){
+            if (application.getStudent().UserID.equalsIgnoreCase(UserId)){
                 if (availableSlots <= 0){
                     System.out.println("No slots available");
                     return;
@@ -122,7 +122,7 @@ public class Internship {
     public void accept(String UserId){
         for (int i = 0;i<pending.size();i++ ){
             InternshipApplication application = pending.get(i);
-            if (application.getStudent().UserID.equals(UserId)){
+            if (application.getStudent().UserID.equalsIgnoreCase(UserId)){
                 accepted.add(application);
                 availableSlots -= 1;
                 pending.remove(i);
@@ -136,7 +136,7 @@ public class Internship {
     public void rejectPending(String UserId){
         for (int i = 0;i<pending.size();i++ ){
             InternshipApplication application = pending.get(i);
-            if (application.getStudent().UserID == UserId){
+            if (application.getStudent().UserID.equalsIgnoreCase(UserId)){
                 pending.remove(i);
                 application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
                 System.out.println("Pending application rejected");
@@ -148,7 +148,7 @@ public class Internship {
     public void reject(String UserId){
         for (int i = 0;i<applications.size();i++ ){
             InternshipApplication application = applications.get(i);
-            if (application.getStudent().UserID == UserId){
+            if (application.getStudent().UserID.equalsIgnoreCase(UserId)){
                 application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
                 applications.remove(i);
                 System.out.println("Application rejected");

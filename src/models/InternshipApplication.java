@@ -38,8 +38,15 @@ public class InternshipApplication {
         } else if (applicationStatus == ApplicationStatus.ACCEPTED) {
             internship.getAccepted().remove(this);
             internship.changeSlots(internship.getSlots() + 1);
+            if (internship.getStatus() == Status.FILLED){
+                internship.setStatus(Status.APPROVED);
+            }
         }
         internship.getApplications().remove(this);
+        student.getApplications().remove(this);
+        if (student.getAcceptedInternship() == internship){
+            student.setAcceptedInternship(null);
+        }
         System.out.println("Withdrawal approved");
 
     }

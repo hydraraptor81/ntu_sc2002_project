@@ -21,16 +21,16 @@ public class CCStaff extends User {
 
     public boolean dashboard(repository repo){
         System.out.println("=== CC Staff Dashboard ===");
-        System.out.println("UserID: " + this.getUserID() + "Department: " + this.getStaffDepartment());
+        System.out.println("UserID: " + this.getUserID() + " Department: " + this.getStaffDepartment());
         if (!repo.getPendingCompanyReps().isEmpty()){
             System.out.println("Company Representatives pending approval: " + repo.getPendingCompanyReps().size());
-        }
+        }else{System.out.println("No Company Representatives pending approval");}
         if (!repo.getPendingInternships().isEmpty()){
             System.out.println("Internship Opportunities pending approval: " + repo.getPendingInternships().size());
-        }
+        }else{System.out.println("No Internship Opportunities pending approval");}
         if (!repo.getWithdrawals().isEmpty()){
             System.out.println("Internship Applications pending withdrawal approval: " + repo.getWithdrawals().size());
-        }
+        }else{System.out.println("No Application withdrawals pending approval");}
         return true;
     }   
     public void viewPendingCompanyReps(repository repo){

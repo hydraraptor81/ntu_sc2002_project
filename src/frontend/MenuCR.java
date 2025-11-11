@@ -1,9 +1,12 @@
 package frontend;
 
+import static utils.InputUtil.getValidStudentID;
 import static utils.InputUtil.getValidatedChoice;
 import static utils.InputUtil.getValidatedDate;
+import static utils.InputUtil.VALID_MAJORS;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Scanner;
 import models.Internship;
 import models.CR;
@@ -26,48 +29,62 @@ public class MenuCR {
             System.out.println("4. Create Internship");
             System.out.println("5. Logout");
             choice = getValidatedChoice(sc, 1, 5);
+            if (choice == -1){
+                return;
+            }
             int index;
             Internship internship;
             switch (choice){
                 case 1:
                     if (cr.getCreatedInternships().isEmpty()) break;
                     System.out.println("Pls enter internship number");
-                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size()+1) - 1;
+                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size()) - 1;
+                    if (index == -1){
+                        break;
+                    }
                     internship = cr.getCreatedInternships().get(index);
                     cr.viewApplications(internship);
                     if (internship.getApplications().isEmpty()) break;
                     System.out.println("Enter Application UserID to Approve/Reject:");
-                    String appUserID = sc.nextLine();
+                    String appUserID = getValidStudentID(sc, internship.getApplications());
+                    if (appUserID == null){
+                        break;
+                    }
                     int appChoice;
-                    do {
-                        System.out.println("1. Approve Application");
-                        System.out.println("2. Reject Application");
-                        System.out.println("3. Back to Internship Menu");
-                        appChoice = getValidatedChoice(sc, 1, 3);
-                        switch (appChoice) {
-                            case 1:
-                                cr.approveApplication(internship, appUserID);
-                                break;
-                            case 2:
-                                cr.rejectApplication(internship, appUserID);
-                                break;
-                            case 3:
-                                break;
-                            default:
-                                System.out.println("Invalid choice.");
-                        }
-                    } while (appChoice != 3);
+                    System.out.println("1. Approve Application");
+                    System.out.println("2. Reject Application");
+                    System.out.println("3. Back to Internship Menu");
+                    appChoice = getValidatedChoice(sc, 1, 3);
+                    if (appChoice == -1){
+                        break;
+                    }   
+                    switch (appChoice) {
+                        case 1:
+                            cr.approveApplication(internship, appUserID);
+                            break;
+                        case 2:
+                            cr.rejectApplication(internship, appUserID);
+                            break;
+                        case 3:
+                            break;
+                    }
                     break;
 
                 case 2:
                     if (cr.getCreatedInternships().isEmpty()) break;
                     System.out.println("Pls enter internship number");
-                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size()+1) - 1;
+                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size()) - 1;
+                    if (index == -1){
+                        break;
+                    }
                     internship = cr.getCreatedInternships().get(index);
                     System.out.println("Current slots: " + internship.getSlots());
                     System.out.println("Enter new number of slots:");
                     int newSlots;
                     newSlots = getValidatedChoice(sc, 1, 10);
+                    if (newSlots == -1){
+                        break;
+                    }
                     cr.changeSlots(internship, newSlots);
                     System.out.println("Slots updated successfully.");
                     break;
@@ -75,7 +92,10 @@ public class MenuCR {
                 case 3:
                     if (cr.getCreatedInternships().isEmpty()) break;
                     System.out.println("Pls enter internship number");
-                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size()+1) - 1;
+                    index = getValidatedChoice(sc, 1, cr.getCreatedInternships().size()) - 1;
+                    if (index == -1){
+                        break;
+                    }
                     internship = cr.getCreatedInternships().get(index);
                     cr.toggleVisibility(internship);
                     System.out.println("Visibility toggled successfully.");
@@ -85,16 +105,36 @@ public class MenuCR {
                     System.out.println("Creating Internship:");
                     System.out.println("Enter Title:");
                     String title = sc.nextLine();
+                    boolean titleExist = false;
+                    for (Internship internship2 : repo.getInternships()){
+                        if (internship2.getTitle() == title){
+                            titleExist = true;
+                            break;
+                        }
+                    }
+                    for (Internship internship3 : repo.getPendingInternships()){
+                        if (internship3.getTitle() == title){
+                            titleExist = true;
+                            break;
+                        }
+                    }
+                    if (titleExist){
+                        System.out.println("Title alr exist");
+                        break;
+                    }
 
                     System.out.println("Enter Description:");
                     String description = sc.nextLine();
 
-                    System.out.println("Enter Level:");
+                    System.out.println("Level:");
                     System.out.println("1. Basic");
                     System.out.println("2. Intermediate");
                     System.out.println("3. Advanced");
                     int levelChoice;
                     levelChoice = getValidatedChoice(sc, 0, 3);
+                    if (levelChoice == -1){
+                        break;
+                    }
                     InternshipLevel level = InternshipLevel.BASIC;
                     switch (levelChoice) {
                         case 1:
@@ -110,20 +150,35 @@ public class MenuCR {
                             System.out.println("Invalid choice. Defaulting to BASIC.");
                     }
 
-                    System.out.println("Enter Preferred Major (1 only):");
-                    String preferredMajors = sc.nextLine();
+                    
+                    System.out.println("Preferred Major (1 only):");
+                    for (int i = 0; i < VALID_MAJORS.length; i++){
+                        System.out.println(i+1 + ". " + VALID_MAJORS[i]);
+                    }
+                    int major = getValidatedChoice(sc, 1, VALID_MAJORS.length) - 1;
+                    if (major == -1){
+                        break;
+                    }
+                    String preferredMajors = VALID_MAJORS[major];
                     preferredMajors = preferredMajors.toLowerCase();
 
-                    System.out.println("Enter Number of Slots:");
+                    System.out.println("Number of Slots:");
                     int slots;
                     slots = getValidatedChoice(sc, 0, 10);
+                    if (slots == -1){
+                        break;
+                    }
 
-                    System.out.println("Enter Opening Date (YYYY-MM-DD):");
+                    System.out.println("Opening Date (YYYY-MM-DD):");
                     LocalDate openingDate = getValidatedDate(sc);
-
-                    System.out.println("Enter Closing Date (YYYY-MM-DD):");
+                    if (openingDate == null){
+                        break;
+                    }
+                    System.out.println("Closing Date (YYYY-MM-DD):");
                     LocalDate closingDate = getValidatedDate(sc);
-
+                    if (closingDate == null){
+                        break;
+                    }
                     boolean result = cr.createInternship(title, description, level, cr.getCompanyName(), cr, preferredMajors, slots, openingDate, closingDate, repo);
                     if (result){
                     System.out.println("Internship Created Successfully!");
@@ -134,8 +189,6 @@ public class MenuCR {
                 case 5:
                     System.out.println(cr.logout(cr.getUserID()));
                     break;
-                default:
-                    System.out.println("Invalid choice. Please try again.");
             }
         } while (choice != 5);
     }

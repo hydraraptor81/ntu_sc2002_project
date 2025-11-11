@@ -22,6 +22,9 @@ public class Menu {
             System.out.println("3. Change Password");
             System.out.println("0. Exit");
             choice = getValidatedChoice(sc, 0, 3);
+            if (choice == -1){
+                return;
+            }
           switch (choice) {
                 case 1:
                     // Handle login
@@ -62,7 +65,6 @@ public class Menu {
                             }
                         }
                         if (loggedInUser != null){
-                            System.out.println("Login Successful! Welcome, " + loggedInUser.getName());
                             if (loggedInUser instanceof CCStaff){
                                 MenuCCStaff.menuCCStaff(repo,sc,((CCStaff) loggedInUser));
                             } else if (loggedInUser instanceof CR){
