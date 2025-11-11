@@ -41,4 +41,9 @@ public abstract class User {
         System.out.println("Password Change Failed");
         return false;
     };
+
+    public boolean dashboard(){
+        System.out.println("Welcome to the Internship portal Dashboard, " + this.Name);
+        return true;
+    }
 }

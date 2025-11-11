@@ -42,5 +42,19 @@ public final class InputUtil {
             }
         }
     }
+
+    public static String getValidUserID(Scanner sc, char firstChar, int length) {
+        String userID;
+        String pattern = firstChar + "\\d{" + (length - 1) + "}";
+        while (true) {
+            System.out.print("Enter UserID: ");
+            userID = sc.nextLine().trim();
+            if (userID.matches(pattern)) {
+                return userID;
+            } else {
+                System.out.println("Invalid UserID format. It should start with '" + firstChar + "' followed by " + (length - 1) + " digits.");
+            }
+        }
+    }
 }
 

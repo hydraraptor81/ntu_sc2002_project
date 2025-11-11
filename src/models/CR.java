@@ -27,142 +27,12 @@ public class CR extends User{
     public ArrayList<Internship> getCreatedInternships(){return createdInternships;}
     public void setApproved(boolean approved){this.approved=approved;}
 
-    public void menuCR(repository repo, Scanner sc){
-        int choice;
-        if (!isApproved()){
-            System.out.println("Your account is not approved yet. Pls wait for CC Staff to approve it.");
-            return;
-        }
-        do {
-            System.out.println("Welcome, " + this.getName() + " (Company: " + this.getCompanyName() + ")");
-            System.out.println("1. View Created Internships");
-            System.out.println("2. Create Internship");
-            System.out.println("3. Logout");
-            choice = getValidatedChoice(sc, 1, 3);
-            switch (choice){
-                case 1:
-                    viewCreatedInternships();
-                    if (createdInternships.isEmpty()) break;
-                    System.out.println("Pls enter internship number");
-                    int index;
-                    index = getValidatedChoice(sc, 1, 5) - 1;
-
-                    if (index < 0 || index >= createdInternships.size()) {
-                        System.out.println("Invalid internship number.");
-                        break;
-                    }
-
-                    Internship internship = createdInternships.get(index);
-                    int sel;
-                    do {
-                        System.out.println("1. View Applications");
-                        System.out.println("2. Change Slots");
-                        System.out.println("3. Toggle Visibility");
-                        System.out.println("4. Back to Main Menu");
-                        sel = getValidatedChoice(sc, 1, 4);
-                        switch (sel) {
-                           case 1:
-                                viewApplications(internship);
-                                if (internship.getApplications().isEmpty()) break;
-                                System.out.println("Enter Application UserID to Approve/Reject:");
-                                String appUserID = sc.nextLine();
-                                int appChoice;
-                                do {
-                                    System.out.println("1. Approve Application");
-                                    System.out.println("2. Reject Application");
-                                    System.out.println("3. Back to Internship Menu");
-                                    appChoice = getValidatedChoice(sc, 1, 3);
-                                    switch (appChoice) {
-                                        case 1:
-                                            approveApplication(internship, appUserID);
-                                            break;
-                                        case 2:
-                                            rejectApplication(internship, appUserID);
-                                            break;
-                                        case 3:
-                                            break;
-                                        default:
-                                            System.out.println("Invalid choice.");
-                                    }
-                                } while (appChoice != 3);
-                                break;
-                            case 2:
-                                System.out.println("Current slots: " + internship.getSlots());
-                                System.out.println("Enter new number of slots:");
-                                int newSlots;
-                                newSlots = getValidatedChoice(sc, 1, 10);
-                                changeSlots(internship, newSlots);
-                                System.out.println("Slots updated successfully.");
-                                break;
-                            case 3:
-                                toggleVisibility(internship);
-                                System.out.println("Visibility toggled successfully.");
-                                break;
-                            case 4:
-                                break;
-                            default:
-                                System.out.println("Invalid choice.");
-                        }
-                    } while (sel != 4);
-                    break;
-                case 2:
-                    System.out.println("Creating Internship:");
-                    System.out.println("Enter Title:");
-                    String title = sc.nextLine();
-
-                    System.out.println("Enter Description:");
-                    String description = sc.nextLine();
-
-                    System.out.println("Enter Level:");
-                    System.out.println("1. Basic");
-                    System.out.println("2. Intermediate");
-                    System.out.println("3. Advanced");
-                    int levelChoice;
-                    levelChoice = getValidatedChoice(sc, 0, 3);
-                    InternshipLevel level = InternshipLevel.BASIC;
-                    switch (levelChoice) {
-                        case 1:
-                            level = InternshipLevel.BASIC;
-                            break;
-                        case 2:
-                            level = InternshipLevel.INTERMEDIATE;
-                            break;
-                        case 3:
-                            level = InternshipLevel.ADVANCED;
-                            break;
-                        default:
-                            System.out.println("Invalid choice. Defaulting to BASIC.");
-                    }
-
-                    System.out.println("Enter Preferred Major (1 only):");
-                    String preferredMajors = sc.nextLine();
-                    preferredMajors = preferredMajors.toLowerCase();
-
-                    System.out.println("Enter Number of Slots:");
-                    int slots;
-                    slots = getValidatedChoice(sc, 0, 10);
-
-                    System.out.println("Enter Opening Date (YYYY-MM-DD):");
-                    LocalDate openingDate = getValidatedDate(sc);
-
-                    System.out.println("Enter Closing Date (YYYY-MM-DD):");
-                    LocalDate closingDate = getValidatedDate(sc);
-
-                    boolean result = createInternship(title, description, level, getCompanyName(), this, preferredMajors, slots, openingDate, closingDate, repo);
-                    if (result){
-                    System.out.println("Internship Created Successfully!");
-                    } else {
-                    System.out.println("Failed to create internship.");
-                    }
-                    break;
-                case 3:
-                    System.out.println(logout(this.getUserID()));
-                    break;
-                default:
-                    System.out.println("Invalid choice. Please try again.");
-            }
-        } while (choice != 3);
-    }
+    public boolean dashboard(){
+        System.out.println("=== Company Representative Dashboard ===");
+        System.out.println("UserID: " + this.getUserID() + " Company: " + this.getCompanyName() + " Department: " + this.getDepartment() + " Position: " + this.getPosition());
+        viewCreatedInternships();
+        return true;
+    }   
 
     public boolean createInternship(String title,
                                 String description,
@@ -200,7 +70,7 @@ public class CR extends User{
             return;
         }
         for (int i = 0; i< createdInternships.size(); i++){
-            System.out.println((i+1) + ". " + createdInternships.get(i).toString());
+            System.out.println((i+1) + ". " + createdInternships.get(i).getTitle() + " (Status: " + createdInternships.get(i).getStatus() + " Visible: " + createdInternships.get(i).isVisible() + "Slots: " + createdInternships.get(i).getSlots() + "Number of applicants: " + createdInternships.get(i).getApplications().size() + ")");
         }
         return;
     }
