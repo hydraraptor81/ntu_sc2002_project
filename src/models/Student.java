@@ -53,6 +53,7 @@ public class Student extends User {
         } else {
             result = viewMyApplications();
         }   
+        System.out.println();
     return result;
     }
 
@@ -132,6 +133,7 @@ public class Student extends User {
                     System.out.println("You cannot accept an unsuccessful application.");
                     return false;
                 }
+                break;
             }
         }
         if (index != -1) {

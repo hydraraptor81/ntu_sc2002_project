@@ -31,6 +31,7 @@ public class CR extends User{
         System.out.println("=== Company Representative Dashboard ===");
         System.out.println("UserID: " + this.getUserID() + " Company: " + this.getCompanyName() + " Department: " + this.getDepartment() + " Position: " + this.getPosition());
         viewCreatedInternships();
+        System.out.println();
         return true;
     }   
 
@@ -80,7 +81,7 @@ public class CR extends User{
         ArrayList<InternshipApplication> applications = internship.getApplications();
         ArrayList<InternshipApplication> pending = internship.getPending();
         ArrayList<InternshipApplication> accepted = internship.getAccepted();
-        if (applications.size() == 0){
+        if (applications.size() == 0 && pending.size() ==0 && accepted.size()==0){
             System.out.println("No applications found");
             return;
         }

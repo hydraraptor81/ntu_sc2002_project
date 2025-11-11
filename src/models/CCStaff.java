@@ -31,6 +31,7 @@ public class CCStaff extends User {
         if (!repo.getWithdrawals().isEmpty()){
             System.out.println("Internship Applications pending withdrawal approval: " + repo.getWithdrawals().size());
         }else{System.out.println("No Application withdrawals pending approval");}
+        System.out.println();
         return true;
     }   
     public void viewPendingCompanyReps(repository repo){

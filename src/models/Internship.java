@@ -152,6 +152,7 @@ public class Internship {
                 application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
                 applications.remove(i);
                 System.out.println("Application rejected");
+                return;
             }
         }
         System.out.println("Application not found");
