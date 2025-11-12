@@ -8,7 +8,7 @@ import java.util.Scanner;
 import java.util.stream.Collectors;
 import models.*;
 
-public class repository {
+public class Repository {
     private ArrayList<CCStaff> staff = new ArrayList<>();
     private ArrayList<Student> students = new ArrayList<>();
     private ArrayList<CR> companyReps = new ArrayList<>();
@@ -24,9 +24,6 @@ public class repository {
     public ArrayList<Internship> getPendingInternships() {return pendingInternships;}
     public ArrayList<Internship> getInternships() {return internships;}
     public ArrayList<InternshipApplication> getWithdrawals() {return withdrawals;}
-
-    public ArrayList<CCStaff> setStaff() {return staff;}
-    public ArrayList<Student> setStudents() {return students;}
 
     public ArrayList<ArrayList<String>> openFile(String filePath){
         ArrayList<ArrayList<String>> data = new ArrayList<>();
@@ -52,7 +49,7 @@ public class repository {
             try {
             CCStaff newStaff = new CCStaff(row.get(0), row.get(1), "password", row.get(3));
             staff.add(newStaff);
-            } catch (IllegalArgumentException e){
+            } catch (IllegalArgumentException | IndexOutOfBoundsException e){
                 System.err.println("Error creating staff with ID " + row.get(0) + ": " + e.getMessage());
             }
         }
@@ -70,7 +67,7 @@ public class repository {
             try {
                 Student newStudent = new Student(row.get(0), row.get(1), "password", Integer.parseInt(row.get(3)), row.get(2));
                 students.add(newStudent); 
-            } catch (IllegalArgumentException e){
+            } catch (IllegalArgumentException | IndexOutOfBoundsException e){
                 System.err.println("Error creating student with ID " + row.get(0) + ": " + e.getMessage());
             }
         }

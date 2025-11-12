@@ -4,8 +4,8 @@ import repo.*;
 import models.*;
 
 public class handleRegistration {
-    private static repository repo;
-    public static boolean registerUser(repository repository, Scanner sc) {
+    private static Repository repo;
+    public static boolean registerUser(Repository repository, Scanner sc) {
         repo = repository;
         System.out.println("=== Company Representative Registration ===");
         System.out.println("Pls enter Company Email:");

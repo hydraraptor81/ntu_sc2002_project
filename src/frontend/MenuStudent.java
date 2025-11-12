@@ -14,7 +14,7 @@ import models.UserPreferences;
 import repo.*;
 
 public class MenuStudent {
-    public static void menuStudent(repository repo, Scanner sc, Student student) {
+    public static void menuStudent(Repository repo, Scanner sc, Student student) {
         int choice;
         UserPreferences prefs = student.getPrefs();
 

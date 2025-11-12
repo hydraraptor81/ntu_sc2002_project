@@ -19,7 +19,7 @@ public class CCStaff extends User {
     public String getStaffDepartment() {return staffDepartment;}
     public UserPreferences getPrefs() {return prefs;}
 
-    public boolean dashboard(repository repo){
+    public boolean dashboard(Repository repo){
         System.out.println("=== CC Staff Dashboard ===");
         System.out.println("UserID: " + this.getUserID() + " Department: " + this.getStaffDepartment());
         if (!repo.getPendingCompanyReps().isEmpty()){
@@ -34,7 +34,7 @@ public class CCStaff extends User {
         System.out.println();
         return true;
     }   
-    public void viewPendingCompanyReps(repository repo){
+    public void viewPendingCompanyReps(Repository repo){
         ArrayList<CR> pendingReps = repo.getPendingCompanyReps();
         if (pendingReps.isEmpty()){
             System.out.println("No pending company representatives for approval.");
@@ -46,7 +46,7 @@ public class CCStaff extends User {
             System.out.println((i+1) + ". " + rep.getName() + " (Company: " + rep.getCompanyName() + ")");
         }
     }
-    public void viewPendingInternships(repository repo){
+    public void viewPendingInternships(Repository repo){
         ArrayList<Internship> pendingInternships = repo.getPendingInternships();
         if (pendingInternships.isEmpty()){
             System.out.println("No pending internships for approval.");
@@ -58,7 +58,7 @@ public class CCStaff extends User {
             System.out.println((i+1) + ". " + internship.getTitle() + " (Company: " + internship.getCompanyName() + ")");
         }
     }
-    public void viewPendingWithdrawals(repository repo){
+    public void viewPendingWithdrawals(Repository repo){
         ArrayList<InternshipApplication> withdrawals = repo.getWithdrawals();
         if (withdrawals.isEmpty()){
             System.out.println("No pending withdrawal requests.");
@@ -110,7 +110,7 @@ public class CCStaff extends User {
 
         internship.setStatus(Status.REJECTED);
         internship.setVisible(false);
-        internship.getRepresentative().getCreatedInternships().remove(internship);
+        //internship.getRepresentative().getCreatedInternships().remove(internship);
         System.out.println("Internship opportunity rejected");
         return;
     }
@@ -145,11 +145,13 @@ public class CCStaff extends User {
         System.out.println("Withdrawal request rejected");
         return;
     }
-    public ArrayList<Internship> viewInternships(repository repo, UserPreferences prefs){
+    public ArrayList<Internship> viewInternships(Repository repo, UserPreferences prefs){
         ArrayList<Internship> filteredInternships = new ArrayList<>();
-        ArrayList<Internship> internships = repo.getInternships();
-        for (int i = 0; i < internships.size(); i++){
-            Internship internship = internships.get(i);
+        ArrayList<Internship> allInternships = new ArrayList<>();
+        allInternships.addAll(repo.getInternships());         // Add approved
+        allInternships.addAll(repo.getPendingInternships());  // Add pending
+
+        for (Internship internship : allInternships){
             if (prefs.passesFilters(internship)){
                 filteredInternships.add(internship);
             }

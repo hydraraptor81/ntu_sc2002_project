@@ -9,7 +9,7 @@ import models.*;
 
 public class Menu {
     public static void main(String[] args) {
-        repository repo = new repository();
+        Repository repo = new Repository();
         repo.loadCCStaff("src/csv/sample_staff_list.csv");
         repo.loadStudents("src/csv/sample_student_list.csv");
         Scanner sc = new Scanner(System.in);

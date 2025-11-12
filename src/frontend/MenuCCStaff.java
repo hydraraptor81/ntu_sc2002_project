@@ -15,10 +15,10 @@ import models.UserPreferences;
 import repo.InternshipLevel;
 import repo.SortBy;
 import repo.Status;
-import repo.repository;
+import repo.Repository;
 
 public class MenuCCStaff {
-    public static void menuCCStaff(repository repo, Scanner sc, CCStaff staff) {
+    public static void menuCCStaff(Repository repo, Scanner sc, CCStaff staff) {
         int choice;
         UserPreferences prefs = staff.getPrefs();
         System.out.println("Welcome, " + staff.getName() + " (Department: " + staff.getStaffDepartment() + ")");

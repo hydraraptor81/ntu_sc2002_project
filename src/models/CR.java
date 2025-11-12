@@ -44,7 +44,7 @@ public class CR extends User{
                                 int slots,
                                 LocalDate openingDate,
                                 LocalDate closingDate,
-                                repository repo){
+                                Repository repo){
         if (createdInternships.size() >= 5){
             System.out.println("You have reached the maximum number of created internships (5). Cannot create more.");
             return false;

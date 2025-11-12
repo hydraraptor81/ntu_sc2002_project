@@ -11,10 +11,10 @@ import java.util.Scanner;
 import models.Internship;
 import models.CR;
 import repo.InternshipLevel;
-import repo.repository;
+import repo.Repository;
 
 public class MenuCR {
-    public static void menuCR(repository repo, Scanner sc, CR cr) {
+    public static void menuCR(Repository repo, Scanner sc, CR cr) {
         int choice;
         if (!cr.isApproved()) {
             System.out.println("Your account is not approved yet. Pls wait for CC Staff to approve it.");

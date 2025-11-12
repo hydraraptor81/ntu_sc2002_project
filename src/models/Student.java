@@ -57,7 +57,7 @@ public class Student extends User {
     return result;
     }
 
-    public ArrayList<Internship> viewInternships(repository repo, UserPreferences prefs){
+    public ArrayList<Internship> viewInternships(Repository repo, UserPreferences prefs){
         ArrayList<Internship> filteredInternships = new ArrayList<>();
         ArrayList<Internship> internships = repo.getInternships();
         for (int i = 0; i < internships.size(); i++){
