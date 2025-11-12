@@ -75,6 +75,9 @@ public class Internship {
         if (availableSlots <= 0) {
             this.status = Status.FILLED;
         }
+        else if (this.status == Status.FILLED && availableSlots > 0) {
+        this.status = Status.APPROVED;
+        }
         return this.totalSlots;
     }
 
@@ -104,7 +107,7 @@ public class Internship {
     public void approve(String UserId){
         for (int i = 0;i<applications.size();i++ ){
             InternshipApplication application = applications.get(i);
-            if (application.getStudent().UserID.equalsIgnoreCase(UserId)){
+            if (application.getStudent().getUserID().equalsIgnoreCase(UserId)){
                 if (availableSlots <= 0){
                     System.out.println("No slots available");
                     return;

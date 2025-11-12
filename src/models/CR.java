@@ -49,10 +49,16 @@ public class CR extends User{
             System.out.println("You have reached the maximum number of created internships (5). Cannot create more.");
             return false;
         }
-        for (Internship internship : createdInternships){
+        for (Internship internship : repo.getInternships()){
             if (internship.getTitle().equalsIgnoreCase(title)){
                 System.out.println("An internship with this title already exists. Please choose a different title.");
                 return false;
+            }
+        }
+        for (Internship internship : repo.getPendingInternships()){
+            if (internship.getTitle().equalsIgnoreCase(title)){
+                System.out.println("An internship with this title (pending approval) already exists. Please choose a different title.");
+            return false;
             }
         }
         Internship newInternshipOpportunity =
