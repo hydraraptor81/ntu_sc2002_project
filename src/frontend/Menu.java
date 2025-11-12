@@ -26,7 +26,7 @@ public class Menu {
                 return;
             }
           switch (choice) {
-                case 1:
+                case 1 ->{
                     // Handle login
                     System.out.println("Pls enter UserID:");
                     String userID = sc.nextLine().trim();
@@ -74,12 +74,12 @@ public class Menu {
                             System.out.println("Invalid credentials. Please try again.");
                         }
                     }
-                    break;
-                case 2:
+                }
+                case 2 -> {
                     // Handle registration (Company Representative)
                    boolean result = handleRegistration.registerUser(repo,sc);
-                    break;
-                case 3:
+                }
+                case 3 ->{
                     // Handle password change
                     System.out.println("=== Change Password ===");
                     System.out.println("Pls enter UserID:");
@@ -114,12 +114,13 @@ public class Menu {
                             }
                         }
                     }
-                    break;
-                case 0:
+                }
+                case 0 ->{
                     System.out.println("Exiting the system. Goodbye!");
                     sc.close();
                     return;
-                default:
+                }
+                default ->
                     System.out.println("Invalid choice. Please try again.");
             }
         } while (choice !=0);
