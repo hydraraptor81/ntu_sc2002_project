@@ -127,7 +127,7 @@ public class Student extends User {
         int index = -1;
         for (int i = 0; i < applications.size(); i++){
             InternshipApplication app = applications.get(i);
-            if (app.getInternship() == internship){
+            if (app.getInternship().equals(internship)){
                 index = i;
                 if (app.getApplicationStatus() != ApplicationStatus.SUCCESSFUL){
                     System.out.println("You cannot accept an unsuccessful application.");
