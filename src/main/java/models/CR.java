@@ -2,6 +2,9 @@ package models;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
+
+import models2.InternshipLevel;
+
 import static utils.InputUtil.getValidatedChoice;
 import static utils.InputUtil.getValidatedDate;
 

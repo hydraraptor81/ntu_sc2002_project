@@ -12,9 +12,9 @@ import models.Internship;
 import models.InternshipApplication;
 import models.User;
 import models.UserPreferences;
-import repo.InternshipLevel;
-import repo.SortBy;
-import repo.Status;
+import models2.InternshipLevel;
+import models2.SortBy;
+import models2.Status;
 import repo.Repository;
 
 public class MenuCCStaff {

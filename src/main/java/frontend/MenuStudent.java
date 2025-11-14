@@ -11,6 +11,9 @@ import models.Internship;
 import models.InternshipApplication;
 import models.Student;
 import models.UserPreferences;
+import models2.InternshipLevel;
+import models2.SortBy;
+import models2.Status;
 import repo.*;
 
 public class MenuStudent {

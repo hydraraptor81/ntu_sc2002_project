@@ -1,0 +1,28 @@
+package models2;
+
+import java.util.ArrayList;
+
+public class CR extends User {
+    private String companyName;
+    private String department;
+    private String position;
+    private boolean approved = false;
+    private ArrayList<Internship> createdInternships = new ArrayList<>();
+
+    public CR(String userID, String name, String password, String companyName,
+              String department, String position) {
+        super(userID, name, password);
+        this.companyName = companyName;
+        this.department = department;
+        this.position = position;
+    }
+
+    public String getCompanyName() { return companyName; }
+    public String getDepartment() { return department; }
+    public String getPosition() { return position; }
+    public boolean isApproved() { return approved; }
+    public ArrayList<Internship> getCreatedInternships() {
+        return createdInternships;
+    }
+    public void setApproved(boolean approved) { this.approved = approved; }
+}

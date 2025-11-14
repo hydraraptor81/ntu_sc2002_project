@@ -4,6 +4,10 @@ package models;
 import java.util.List;
 import java.util.Scanner;
 import java.util.stream.Collectors;
+
+import models2.ApplicationStatus;
+import models2.InternshipLevel;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import static utils.InputUtil.getValidatedChoice;

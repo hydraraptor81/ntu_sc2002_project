@@ -9,8 +9,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 import models.Internship;
+import models2.InternshipLevel;
 import models.CR;
-import repo.InternshipLevel;
 import repo.Repository;
 
 public class MenuCR {

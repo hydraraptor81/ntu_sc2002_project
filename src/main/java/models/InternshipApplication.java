@@ -1,6 +1,9 @@
 package models;
 
 import java.time.LocalDate;
+
+import models2.ApplicationStatus;
+import models2.Status;
 import repo.*;
 
 public class InternshipApplication {

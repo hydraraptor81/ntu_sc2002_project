@@ -3,6 +3,10 @@ package models;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+
+import models2.ApplicationStatus;
+import models2.InternshipLevel;
+import models2.Status;
 import repo.*;
 
 public class Internship {

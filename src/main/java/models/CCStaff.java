@@ -3,6 +3,9 @@ package models;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.stream.Collectors;
+
+import models2.Status;
+
 import java.util.Comparator;
 import static utils.InputUtil.getValidatedChoice;
 import repo.*;

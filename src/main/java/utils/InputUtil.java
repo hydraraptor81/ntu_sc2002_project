@@ -2,9 +2,6 @@ package utils;
 
 import java.time.LocalDate;
 import java.util.Scanner;
-import java.util.ArrayList;
-import repo.Repository;
-import models.*;
 
 public final class InputUtil {
     private InputUtil() { }
@@ -15,7 +12,7 @@ public final class InputUtil {
             System.out.print("Enter your choice (Enter -1 to quit): ");
             if (sc.hasNextInt()) {
                 choice = sc.nextInt();
-                sc.nextLine();
+                sc.nextLine(); 
                 if (choice == -1){
                     return choice;
                 }
@@ -23,10 +20,10 @@ public final class InputUtil {
                     return choice;
                 }
                 System.out.println("Invalid choice. Please enter a number " +
-                "between " + min + " and " + max + ".");
+                        "between " + min + " and " + max + ".");
             } else {
                 System.out.println("Invalid input. " +
-                "Please enter a valid number.");
+                        "Please enter a valid number.");
                 sc.nextLine();
             }
         }
@@ -42,41 +39,37 @@ public final class InputUtil {
                 return null;
             }
             if (dateInput.matches(datePattern)) {
-                try {date = LocalDate.parse(dateInput);} catch (Exception e) {
+                try {
+                    date = LocalDate.parse(dateInput);
+                } catch (Exception e) {
                     System.out.println("Invalid date. " +
-                    "Please enter a valid date in YYYY-MM-DD format.");
+                            "Please enter a valid date in YYYY-MM-DD format.");
                     continue;
                 }
                 return date;
             } else {
                 System.out.println("Invalid date format. " +
-                "Please use YYYY-MM-DD.");
+                        "Please use YYYY-MM-DD.");
             }
         }
     }
 
-    public static String getValidStudentID(Scanner sc,
-    ArrayList<InternshipApplication> applications) {
+    public static String getValidStudentID(Scanner sc) {
         String userId;
         String studentIdPattern = "[uU]\\d{7}[a-zA-Z]";
         while (true) {
-            System.out.print("Enter UserID (Enter -1 to quit): ");
+            System.out.print("Enter StudentID (e.g., U1234567A): ");
             userId = sc.nextLine().trim();
-            if (userId.equals("-1")){
-                return null;
-            }
-            if (!userId.matches(studentIdPattern)){
+            
+            if (userId.matches(studentIdPattern)){
+                return userId.toUpperCase(); 
+            } else {
                 System.out.println("Invalid StudentID format. " +
-                "It should start with U followed by 7 digits and a letter.");
-                continue;
-            }
-            for (int i = 0 ; i< applications.size(); i++){
-                if (userId.equalsIgnoreCase(applications.get(i).getStudent().getUserID())){
-                    return userId;
-                }
+                        "It should start with U, followed by 7 digits and a letter.");
             }
         }
     }
+
     public static final String[] VALID_MAJORS = {
         "Computer Science",
         "Data Science & AI",
@@ -84,4 +77,3 @@ public final class InputUtil {
         "Information Engineering & Media"
     };
 }
-
