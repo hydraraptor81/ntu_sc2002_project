@@ -13,7 +13,8 @@ public class CR extends User{
     private boolean approved = false;
     private ArrayList<Internship> createdInternships = new ArrayList<>();
 
-    public CR(String userID, String name, String password,String companyName, String department, String position){
+    public CR(String userID, String name, String password,String companyName,
+    String department, String position){
         super(userID, name, password);
         this.companyName=companyName;
         this.department=department;
@@ -24,16 +25,20 @@ public class CR extends User{
     public String getDepartment(){return department;}
     public String getPosition(){return position;}
     public boolean isApproved(){return approved;}
-    public ArrayList<Internship> getCreatedInternships(){return createdInternships;}
+    public ArrayList<Internship> getCreatedInternships(){
+        return createdInternships;
+    }
     public void setApproved(boolean approved){this.approved=approved;}
 
     public boolean dashboard(){
         System.out.println("=== Company Representative Dashboard ===");
-        System.out.println("UserID: " + this.getUserID() + " Company: " + this.getCompanyName() + " Department: " + this.getDepartment() + " Position: " + this.getPosition());
+        System.out.println("UserID: " + this.getUserID() + " Company: " +
+        this.getCompanyName() + " Department: " + this.getDepartment() +
+        " Position: " + this.getPosition());
         viewCreatedInternships();
         System.out.println();
         return true;
-    }   
+    }
 
     public boolean createInternship(String title,
                                 String description,
@@ -46,18 +51,22 @@ public class CR extends User{
                                 LocalDate closingDate,
                                 Repository repo){
         if (createdInternships.size() >= 5){
-            System.out.println("You have reached the maximum number of created internships (5). Cannot create more.");
+            System.out.println("You have reached the maximum number of " +
+            "created internships (5). Cannot create more.");
             return false;
         }
         for (Internship internship : repo.getInternships()){
             if (internship.getTitle().equalsIgnoreCase(title)){
-                System.out.println("An internship with this title already exists. Please choose a different title.");
+                System.out.println("An internship with this title already " +
+                "exists. Please choose a different title.");
                 return false;
             }
         }
         for (Internship internship : repo.getPendingInternships()){
             if (internship.getTitle().equalsIgnoreCase(title)){
-                System.out.println("An internship with this title (pending approval) already exists. Please choose a different title.");
+                System.out.println("An internship with this title " +
+                "(pending approval) already exists. " +
+                "Please choose a different title.");
             return false;
             }
         }
@@ -77,7 +86,12 @@ public class CR extends User{
             return;
         }
         for (int i = 0; i< createdInternships.size(); i++){
-            System.out.println((i+1) + ". " + createdInternships.get(i).getTitle() + " (Status: " + createdInternships.get(i).getStatus() + " Visible: " + createdInternships.get(i).isVisible() + " Slots: " + createdInternships.get(i).getSlots() + " Number of applicants: " + createdInternships.get(i).getApplications().size() + ")");
+            System.out.println((i+1) + ". " +
+            createdInternships.get(i).getTitle() + " (Status: " +
+            createdInternships.get(i).getStatus() + " Visible: " +
+            createdInternships.get(i).isVisible() + " Slots: " +
+            createdInternships.get(i).getSlots() + " Number of applicants: " +
+            createdInternships.get(i).getApplications().size() + ")");
         }
         System.out.println();
         return;
@@ -95,17 +109,23 @@ public class CR extends User{
         System.out.println("Applications:");
         for (int i = 0; i< applications.size(); i++){
             InternshipApplication application = applications.get(i);
-            System.out.println("Application " + (i+1) + ": " + application.getStudent().getName() + " (UserID: " + application.getStudent().getUserID() + ")");
+            System.out.println("Application " + (i+1) + ": " +
+            application.getStudent().getName() + " (UserID: " +
+            application.getStudent().getUserID() + ")");
         }
         System.out.println("Pending applications:");
         for (int i = 0; i< pending.size(); i++){
             InternshipApplication application = pending.get(i);
-            System.out.println("Application " + (i+1) + ": " + application.getStudent().getName() + " (UserID: " + application.getStudent().getUserID() + ")");
+            System.out.println("Application " + (i+1) + ": " +
+            application.getStudent().getName() + " (UserID: " +
+            application.getStudent().getUserID() + ")");
         }
         System.out.println("Accepted applications:");
         for (int i = 0; i< accepted.size(); i++){
             InternshipApplication application = accepted.get(i);
-            System.out.println("Application " + (i+1) + ": " + application.getStudent().getName() + " (UserID: " + application.getStudent().getUserID() + ")");
+            System.out.println("Application " + (i+1) + ": " +
+            application.getStudent().getName() + " (UserID: " +
+            application.getStudent().getUserID() + ")");
         }
         System.out.println();
         return;

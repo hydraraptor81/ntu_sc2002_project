@@ -45,7 +45,7 @@ public class UserPreferences {
         return (majorFilter       != null && !majorFilter.isEmpty())  ||
                (levelFilter       != null)                            ||
                (statusFilter      != null)                            ||
-               closingDateFrom    != null                             || 
+               closingDateFrom    != null                             ||
                closingDateTo      != null                             ||
                (companyNameFilter != null && !companyNameFilter.isEmpty());
     }
@@ -56,37 +56,44 @@ public class UserPreferences {
         }
 
         if (majorFilter != null && !majorFilter.isEmpty()) {
-            if (internship.getPreferredMajor() == null || !internship.getPreferredMajor().equalsIgnoreCase(majorFilter)) {
+            if (internship.getPreferredMajor() == null ||
+            !internship.getPreferredMajor().equalsIgnoreCase(majorFilter)) {
                 return false;
             }
         }
 
         if (levelFilter != null) {
-            if (internship.getLevel() == null || !(internship.getLevel() == (levelFilter))) {
+            if (internship.getLevel() == null ||
+            !(internship.getLevel() == (levelFilter))) {
                 return false;
             }
         }
 
         if (statusFilter != null) {
-            if (internship.getStatus() == null || !(internship.getStatus() == (statusFilter))) {
+            if (internship.getStatus() == null ||
+            !(internship.getStatus() == (statusFilter))) {
                 return false;
             }
         }
 
         if (closingDateFrom != null) {
-            if (internship.getCloseDate() == null || internship.getCloseDate().isBefore(closingDateFrom)) {
+            if (internship.getCloseDate() == null ||
+            internship.getCloseDate().isBefore(closingDateFrom)) {
                 return false;
             }
         }
 
         if (closingDateTo != null) {
-            if (internship.getCloseDate() == null || internship.getCloseDate().isAfter(closingDateTo)) {
+            if (internship.getCloseDate() == null ||
+            internship.getCloseDate().isAfter(closingDateTo)) {
                 return false;
             }
         }
 
-        if (companyNameFilter != null && !companyNameFilter.isEmpty()) {
-            if (internship.getCompanyName() == null || !internship.getCompanyName().equalsIgnoreCase(companyNameFilter)) {
+        if (companyNameFilter != null &&
+        !companyNameFilter.isEmpty()) {
+            if (internship.getCompanyName() == null ||
+            !internship.getCompanyName().equalsIgnoreCase(companyNameFilter)) {
                 return false;
             }
         }
@@ -106,13 +113,13 @@ public class UserPreferences {
 
             case CLOSINGDATE:
                 return Comparator.comparing(Internship::getCloseDate, (d1, d2) -> {
-                    if (d1 == null && d2 == null) 
+                    if (d1 == null && d2 == null)
                         return 0;
 
-                    if (d1 == null) 
+                    if (d1 == null)
                         return -1;
 
-                    if (d2 == null) 
+                    if (d2 == null)
                         return 1;
 
                     return d1.compareTo(d2);
@@ -120,13 +127,13 @@ public class UserPreferences {
 
             case OPENINGDATE:
                 return Comparator.comparing(Internship::getOpenDate, (d1, d2) -> {
-                    if (d1 == null && d2 == null) 
+                    if (d1 == null && d2 == null)
                         return 0;
 
-                    if (d1 == null) 
+                    if (d1 == null)
                         return -1;
 
-                    if (d2 == null) 
+                    if (d2 == null)
                         return 1;
 
                     return d1.compareTo(d2);
@@ -144,7 +151,7 @@ public class UserPreferences {
         }
     }
 
-    // Getters and setters 
+    // Getters and setters
     public String getMajorFilter() {
         return majorFilter;
     }

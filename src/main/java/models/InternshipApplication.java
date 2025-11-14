@@ -24,8 +24,12 @@ public class InternshipApplication {
     public LocalDate getApplicationDate() { return applicationDate; }
     public boolean getWithdrawalRequested() { return withdrawalRequested; }
     public boolean isWithdrawalApproved() { return withdrawalApproved; }
-    public void setApplicationStatus(ApplicationStatus status) { this.applicationStatus = status; }
-    public void setWithdrawalRequested(boolean withdrawalRequested) { this.withdrawalRequested = withdrawalRequested; }
+    public void setApplicationStatus(ApplicationStatus status){
+        this.applicationStatus = status;
+    }
+    public void setWithdrawalRequested(boolean withdrawalRequested){
+        this.withdrawalRequested = withdrawalRequested;
+    }
 
     // ======= Functional Methods =======
     public void requestWithdrawal() {
@@ -44,7 +48,8 @@ public class InternshipApplication {
         }
         internship.getApplications().remove(this);
         student.getApplications().remove(this);
-        if (student.getAcceptedInternship() != null && student.getAcceptedInternship().equals(internship)){
+        if (student.getAcceptedInternship() != null &&
+        student.getAcceptedInternship().equals(internship)){
             student.setAcceptedInternship(null);
         }
         System.out.println("Withdrawal approved");

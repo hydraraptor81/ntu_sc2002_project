@@ -17,10 +17,12 @@ public class Student extends User {
     private UserPreferences prefs = new UserPreferences();
 
 
-    public Student(String UserID, String Name, String Password, int yearOfStudy, String major){
+    public Student(String UserID, String Name, String Password,
+    int yearOfStudy, String major){
         super(UserID, Name, Password);
         if (!isValidStudentID(UserID)){
-            throw new IllegalArgumentException("Invalid Student ID. ID must start with 'U', 7 digits and end with a letter");
+            throw new IllegalArgumentException("Invalid Student ID. " +
+            "ID must start with 'U', 7 digits and end with a letter");
         }
         this.yearOfStudy = yearOfStudy;
         this.major = major;
@@ -39,30 +41,35 @@ public class Student extends User {
     public Internship getAcceptedInternship() {return acceptedInternship;}
     public void setAcceptedInternship(Internship internship) {acceptedInternship = internship;}
     public UserPreferences getPrefs() {return prefs;}
-    
+
     private boolean isValidStudentID(String userID) {
         return userID.matches("U\\d{7}[A-Za-z]");
     }
 
     public boolean dashboard(){
         System.out.println("=== Student Dashboard ===");
-        System.out.println("UserID: " + this.getUserID() + " Major: " + this.getMajor() + " Year of Study: " + this.getYearOfStudy());
+        System.out.println("UserID: " + this.getUserID() + " Major: " +
+        this.getMajor() + " Year of Study: " + this.getYearOfStudy());
         boolean result = false;
         if (acceptedInternship != null){
-            System.out.println("Accepted Internship: " + acceptedInternship.getTitle() + " at " + acceptedInternship.getCompanyName());
+            System.out.println("Accepted Internship: " +
+            acceptedInternship.getTitle() + " at " +
+            acceptedInternship.getCompanyName());
         } else {
             result = viewMyApplications();
-        }   
+        }
         System.out.println();
     return result;
     }
 
-    public ArrayList<Internship> viewInternships(Repository repo, UserPreferences prefs){
+    public ArrayList<Internship> viewInternships(Repository repo,
+    UserPreferences prefs){
         ArrayList<Internship> filteredInternships = new ArrayList<>();
         ArrayList<Internship> internships = repo.getInternships();
         for (int i = 0; i < internships.size(); i++){
             Internship internship = internships.get(i);
-            if (prefs.passesFilters(internship) && internship.isVisible()){ // restricted to visible internships only
+            // restricted to visible internships only
+            if (prefs.passesFilters(internship) && internship.isVisible()){
                 filteredInternships.add(internship);
             }
         }
@@ -72,39 +79,49 @@ public class Student extends User {
                 .collect(Collectors.toCollection(ArrayList::new));
         for (int i = 0; i < filteredInternships.size(); i++){
             Internship internship = filteredInternships.get(i);
-            System.out.println(i+1 + ". Title: " + internship.getTitle() + " Company: "+internship.getCompanyName()+ " Level: "+internship.getLevel() + " Slots: "+internship.getSlots() + " Opening Date: "+ internship.getOpenDate() + " Closing Date: "+ internship.getCloseDate());
+            System.out.println(i+1 + ". Title: " + internship.getTitle() +
+            " Company: "+internship.getCompanyName()+ " Level: "+
+            internship.getLevel() + " Slots: "+internship.getSlots() +
+            " Opening Date: "+ internship.getOpenDate() + " Closing Date: " +
+            internship.getCloseDate());
         }
         System.out.println();
         return filteredInternships;
     }
-    
+
     public String applyForInternship(Internship internship){
         if (applications.size() >= 3) {
-            return "You have reached the cap of 3 internship applications. You are not allowed to apply for more internships.";
+            return "You have reached the cap of 3 internship applications. " +
+            "You are not allowed to apply for more internships.";
         }
         if (yearOfStudy < 3 && internship.getLevel() != InternshipLevel.BASIC){
-            return "You are not eligible to apply for this internship, only basic internships are allowed for year 1 and 2s.";
+            return "You are not eligible to apply for this internship, only " +
+            "basic internships are allowed for year 1 and 2s.";
         }
 
-        if (internship.getPreferredMajor() != null && !internship.getPreferredMajor().equalsIgnoreCase(this.major)) {
-             return "You are not eligible for this internship; not preferred major";
+        if (internship.getPreferredMajor() != null &&
+        !internship.getPreferredMajor().equalsIgnoreCase(this.major)) {
+             return "You are not eligible for this internship; " +
+             "not preferred major";
                  }
         if (acceptedInternship != null){
             return "You have already accepted an internship.";
         }
         for (InternshipApplication app : applications) {
             if (app.getInternship().equals(internship)) {
-                return "You have already applied for this internship, so unable to apply again.";
+                return "You have already applied for this internship, " +
+                "so unable to apply again.";
         }
         }
         if (internship.isOpenForApplications()){
-        InternshipApplication application = new InternshipApplication(this, internship);
+        InternshipApplication application = new InternshipApplication(this,
+        internship);
         applications.add(application);
         internship.addApplication(application);
         return "Application Submitted Successfully";
         }
         else{return "Application failed";}
-        
+
     }
 
     public boolean viewMyApplications(){
@@ -130,7 +147,8 @@ public class Student extends User {
             if (app.getInternship().equals(internship)){
                 index = i;
                 if (app.getApplicationStatus() != ApplicationStatus.SUCCESSFUL){
-                    System.out.println("You cannot accept an unsuccessful application.");
+                    System.out.println("You cannot accept an unsuccessful " +
+                    "application.");
                     return false;
                 }
                 break;
