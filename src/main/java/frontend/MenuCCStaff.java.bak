@@ -21,7 +21,8 @@ public class MenuCCStaff {
     public static void menuCCStaff(Repository repo, Scanner sc, CCStaff staff) {
         int choice;
         UserPreferences prefs = staff.getPrefs();
-        System.out.println("Welcome, " + staff.getName() + " (Department: " + staff.getStaffDepartment() + ")");
+        System.out.println("Welcome, " + staff.getName() +
+        " (Department: " + staff.getStaffDepartment() + ")");
 
         do {
             staff.dashboard(repo);
@@ -34,32 +35,38 @@ public class MenuCCStaff {
             choice = getValidatedChoice(sc, 1, 5);
 
             if (choice == -1) {
-                return; 
+                return;
             }
 
             switch (choice) {
                 case 1 -> { // Approve Company Representative
                     staff.viewPendingCompanyReps(repo);
-                    System.out.println("Pls enter representative number to approve:");
-                    int repIndex = getValidatedChoice(sc, 1, repo.getPendingCompanyReps().size());
+                    System.out.println("Pls enter representative number " +
+                   "to approve:");
+                    int repIndex = getValidatedChoice(sc, 1,
+                    repo.getPendingCompanyReps().size());
                     if (repIndex == -1) {
                         break;
                     }
                     repIndex -= 1;
-                    CR repToApprove = repo.getPendingCompanyReps().get(repIndex);
+                    CR repToApprove = repo.getPendingCompanyReps()
+                    .get(repIndex);
                     staff.approveCompanyRep(repToApprove);
                     repo.getCompanyReps().add(repToApprove);
                     repo.getPendingCompanyReps().remove(repToApprove);
                 }
                 case 2 -> { // Approve/Reject Internship Opportunity
                     staff.viewPendingInternships(repo);
-                    System.out.println("Pls enter internship number to approve/reject:");
-                    int internIndex = getValidatedChoice(sc, 1, repo.getPendingInternships().size());
+                    System.out.println("Pls enter internship number to " +
+                    "approve/reject:");
+                    int internIndex = getValidatedChoice(sc, 1,
+                    repo.getPendingInternships().size());
                     if (internIndex == -1) {
                         break;
                     }
                     internIndex -= 1;
-                    Internship intern = repo.getPendingInternships().get(internIndex);
+                    Internship intern = repo.getPendingInternships()
+                    .get(internIndex);
 
                     System.out.println("1. Approve Internship Opportunity");
                     System.out.println("2. Reject Internship Opportunity");
@@ -87,13 +94,16 @@ public class MenuCCStaff {
                 }
                 case 3 -> { // Approve/Reject Withdrawal Request
                     staff.viewPendingWithdrawals(repo);
-                    System.out.println("Pls enter withdrawal request number to approve:");
-                    int withdrawIndex = getValidatedChoice(sc, 1, repo.getWithdrawals().size());
+                    System.out.println("Pls enter withdrawal request number" +
+                    "to approve:");
+                    int withdrawIndex = getValidatedChoice(sc, 1,
+                    repo.getWithdrawals().size());
                     if (withdrawIndex == -1) {
                         break;
                     }
                     withdrawIndex -= 1;
-                    InternshipApplication app = repo.getWithdrawals().get(withdrawIndex);
+                    InternshipApplication app = repo.getWithdrawals()
+                    .get(withdrawIndex);
 
                     System.out.println("1. Approve Withdrawal");
                     System.out.println("2. Reject Withdrawal");
@@ -145,7 +155,8 @@ public class MenuCCStaff {
                                     System.out.println("5. Closing Date To");
                                     System.out.println("6. Company Name");
                                     System.out.println("7. Back");
-                                    setFilterChoice = getValidatedChoice(sc, 1, 7);
+                                    setFilterChoice = getValidatedChoice(sc,
+                                    1, 7);
                                     if (setFilterChoice == -1) {
                                         break;
                                     }
@@ -153,16 +164,21 @@ public class MenuCCStaff {
                                     // --- Nested switch 4 ---
                                     switch (setFilterChoice) {
                                         case 1 -> {
-                                            System.out.println("Enter Major to filter by:");
+                                            System.out.println("Enter Major" +
+                                            "to filter by:");
                                             String majorFilter = sc.nextLine();
                                             prefs.setMajorFilter(majorFilter);
                                         }
                                         case 2 -> {
                                             try {
-                                                System.out.println("Enter Internship Level to filter by (BASIC, INTERMEDIATE, ADVANCED):");
+                                                System.out.println("Enter" +
+                                                "Internship Level to filter " +
+                                                "by (BASIC, INTERMEDIATE, " +
+                                                "ADVANCED):");
                                                 String levelStr = sc.nextLine();
                                                 prefs.setLevelFilter(InternshipLevel.valueOf(levelStr.toUpperCase()));
-                                                System.out.println("Filter set to: " + levelStr.toUpperCase());
+                                                System.out.println("Filter "+
+                                                "set to: " + levelStr.toUpperCase());
                                             } catch (IllegalArgumentException e) {
                                                 System.out.println("Invalid Level. Please enter BASIC, INTERMEDIATE, or ADVANCED.");
                                             }
