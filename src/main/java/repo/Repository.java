@@ -31,7 +31,9 @@ public class Repository {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
                 String[] values = line.split(","); // Split by comma
-                data.add(values != null ? new ArrayList<String>(java.util.Arrays.asList(values)) : new ArrayList<String>());
+                data.add(values != null ?
+                new ArrayList<String>(java.util.Arrays.asList(values)) :
+                new ArrayList<String>());
             }
         } catch (FileNotFoundException e) {
             System.err.println("File not found: " + filePath);
@@ -47,10 +49,12 @@ public class Repository {
             continue;
             }
             try {
-            CCStaff newStaff = new CCStaff(row.get(0), row.get(1), "password", row.get(3));
+            CCStaff newStaff = new CCStaff(row.get(0), row.get(1),
+            "password", row.get(3));
             staff.add(newStaff);
             } catch (IllegalArgumentException | IndexOutOfBoundsException e){
-                System.err.println("Error creating staff with ID " + row.get(0) + ": " + e.getMessage());
+                System.err.println("Error creating staff with ID " +
+                row.get(0) + ": " + e.getMessage());
             }
         }
         return staff;
@@ -65,10 +69,12 @@ public class Repository {
             continue;
             }
             try {
-                Student newStudent = new Student(row.get(0), row.get(1), "password", Integer.parseInt(row.get(3)), row.get(2));
-                students.add(newStudent); 
+                Student newStudent = new Student(row.get(0), row.get(1),
+                "password", Integer.parseInt(row.get(3)), row.get(2));
+                students.add(newStudent);
             } catch (IllegalArgumentException | IndexOutOfBoundsException e){
-                System.err.println("Error creating student with ID " + row.get(0) + ": " + e.getMessage());
+                System.err.println("Error creating student with ID "
+                + row.get(0) + ": " + e.getMessage());
             }
         }
         return students;
