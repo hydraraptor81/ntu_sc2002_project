@@ -22,10 +22,11 @@ public final class InputUtil {
                 if (choice >= min && choice <= max) {
                     return choice;
                 }
-                System.out.println("Invalid choice. Please enter a number between "
-                                   + min + " and " + max + ".");
+                System.out.println("Invalid choice. Please enter a number " +
+                "between " + min + " and " + max + ".");
             } else {
-                System.out.println("Invalid input. Please enter a valid number.");
+                System.out.println("Invalid input. " +
+                "Please enter a valid number.");
                 sc.nextLine();
             }
         }
@@ -42,17 +43,20 @@ public final class InputUtil {
             }
             if (dateInput.matches(datePattern)) {
                 try {date = LocalDate.parse(dateInput);} catch (Exception e) {
-                    System.out.println("Invalid date. Please enter a valid date in YYYY-MM-DD format.");
+                    System.out.println("Invalid date. " +
+                    "Please enter a valid date in YYYY-MM-DD format.");
                     continue;
                 }
                 return date;
             } else {
-                System.out.println("Invalid date format. Please use YYYY-MM-DD.");
+                System.out.println("Invalid date format. " +
+                "Please use YYYY-MM-DD.");
             }
         }
     }
 
-    public static String getValidStudentID(Scanner sc, ArrayList<InternshipApplication> applications) {
+    public static String getValidStudentID(Scanner sc,
+    ArrayList<InternshipApplication> applications) {
         String userId;
         String studentIdPattern = "[uU]\\d{7}[a-zA-Z]";
         while (true) {
@@ -62,7 +66,8 @@ public final class InputUtil {
                 return null;
             }
             if (!userId.matches(studentIdPattern)){
-                System.out.println("Invalid StudentID format. It should start with U followed by 7 digits and a letter.");
+                System.out.println("Invalid StudentID format. " +
+                "It should start with U followed by 7 digits and a letter.");
                 continue;
             }
             for (int i = 0 ; i< applications.size(); i++){
@@ -74,7 +79,7 @@ public final class InputUtil {
     }
     public static final String[] VALID_MAJORS = {
         "Computer Science",
-        "Data Science & AI", 
+        "Data Science & AI",
         "Computer Engineering",
         "Information Engineering & Media"
     };

@@ -24,7 +24,8 @@ public class handleRegistration {
             System.out.println("Pls confirm Password:");
             String confirmPw = sc.next();
             if (!pw.equals(confirmPw)){
-                System.out.println("Passwords do not match. Registration failed.");
+                System.out.println("Passwords do not match. " +
+                "Registration failed.");
                 continue;
             } else {
                 dontMatch = false;
@@ -37,7 +38,8 @@ public class handleRegistration {
         String position = sc.next().trim();
         CR newCR = new CR(companyEmail, name,pw,companyName,department,position);
         repo.getPendingCompanyReps().add(newCR);
-        System.out.println("Registration Successful! Your account is pending approval by CC Staff.");
+        System.out.println("Registration Successful! " +
+        "Your account is pending approval by CC Staff.");
         return true;
     }
 
