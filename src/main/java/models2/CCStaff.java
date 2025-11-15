@@ -1,6 +1,6 @@
 package models2;
 
-public class CCStaff extends User {
+public class CCStaff extends User implements ISaveable {
     private final String staffDepartment;
     private UserPreferences prefs = new UserPreferences();
 
@@ -12,4 +12,13 @@ public class CCStaff extends User {
 
     public String getStaffDepartment() { return staffDepartment; }
     public UserPreferences getPrefs() { return prefs; }
+
+    public String toCsvString() {
+        return String.join(",", 
+            this.UserID, 
+            this.Name, 
+            "password",
+            this.staffDepartment
+        );
+    }
 }

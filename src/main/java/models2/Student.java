@@ -2,7 +2,7 @@ package models2;
 
 import java.util.ArrayList;
 
-public class Student extends User {
+public class Student extends User implements ISaveable {
     private int yearOfStudy;
     private String major;
     private ArrayList<InternshipApplication> applications;
@@ -44,7 +44,7 @@ public class Student extends User {
                     "You are not allowed to apply for more internships.";
         }
         if (yearOfStudy < 3 && internship.getLevel() != InternshipLevel.BASIC) {
-            return "You are not eligible to apply for this internship, only " +
+            return "You are not eligible for this internship, only " +
                     "basic internships are allowed for year 1 and 2s.";
         }
         if (internship.getPreferredMajor() != null &&
@@ -102,5 +102,14 @@ public class Student extends User {
             return true;
         }
         return false;
+    }
+
+    public String toCsvString() {
+        return String.join(",", 
+            this.UserID, 
+            this.Name, 
+            this.major, 
+            String.valueOf(this.yearOfStudy)
+        );
     }
 }

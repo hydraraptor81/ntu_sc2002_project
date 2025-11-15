@@ -1,9 +1,13 @@
 package views;
 
+import models2.*;
+import repo.Repository;
+import services.CRService;
+import utils.InputUtil;
+
+import java.time.LocalDate;
 import java.util.ArrayList;
-import models2.CR;
-import models2.Internship;
-import models2.InternshipApplication;
+import java.util.Scanner;
 
 public class CRView {
 
@@ -44,26 +48,26 @@ public class CRView {
         }
 
         System.out.println("Slots available: " + internship.getSlots());
-        System.out.println("Applications:");
+        System.out.println("Pending Review Applications:");
         for (int i = 0; i < applications.size(); i++) {
             InternshipApplication application = applications.get(i);
-            System.out.println("Application " + (i + 1) + ": " +
+            System.out.println((i + 1) + ". " +
                     application.getStudent().getName() + " (UserID: " +
                     application.getStudent().getUserID() + ")");
         }
 
-        System.out.println("Pending applications:");
+        System.out.println("Pending Student Acceptance:");
         for (int i = 0; i < pending.size(); i++) {
             InternshipApplication application = pending.get(i);
-            System.out.println("Application " + (i + 1) + ": " +
+            System.out.println((i + 1) + ". " +
                     application.getStudent().getName() + " (UserID: " +
                     application.getStudent().getUserID() + ")");
         }
 
-        System.out.println("Accepted applications:");
+        System.out.println("Accepted Applications:");
         for (int i = 0; i < accepted.size(); i++) {
             InternshipApplication application = accepted.get(i);
-            System.out.println("Application " + (i + 1) + ": " +
+            System.out.println((i + 1) + ". " +
                     application.getStudent().getName() + " (UserID: " +
                     application.getStudent().getUserID() + ")");
         }
@@ -72,5 +76,101 @@ public class CRView {
     
     public void displayMessage(String message) {
         System.out.println(message);
+    }
+
+    public void displayCreateInternshipForm(Scanner sc, CRService crService, CR cr, Repository repo) {
+        System.out.println("--- Create New Internship ---");
+        System.out.println("Enter Title:");
+        String title = sc.nextLine();
+
+        System.out.println("Enter Description:");
+        String description = sc.nextLine();
+
+        InternshipLevel level = selectInternshipLevel(sc);
+        if (level == null) return;
+
+        String preferredMajors = selectMajor(sc);
+        if (preferredMajors == null) return;
+
+        System.out.println("Number of Slots (1-10):");
+        int slots = InputUtil.getValidatedChoice(sc, 1, 10);
+        if (slots == -1) return;
+
+        System.out.println("Opening Date (YYYY-MM-DD):");
+        LocalDate openingDate = InputUtil.getValidatedDate(sc);
+        if (openingDate == null) return;
+
+        System.out.println("Closing Date (YYYY-MM-DD):");
+        LocalDate closingDate = InputUtil.getValidatedDate(sc);
+        if (closingDate == null) return;
+
+        String result = crService.createInternship(
+            cr, title, description, level, preferredMajors, 
+            openingDate, closingDate, slots, repo
+        );
+        
+        System.out.println(result);
+    }
+
+    private InternshipLevel selectInternshipLevel(Scanner sc) {
+        System.out.println("Select Level:");
+        System.out.println("1. BASIC");
+        System.out.println("2. INTERMEDIATE");
+        System.out.println("3. ADVANCED");
+        int levelChoice = InputUtil.getValidatedChoice(sc, 1, 3);
+        return switch (levelChoice) {
+            case 1 -> InternshipLevel.BASIC;
+            case 2 -> InternshipLevel.INTERMEDIATE;
+            case 3 -> InternshipLevel.ADVANCED;
+            default -> null;
+        };
+    }
+
+    private String selectMajor(Scanner sc) {
+        System.out.println("Select Preferred Major (1 only):");
+        for (int i = 0; i < InputUtil.VALID_MAJORS.length; i++) {
+            System.out.println((i + 1) + ". " + InputUtil.VALID_MAJORS[i]);
+        }
+        int majorIndex = InputUtil.getValidatedChoice(sc, 1, InputUtil.VALID_MAJORS.length);
+        if (majorIndex == -1) return null;
+        return InputUtil.VALID_MAJORS[majorIndex - 1];
+    }
+
+    public void displayProcessApplicationsForm(Scanner sc, CRService crService, CR cr, Repository repo) {
+        System.out.println("--- Process Applications ---");
+        
+        if (cr.getCreatedInternships().isEmpty()) {
+            System.out.println("You have not created any internships.");
+            return;
+        }
+
+        System.out.println("Select an internship to view its applications:");
+        displayCreatedInternships(cr);
+        int choice = InputUtil.getValidatedChoice(sc, 1, cr.getCreatedInternships().size());
+        if (choice == -1) return;
+
+        Internship selectedInternship = cr.getCreatedInternships().get(choice - 1);
+        displayApplications(selectedInternship);
+
+        if (selectedInternship.getApplications().isEmpty()) {
+            System.out.println("There are no new applications to process for this internship.");
+            return;
+        }
+
+        System.out.println("Enter the Student UserID to process (e.g., U1234567A):");
+        String studentID = sc.nextLine().trim();
+
+        System.out.println("1. Approve Application");
+        System.out.println("2. Reject Application");
+        int actionChoice = InputUtil.getValidatedChoice(sc, 1, 2);
+        if (actionChoice == -1) return;
+
+        if (actionChoice == 1) {
+            crService.approveApplication(selectedInternship, studentID);
+            System.out.println("Application approved and moved to 'Pending Student Acceptance'.");
+        } else {
+            crService.rejectApplication(selectedInternship, studentID);
+            System.out.println("Application rejected.");
+        }
     }
 }

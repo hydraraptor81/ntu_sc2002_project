@@ -2,6 +2,9 @@ package repo;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.stream.Collectors;
@@ -96,6 +99,26 @@ public class Repository {
                 System.err.println("Error creating student with ID "
                         + row.get(0) + ": " + e.getMessage());
             }
+        }
+    }
+
+    public void saveData(String studentsPath, String staffPath, String crPath) {
+        saveToFile(studentsPath, Student.class, "UserID,Name,Major,YearOfStudy");
+        saveToFile(staffPath, CCStaff.class, "UserID,Name,Password,Department");
+        saveToFile(crPath, CR.class, "UserID,Name,Password,Company,Department,Position");
+    }
+
+    private <T extends User & ISaveable> void saveToFile(String filePath, Class<T> type, String header) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
+            writer.println(header);
+            
+            for (User user : this.users) {
+                if (type.isInstance(user)) {
+                    writer.println(((ISaveable) user).toCsvString());
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error saving file to " + filePath + ": " + e.getMessage());
         }
     }
 }

@@ -1,12 +1,14 @@
 package views;
 
-import models2.CR;
-import models2.Internship;
-import models2.InternshipApplication;
-import models2.CCStaff;
-import java.util.ArrayList;
+import models2.*;
+import repo.Repository;
+import services.CCStaffService;
+import utils.InputUtil;
 
-public class CCStaffView{
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class CCStaffView {
 
     public void displayDashboard(CCStaff staff, int pendingReps, int pendingInternships, int pendingWithdrawals) {
         System.out.println("=== CC Staff Dashboard ===");
@@ -72,22 +74,124 @@ public class CCStaffView{
                     " (Internship: " + application.getInternship().getTitle() + ")");
         }
     }
-
-    public void displayInternshipList(ArrayList<Internship> internships) {
-        if (internships.isEmpty()) {
-            System.out.println("No internships found with the current filters.");
-            return;
-        }
-        for (Internship internship : internships) {
-            System.out.println(internship.toString());
-        }
-    }
-
-    public void displayReport(String report) {
-        System.out.println(report);
-    }
     
     public void displayMessage(String message) {
         System.out.println(message);
+    }
+
+    public void displayApproveRepsForm(Scanner sc, CCStaffService ccStaffService, Repository repo) {
+        System.out.println("--- Approve Company Representatives ---");
+        ArrayList<CR> pendingReps = repo.getPendingCompanyReps();
+        displayPendingCompanyReps(pendingReps);
+
+        if (pendingReps.isEmpty()) {
+            return;
+        }
+
+        System.out.println("Enter the number of the rep to approve:");
+        int choice = InputUtil.getValidatedChoice(sc, 1, pendingReps.size());
+        if (choice == -1) {
+            System.out.println("Returning to menu.");
+            return;
+        }
+
+        CR repToApprove = pendingReps.get(choice - 1);
+        String result = ccStaffService.approveCompanyRep(repToApprove, repo);
+        System.out.println(result);
+    }
+
+    public void displayApproveInternshipsForm(Scanner sc, CCStaffService ccStaffService, Repository repo) {
+        System.out.println("--- Approve/Reject Internships ---");
+        ArrayList<Internship> pendingInternships = repo.getPendingInternships();
+        displayPendingInternships(pendingInternships);
+
+        if (pendingInternships.isEmpty()) {
+            return;
+        }
+
+        System.out.println("Enter the number of the internship to process:");
+        int choice = InputUtil.getValidatedChoice(sc, 1, pendingInternships.size());
+        if (choice == -1) {
+            System.out.println("Returning to menu.");
+            return;
+        }
+
+        Internship selectedInternship = pendingInternships.get(choice - 1);
+
+        System.out.println("1. Approve");
+        System.out.println("2. Reject");
+        int actionChoice = InputUtil.getValidatedChoice(sc, 1, 2);
+
+        String result = "";
+        if (actionChoice == 1) {
+            result = ccStaffService.approveInternshipOpportunity(selectedInternship, repo);
+        } else if (actionChoice == 2) {
+            result = ccStaffService.rejectInternshipOpportunity(selectedInternship, repo);
+        }
+        System.out.println(result);
+    }
+
+    public void displayApproveWithdrawalsForm(Scanner sc, CCStaffService ccStaffService, Repository repo) {
+        System.out.println("--- Approve/Reject Withdrawals ---");
+        ArrayList<InternshipApplication> withdrawals = repo.getWithdrawals();
+        displayPendingWithdrawals(withdrawals);
+
+        if (withdrawals.isEmpty()) {
+            return;
+        }
+
+        System.out.println("Enter the number of the withdrawal to process:");
+        int choice = InputUtil.getValidatedChoice(sc, 1, withdrawals.size());
+        if (choice == -1) {
+            System.out.println("Returning to menu.");
+            return;
+        }
+
+        InternshipApplication selectedApp = withdrawals.get(choice - 1);
+
+        System.out.println("1. Approve Withdrawal");
+        System.out.println("2. Reject Withdrawal");
+        int actionChoice = InputUtil.getValidatedChoice(sc, 1, 2);
+
+        String result = "";
+        if (actionChoice == 1) {
+            result = ccStaffService.approveWithdrawal(selectedApp, repo);
+        } else if (actionChoice == 2) {
+            result = ccStaffService.rejectWithdrawal(selectedApp, repo);
+        }
+        System.out.println(result);
+    }
+
+    public void displayInternshipReportForm(CCStaffService ccStaffService, Repository repo, UserPreferences prefs) {
+        System.out.println("--- Internship Report ---");
+        ArrayList<Internship> internships = ccStaffService.getFilteredInternships(repo, prefs);
+        String report = ccStaffService.generateReport(internships);
+        System.out.println(report);
+    }
+
+    public void displayStudentList(Repository repo) {
+        System.out.println("--- All Students ---");
+        ArrayList<Student> students = repo.getStudents();
+        if (students.isEmpty()) {
+            System.out.println("No students found.");
+            return;
+        }
+        for (int i = 0; i < students.size(); i++) {
+            Student s = students.get(i);
+            System.out.printf("%d. %s (ID: %s, Major: %s)\n", (i + 1), s.getName(), s.getUserID(), s.getMajor());
+        }
+    }
+
+    public void displayCompanyRepList(Repository repo) {
+        System.out.println("--- All Approved Company Reps ---");
+        ArrayList<CR> reps = repo.getCompanyReps();
+        if (reps.isEmpty()) {
+            System.out.println("No company reps found.");
+            return;
+        }
+        for (int i = 0; i < reps.size(); i++) {
+            CR cr = reps.get(i);
+            System.out.printf("%d. %s (ID: %s, Company: %s)\n", (i + 1), cr.getName(), cr.getUserID(), cr.getCompanyName());
+        }
     }
 }

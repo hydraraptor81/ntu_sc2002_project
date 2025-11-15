@@ -1,6 +1,7 @@
 package services;
 
 import models2.Internship;
+import models2.InternshipApplication;
 import models2.UserPreferences;
 import repo.Repository;
 import java.util.ArrayList;
@@ -26,5 +27,20 @@ public class StudentService {
                 .collect(Collectors.toCollection(ArrayList::new));
 
         return sortedList;
+    }
+
+    public String requestWithdrawal(InternshipApplication application, Repository repo) {
+        if (application.getWithdrawalRequested()) {
+            return "A withdrawal has already been requested for this application.";
+        }
+
+        if (application.isWithdrawalApproved()) {
+            return "This application has already been withdrawn and cannot be modified.";
+        }
+
+        application.requestWithdrawal();
+        repo.getWithdrawals().add(application);
+
+        return "Withdrawal request submitted successfully. A CC Staff will review it.";
     }
 }

@@ -3,7 +3,13 @@ package views;
 import models2.Student;
 import models2.Internship;
 import models2.InternshipApplication;
+import models2.InternshipLevel;
+import repo.Repository;
+import services.StudentService;
+import utils.InputUtil;
+
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class StudentView {
 
@@ -36,6 +42,10 @@ public class StudentView {
     }
 
     public void displayInternshipList(ArrayList<Internship> filteredInternships) {
+        if (filteredInternships.isEmpty()) {
+            System.out.println("No internships found matching your filters.");
+            return;
+        }
         for (int i = 0; i < filteredInternships.size(); i++) {
             Internship internship = filteredInternships.get(i);
             System.out.println(i + 1 + ". Title: " + internship.getTitle() +
@@ -46,5 +56,48 @@ public class StudentView {
                     " Closing Date: " + internship.getCloseDate());
         }
         System.out.println();
+    }
+
+    public void displayApplyForInternshipForm(Scanner sc, StudentService studentService, Repository repo, Student student) {
+        System.out.println("--- Apply for Internship ---");
+        ArrayList<Internship> internships = studentService.getFilteredInternships(repo, student.getPrefs());
+        displayInternshipList(internships);
+
+        if (internships.isEmpty()) {
+            return;
+        }
+
+        System.out.println("Enter the internship number to apply for:");
+        int choice = InputUtil.getValidatedChoice(sc, 1, internships.size());
+        if (choice == -1) {
+            System.out.println("Returning to menu.");
+            return;
+        }
+
+        Internship selectedInternship = internships.get(choice - 1);
+        String result = student.applyForInternship(selectedInternship);
+        System.out.println(result);
+    }
+
+    public void displayWithdrawApplicationForm(Scanner sc, Student student, StudentService studentService, Repository repo) {
+        System.out.println("--- Withdraw Application ---");
+        displayMyApplications(student);
+        
+        if (student.getApplications().isEmpty()) {
+            return;
+        }
+
+        System.out.println("Enter the application number you wish to withdraw:");
+        int choice = InputUtil.getValidatedChoice(sc, 1, student.getApplications().size());
+
+        if (choice == -1) {
+            System.out.println("Returning to menu.");
+            return;
+        }
+
+        InternshipApplication selectedApp = student.getApplications().get(choice - 1);
+        
+        String result = studentService.requestWithdrawal(selectedApp, repo);
+        System.out.println(result);
     }
 }

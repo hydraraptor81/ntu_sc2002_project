@@ -36,16 +36,17 @@ public class App {
                     case 2 -> authView.displayRegistrationForm(sc, authService, repository);
                     case 3 -> {
                         System.out.println("Exiting application. Goodbye!");
+                        saveData();
                         System.exit(0);
                     }
                 }
             } else {
-                if (currentUser instanceof Student) {
-                    runStudentDashboard((Student) currentUser);
-                } else if (currentUser instanceof CCStaff) {
-                    runCCStaffDashboard((CCStaff) currentUser);
-                } else if (currentUser instanceof CR) {
-                    runCRDashboard((CR) currentUser);
+                if (currentUser instanceof Student student) {
+                    runStudentDashboard(student);
+                } else if (currentUser instanceof CCStaff staff) {
+                    runCCStaffDashboard(staff);
+                } else if (currentUser instanceof CR cr) {
+                    runCRDashboard(cr);
                 }
                 
                 currentUser = null; 
@@ -64,6 +65,15 @@ public class App {
         }
     }
 
+    private static void saveData() {
+        try {
+            repository.saveData("students.csv", "staff.csv", "companyreps.csv");
+            System.out.println("Data saved successfully.");
+        } catch (Exception e) {
+            System.err.println("Failed to save data: " + e.getMessage());
+        }
+    }
+
     private static void runStudentDashboard(Student student) {
         studentView.displayDashboard(student);
         boolean stayLoggedIn = true;
@@ -75,8 +85,8 @@ public class App {
                     studentView.displayInternshipList(internships);
                 }
                 case 2 -> studentView.displayMyApplications(student);
-                case 3 -> {} // Handle "Apply for Internship" logic here
-                case 4 -> {} // Handle "Withdraw Application" logic here
+                case 3 -> studentView.displayApplyForInternshipForm(sc, studentService, repository, student);
+                case 4 -> studentView.displayWithdrawApplicationForm(sc, student, studentService, repository);
                 case 5 -> stayLoggedIn = false;
             }
         }
@@ -92,26 +102,32 @@ public class App {
         while (stayLoggedIn) {
             int choice = ccStaffMenuView.displayMenu(sc);
             switch (choice) {
-                case 1 -> {
-                    var pendingReps = repository.getPendingCompanyReps();
-                    ccStaffView.displayPendingCompanyReps(pendingReps);
-                    // ... (add logic to select and approve)
-                }
-                case 2 -> {} // Handle "Approve Internships" logic
+                case 1 -> ccStaffView.displayApproveRepsForm(sc, ccStaffService, repository);
+                case 2 -> ccStaffView.displayApproveInternshipsForm(sc, ccStaffService, repository);
+                case 3 -> ccStaffView.displayApproveWithdrawalsForm(sc, ccStaffService, repository);
+                case 4 -> ccStaffView.displayInternshipReportForm(ccStaffService, repository, staff.getPrefs());
+                case 5 -> ccStaffView.displayStudentList(repository);
+                case 6 -> ccStaffView.displayCompanyRepList(repository);
                 case 7 -> stayLoggedIn = false;
             }
         }
     }
 
     private static void runCRDashboard(CR cr) {
+        if (!cr.isApproved()) {
+            System.out.println("Your account is pending approval by CC Staff. Please log out.");
+            crView.displayDashboard(cr);
+            return;
+        }
+        
         crView.displayDashboard(cr);
         boolean stayLoggedIn = true;
         while (stayLoggedIn) {
             int choice = crMenuView.displayMenu(sc);
             switch (choice) {
                 case 1 -> crView.displayCreatedInternships(cr);
-                case 2 -> {} // Handle "Create Internship" logic
-                case 3 -> {} // Handle "View Applications" logic
+                case 2 -> crView.displayCreateInternshipForm(sc, crService, cr, repository);
+                case 3 -> crView.displayProcessApplicationsForm(sc, crService, cr, repository);
                 case 4 -> stayLoggedIn = false;
             }
         }

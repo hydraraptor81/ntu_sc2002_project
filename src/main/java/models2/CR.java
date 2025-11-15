@@ -2,7 +2,7 @@ package models2;
 
 import java.util.ArrayList;
 
-public class CR extends User {
+public class CR extends User implements ISaveable {
     private String companyName;
     private String department;
     private String position;
@@ -25,4 +25,15 @@ public class CR extends User {
         return createdInternships;
     }
     public void setApproved(boolean approved) { this.approved = approved; }
+
+    public String toCsvString() {
+        return String.join(",", 
+            this.UserID,
+            this.Name,
+            "password",
+            this.companyName,
+            this.department,
+            this.position
+        );
+    }
 }
