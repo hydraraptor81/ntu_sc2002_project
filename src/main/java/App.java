@@ -18,6 +18,7 @@ public class App {
     private static StudentView studentView = new StudentView();
     private static CCStaffView ccStaffView = new CCStaffView();
     private static CRView crView = new CRView();
+    private static FilterView filterView = new FilterView();
 
     private static MainMenuView mainMenuView = new MainMenuView();
     private static StudentMenuView studentMenuView = new StudentMenuView();
@@ -57,8 +58,8 @@ public class App {
 
     private static void loadData() {
         try {
-            repository.loadStudents("src/main/resources/csv/sample_student_list.csv");
-            repository.loadCCStaff("src/main/resources/csv/sample_staff_list.csv");
+            repository.loadStudents("students.csv");
+            repository.loadCCStaff("staff.csv");
             System.out.println("Data loaded successfully.");
         } catch (Exception e) {
             System.err.println("Failed to load data: " + e.getMessage());
@@ -87,7 +88,9 @@ public class App {
                 case 2 -> studentView.displayMyApplications(student);
                 case 3 -> studentView.displayApplyForInternshipForm(sc, studentService, repository, student);
                 case 4 -> studentView.displayWithdrawApplicationForm(sc, student, studentService, repository);
-                case 5 -> stayLoggedIn = false;
+                case 5 -> filterView.displayFilterMenu(sc, student.getPrefs());
+                case 6 -> authView.displayChangePasswordForm(sc, authService, student);
+                case 7 -> stayLoggedIn = false;
             }
         }
     }
@@ -105,10 +108,12 @@ public class App {
                 case 1 -> ccStaffView.displayApproveRepsForm(sc, ccStaffService, repository);
                 case 2 -> ccStaffView.displayApproveInternshipsForm(sc, ccStaffService, repository);
                 case 3 -> ccStaffView.displayApproveWithdrawalsForm(sc, ccStaffService, repository);
-                case 4 -> ccStaffView.displayInternshipReportForm(ccStaffService, repository, staff.getPrefs());
-                case 5 -> ccStaffView.displayStudentList(repository);
-                case 6 -> ccStaffView.displayCompanyRepList(repository);
-                case 7 -> stayLoggedIn = false;
+                case 4 -> filterView.displayFilterMenu(sc, staff.getPrefs());
+                case 5 -> ccStaffView.displayInternshipReportForm(ccStaffService, repository, staff.getPrefs());
+                case 6 -> ccStaffView.displayStudentList(repository);
+                case 7 -> ccStaffView.displayCompanyRepList(repository);
+                case 8 -> authView.displayChangePasswordForm(sc, authService, staff);
+                case 9 -> stayLoggedIn = false;
             }
         }
     }
@@ -126,9 +131,12 @@ public class App {
             int choice = crMenuView.displayMenu(sc);
             switch (choice) {
                 case 1 -> crView.displayCreatedInternships(cr);
-                case 2 -> crView.displayCreateInternshipForm(sc, crService, cr, repository);
-                case 3 -> crView.displayProcessApplicationsForm(sc, crService, cr, repository);
-                case 4 -> stayLoggedIn = false;
+                case 2 -> filterView.displayFilterMenu(sc, cr.getPrefs());
+                case 3 -> crView.displayCreateInternshipForm(sc, crService, cr, repository);
+                case 4 -> crView.displayProcessApplicationsForm(sc, crService, cr, repository);
+                case 5 -> crView.displayToggleVisibilityForm(sc, crService, cr);
+                case 6 -> authView.displayChangePasswordForm(sc, authService, cr);
+                case 7 -> stayLoggedIn = false;
             }
         }
     }

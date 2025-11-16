@@ -13,15 +13,16 @@ public class AuthView {
         String userID = sc.next().trim();
         System.out.println("Enter Password:");
         String password = sc.next();
+        sc.nextLine(); 
 
         User loggedInUser = authService.login(repo, userID, password);
 
         if (loggedInUser != null) {
             System.out.println("Login Successful! Welcome, " + loggedInUser.getName());
-            return loggedInUser; // Return the user to the App
+            return loggedInUser;
         } else {
             System.out.println("Invalid UserID or Password. Login Failed.");
-            return null; // Return null
+            return null;
         }
     }
     
@@ -30,9 +31,10 @@ public class AuthView {
         
         System.out.println("Pls enter Company Email:");
         String companyEmail = sc.next().trim();
+
         System.out.println("Pls enter Name:");
         String name = sc.next().trim();
-        sc.nextLine(); // Consume newline
+        sc.nextLine(); 
 
         String pw = "";
         while (true) {
@@ -41,7 +43,7 @@ public class AuthView {
             System.out.println("Pls confirm Password:");
             String confirmPw = sc.next();
             if (pw.equals(confirmPw)) {
-                sc.nextLine(); // Consume newline
+                sc.nextLine(); 
                 break;
             } else {
                 System.out.println("Passwords do not match. Please try again.");
@@ -49,7 +51,7 @@ public class AuthView {
         }
 
         System.out.println("Pls enter Company Name:");
-        String companyName = sc.nextLine().trim(); // Use nextLine for company names
+        String companyName = sc.nextLine().trim();
         System.out.println("Pls enter Department:");
         String department = sc.nextLine().trim();
         System.out.println("Pls enter Position:");
@@ -59,5 +61,25 @@ public class AuthView {
                                                 companyName, department, position);
         
         System.out.println(message);
+    }
+
+    public void displayChangePasswordForm(Scanner sc, AuthService authService, User currentUser) {
+        System.out.println("=== Change Password ===");
+        System.out.println("Enter Old Password:");
+        String oldPw = sc.nextLine().trim();
+        
+        System.out.println("Enter New Password:");
+        String newPw = sc.nextLine().trim();
+
+        System.out.println("Confirm New Password:");
+        String confirmPw = sc.nextLine().trim();
+
+        if (!newPw.equals(confirmPw)) {
+            System.out.println("New passwords do not match. Password change failed.");
+            return;
+        }
+
+        String result = authService.changePassword(currentUser, oldPw, newPw);
+        System.out.println(result);
     }
 }

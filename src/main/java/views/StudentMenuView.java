@@ -10,7 +10,9 @@ public class StudentMenuView {
         System.out.println("2. View My Applications");
         System.out.println("3. Apply for Internship");
         System.out.println("4. Withdraw Application");
-        System.out.println("5. Logout");
-        return InputUtil.getValidatedChoice(sc, 1, 5);
+        System.out.println("5. Filter Settings");
+        System.out.println("6. Change Password");
+        System.out.println("7. Logout");
+        return InputUtil.getValidatedChoice(sc, 1, 7);
     }
 }

@@ -46,4 +46,12 @@ public class AuthService {
         }
         return null;
     }
+
+    public String changePassword(User currentUser, String oldPassword, String newPassword) {
+        if (currentUser.changePassword(oldPassword, newPassword)) {
+            return "Password changed successfully.";
+        } else {
+            return "Password change failed. Old password may be incorrect.";
+        }
+    }
 }

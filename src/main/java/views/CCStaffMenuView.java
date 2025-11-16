@@ -9,10 +9,12 @@ public class CCStaffMenuView {
         System.out.println("1. Approve Company Representatives");
         System.out.println("2. Approve Internship Opportunities");
         System.out.println("3. Approve Withdrawals");
-        System.out.println("4. View All Internships (Report)");
-        System.out.println("5. View All Students");
-        System.out.println("6. View All Company Reps");
-        System.out.println("7. Logout");
-        return InputUtil.getValidatedChoice(sc, 1, 7);
+        System.out.println("4. Filter Settings");
+        System.out.println("5. View All Internships (Report)");
+        System.out.println("6. View All Students");
+        System.out.println("7. View All Company Reps");
+        System.out.println("8. Change Password");
+        System.out.println("9. Logout");
+        return InputUtil.getValidatedChoice(sc, 1, 9);
     }
 }

@@ -150,7 +150,6 @@ public class Internship {
         return false;
     }
 
-    @Override
     public String toString() {
         return "Internship{" +
                 "title='" + title + '\'' +

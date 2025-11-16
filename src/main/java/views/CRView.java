@@ -67,7 +67,7 @@ public class CRView {
         System.out.println("Accepted Applications:");
         for (int i = 0; i < accepted.size(); i++) {
             InternshipApplication application = accepted.get(i);
-            System.out.println((i + 1) + ". " +
+            System.out.println("Application " + (i + 1) + ": " +
                     application.getStudent().getName() + " (UserID: " +
                     application.getStudent().getUserID() + ")");
         }
@@ -112,30 +112,6 @@ public class CRView {
         System.out.println(result);
     }
 
-    private InternshipLevel selectInternshipLevel(Scanner sc) {
-        System.out.println("Select Level:");
-        System.out.println("1. BASIC");
-        System.out.println("2. INTERMEDIATE");
-        System.out.println("3. ADVANCED");
-        int levelChoice = InputUtil.getValidatedChoice(sc, 1, 3);
-        return switch (levelChoice) {
-            case 1 -> InternshipLevel.BASIC;
-            case 2 -> InternshipLevel.INTERMEDIATE;
-            case 3 -> InternshipLevel.ADVANCED;
-            default -> null;
-        };
-    }
-
-    private String selectMajor(Scanner sc) {
-        System.out.println("Select Preferred Major (1 only):");
-        for (int i = 0; i < InputUtil.VALID_MAJORS.length; i++) {
-            System.out.println((i + 1) + ". " + InputUtil.VALID_MAJORS[i]);
-        }
-        int majorIndex = InputUtil.getValidatedChoice(sc, 1, InputUtil.VALID_MAJORS.length);
-        if (majorIndex == -1) return null;
-        return InputUtil.VALID_MAJORS[majorIndex - 1];
-    }
-
     public void displayProcessApplicationsForm(Scanner sc, CRService crService, CR cr, Repository repo) {
         System.out.println("--- Process Applications ---");
         
@@ -172,5 +148,53 @@ public class CRView {
             crService.rejectApplication(selectedInternship, studentID);
             System.out.println("Application rejected.");
         }
+    }
+
+    public void displayToggleVisibilityForm(Scanner sc, CRService crService, CR cr) {
+        System.out.println("--- Toggle Internship Visibility ---");
+        if (cr.getCreatedInternships().isEmpty()) {
+            System.out.println("You have not created any internships.");
+            return;
+        }
+
+        System.out.println("Select an internship to toggle its visibility:");
+        displayCreatedInternships(cr);
+        int choice = InputUtil.getValidatedChoice(sc, 1, cr.getCreatedInternships().size());
+        if (choice == -1) return;
+
+        Internship selectedInternship = cr.getCreatedInternships().get(choice - 1);
+        
+        if (selectedInternship.getStatus() != Status.APPROVED) {
+            System.out.println("Only APPROVED internships can have their visibility toggled.");
+            return;
+        }
+        
+        crService.toggleVisibility(selectedInternship);
+        System.out.println("Visibility toggled. New status: " + 
+                            (selectedInternship.isVisible() ? "Visible" : "Hidden"));
+    }
+
+    private InternshipLevel selectInternshipLevel(Scanner sc) {
+        System.out.println("Select Level:");
+        System.out.println("1. BASIC");
+        System.out.println("2. INTERMEDIATE");
+        System.out.println("3. ADVANCED");
+        int levelChoice = InputUtil.getValidatedChoice(sc, 1, 3);
+        return switch (levelChoice) {
+            case 1 -> InternshipLevel.BASIC;
+            case 2 -> InternshipLevel.INTERMEDIATE;
+            case 3 -> InternshipLevel.ADVANCED;
+            default -> null;
+        };
+    }
+
+    private String selectMajor(Scanner sc) {
+        System.out.println("Select Preferred Major (1 only):");
+        for (int i = 0; i < InputUtil.VALID_MAJORS.length; i++) {
+            System.out.println((i + 1) + ". " + InputUtil.VALID_MAJORS[i]);
+        }
+        int majorIndex = InputUtil.getValidatedChoice(sc, 1, InputUtil.VALID_MAJORS.length);
+        if (majorIndex == -1) return null;
+        return InputUtil.VALID_MAJORS[majorIndex - 1];
     }
 }
