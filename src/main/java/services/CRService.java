@@ -3,13 +3,14 @@ package services;
 import models2.*;
 import repo.Repository;
 import java.time.LocalDate;
-import java.util.ArrayList;
 
 public class CRService {
 
-    public String createInternship(CR cr, String title, String description,InternshipLevel level, String preferredMajors,
-                                    LocalDate openingDate, LocalDate closingDate,
-                                    int slots, Repository repo) {
+    public String createInternship(CR cr, String title, String description,
+                                     InternshipLevel level, String preferredMajors,
+                                     LocalDate openingDate, LocalDate closingDate,
+                                     LocalDate startDate, LocalDate endDate,
+                                     int slots, Repository repo) {
 
         if (cr.getCreatedInternships().size() >= 5) {
             return "You have reached the maximum number of created internships (5). Cannot create more.";
@@ -28,6 +29,7 @@ public class CRService {
 
         Internship newInternship = new Internship(title, description, level,
                 preferredMajors, openingDate, closingDate,
+                startDate, endDate,
                 cr.getCompanyName(), cr, slots);
 
         cr.getCreatedInternships().add(newInternship);
@@ -50,14 +52,5 @@ public class CRService {
     public void toggleVisibility(Internship internship) {
         boolean visible = internship.isVisible();
         internship.setVisible(!visible);
-    }
-
-    public InternshipApplication findApplicationByStudentID(String studentID, ArrayList<InternshipApplication> applications) {
-        for (InternshipApplication app : applications) {
-            if (app.getStudent().getUserID().equalsIgnoreCase(studentID)) {
-                return app; 
-            }
-        }
-        return null; 
     }
 }

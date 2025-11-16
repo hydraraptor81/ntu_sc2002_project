@@ -104,9 +104,19 @@ public class CRView {
         LocalDate closingDate = InputUtil.getValidatedDate(sc);
         if (closingDate == null) return;
 
+        System.out.println("Internship Start Date (YYYY-MM-DD):");
+        LocalDate startDate = InputUtil.getValidatedDate(sc);
+        if (startDate == null) return;
+
+        System.out.println("Internship End Date (YYYY-MM-DD):");
+        LocalDate endDate = InputUtil.getValidatedDate(sc);
+        if (endDate == null) return;
+
         String result = crService.createInternship(
             cr, title, description, level, preferredMajors, 
-            openingDate, closingDate, slots, repo
+            openingDate, closingDate, 
+            startDate, endDate,
+            slots, repo
         );
         
         System.out.println(result);

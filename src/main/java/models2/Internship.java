@@ -2,6 +2,7 @@ package models2;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Internship {
     private String title;
@@ -10,6 +11,8 @@ public class Internship {
     private String preferredMajor;
     private LocalDate openDate;
     private LocalDate closeDate;
+    private LocalDate startDate;
+    private LocalDate endDate;
     private Status status;
     private String companyName;
     private CR representative;
@@ -23,6 +26,7 @@ public class Internship {
 
     public Internship(String title, String description, InternshipLevel level,
                       String preferredMajor, LocalDate openDate, LocalDate closeDate,
+                      LocalDate startDate, LocalDate endDate,
                       String companyName, CR representative, int slots) {
         this.title = title;
         this.description = description;
@@ -30,6 +34,8 @@ public class Internship {
         this.preferredMajor = preferredMajor;
         this.openDate = openDate;
         this.closeDate = closeDate;
+        this.startDate = startDate;
+        this.endDate = endDate;
         this.status = Status.PENDING;
         this.companyName = companyName;
         this.representative = representative;
@@ -46,6 +52,8 @@ public class Internship {
     public int getSlots() { return availableSlots; }
     public LocalDate getOpenDate() { return openDate; }
     public LocalDate getCloseDate() { return closeDate; }
+    public LocalDate getStartDate() { return startDate; }
+    public LocalDate getEndDate() { return endDate; }
     public Status getStatus() { return status; }
     public String getCompanyName() { return companyName; }
     public CR getRepresentative() { return representative; }
@@ -150,6 +158,7 @@ public class Internship {
         return false;
     }
 
+    @Override
     public String toString() {
         return "Internship{" +
                 "title='" + title + '\'' +

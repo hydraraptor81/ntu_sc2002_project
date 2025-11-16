@@ -1,5 +1,6 @@
 package views;
 
+import java.time.LocalDate;
 import java.util.Scanner;
 import models2.InternshipLevel;
 import models2.SortBy;
@@ -17,23 +18,31 @@ public class FilterView {
             System.out.println("2. Set Filter by Level");
             System.out.println("3. Set Filter by Status");
             System.out.println("4. Set Filter by Company");
-            System.out.println("5. Set Sort By");
-            System.out.println("6. Clear All Filters");
-            System.out.println("7. Back to Main Menu");
+            System.out.println("5. Set Filter by Start Date (From)");
+            System.out.println("6. Set Filter by Start Date (To)");
+            System.out.println("7. Set Filter by End Date (From)");
+            System.out.println("8. Set Filter by End Date (To)");
+            System.out.println("9. Set Sort By");
+            System.out.println("10. Clear All Filters");
+            System.out.println("11. Back to Main Menu");
 
-            int choice = InputUtil.getValidatedChoice(sc, 1, 7);
+            int choice = InputUtil.getValidatedChoice(sc, 1, 11);
 
             switch (choice) {
                 case 1 -> setMajorFilter(sc, prefs);
                 case 2 -> setLevelFilter(sc, prefs);
                 case 3 -> setStatusFilter(sc, prefs);
                 case 4 -> setCompanyNameFilter(sc, prefs);
-                case 5 -> setSortBy(sc, prefs);
-                case 6 -> {
+                case 5 -> setStartDateFrom(sc, prefs);
+                case 6 -> setStartDateTo(sc, prefs);
+                case 7 -> setEndDateFrom(sc, prefs);
+                case 8 -> setEndDateTo(sc, prefs);
+                case 9 -> setSortBy(sc, prefs);
+                case 10 -> {
                     prefs.setDefault();
                     System.out.println("All filters and sorting reset to default.");
                 }
-                case 7 -> keepFiltering = false;
+                case 11 -> keepFiltering = false;
             }
         }
     }
@@ -93,6 +102,34 @@ public class FilterView {
         String company = sc.nextLine().trim();
         prefs.setCompanyNameFilter(company);
         System.out.println("Filter set to: " + company);
+    }
+    
+    private void setStartDateFrom(Scanner sc, UserPreferences prefs) {
+        System.out.println("Enter Start Date From (YYYY-MM-DD):");
+        LocalDate date = InputUtil.getValidatedDate(sc);
+        prefs.setStartDateFrom(date);
+        if (date != null) System.out.println("Filter set.");
+    }
+
+    private void setStartDateTo(Scanner sc, UserPreferences prefs) {
+        System.out.println("Enter Start Date To (YYYY-MM-DD):");
+        LocalDate date = InputUtil.getValidatedDate(sc);
+        prefs.setStartDateTo(date);
+        if (date != null) System.out.println("Filter set.");
+    }
+
+    private void setEndDateFrom(Scanner sc, UserPreferences prefs) {
+        System.out.println("Enter End Date From (YYYY-MM-DD):");
+        LocalDate date = InputUtil.getValidatedDate(sc);
+        prefs.setEndDateFrom(date);
+        if (date != null) System.out.println("Filter set.");
+    }
+
+    private void setEndDateTo(Scanner sc, UserPreferences prefs) {
+        System.out.println("Enter End Date To (YYYY-MM-DD):");
+        LocalDate date = InputUtil.getValidatedDate(sc);
+        prefs.setEndDateTo(date);
+        if (date != null) System.out.println("Filter set.");
     }
 
     private void setSortBy(Scanner sc, UserPreferences prefs) {

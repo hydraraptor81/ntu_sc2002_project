@@ -51,8 +51,9 @@ public class StudentView {
                     " Company: " + internship.getCompanyName() +
                     " Level: " + internship.getLevel() + 
                     " Slots: " + internship.getSlots() +
-                    " Opening Date: " + internship.getOpenDate() + 
-                    " Closing Date: " + internship.getCloseDate());
+                    "\n   Apply by: " + internship.getCloseDate() +
+                    " | Starts: " + internship.getStartDate() +
+                    " | Ends: " + internship.getEndDate());
         }
         System.out.println();
     }
