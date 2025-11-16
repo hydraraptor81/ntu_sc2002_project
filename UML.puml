@@ -1,0 +1,428 @@
+@startuml
+' Classes
+class App {
+    -STUDENT_FILE : String
+    -STAFF_FILE : String
+    -CR_FILE : String
+    -sc : Scanner
+    -repository : Repository
+    -authService : AuthService
+    -studentService : StudentService
+    -ccStaffService : CCStaffService
+    -crService : CRService
+    -authView : AuthView
+    -studentView : StudentView
+    -ccStaffView : CCStaffView
+    -crView : CRView
+    -filterView : FilterView
+    -mainMenuView : MainMenuView
+    -studentMenuView : StudentMenuView
+    -ccStaffMenuView : CCStaffMenuView
+    -crMenuView : CRMenuView
+    +main(String[] args) : void
+    -loadData() : void
+    -saveData() : void
+    -runStudentDashboard(Student student) : void
+    -runCCStaffDashboard(CCStaff staff) : void
+    -runCRDashboard(CR cr) : void
+}
+
+class CCStaff {
+    -staffDepartment : String
+    -prefs : UserPreferences
+    +CCStaff(String userID, String name, String password, String staffDepartment)
+    +getStaffDepartment() : String
+    +getPrefs() : UserPreferences
+    +toCsvString() : String
+}
+
+class CR {
+    -companyName : String
+    -department : String
+    -position : String
+    -approved : boolean
+    -createdInternships : ArrayList<Internship>
+    -prefs : UserPreferences
+    +CR(String userID, String name, String password, String companyName, String department, String position)
+    +getCompanyName() : String
+    +getDepartment() : String
+    +getPosition() : String
+    +isApproved() : boolean
+    +getCreatedInternships() : ArrayList<Internship>
+    +getPrefs() : UserPreferences
+    +setApproved(boolean approved) : void
+    +toCsvString() : String
+}
+
+class Internship {
+    -title : String
+    -description : String
+    -level : InternshipLevel
+    -preferredMajor : String
+    -openDate : LocalDate
+    -closeDate : LocalDate
+    -startDate : LocalDate
+    -endDate : LocalDate
+    -status : Status
+    -companyName : String
+    -representative : CR
+    -totalSlots : int
+    -availableSlots : int
+    -maxSlots : int
+    -isVisible : boolean
+    -applications : ArrayList<InternshipApplication>
+    -pending : ArrayList<InternshipApplication>
+    -accepted : ArrayList<InternshipApplication>
+    +Internship(String title, String description, InternshipLevel level, String preferredMajor, LocalDate openDate, LocalDate closeDate, LocalDate startDate, LocalDate endDate, String companyName, CR representative, int slots)
+    +getTitle() : String
+    +getDescription() : String
+    +getLevel() : InternshipLevel
+    +getPreferredMajor() : String
+    +getSlots() : int
+    +getOpenDate() : LocalDate
+    +getCloseDate() : LocalDate
+    +getStartDate() : LocalDate
+    +getEndDate() : LocalDate
+    +getStatus() : Status
+    +getCompanyName() : String
+    +getRepresentative() : CR
+    +isVisible() : boolean
+    +getApplications() : ArrayList<InternshipApplication>
+    +getPending() : ArrayList<InternshipApplication>
+    +getAccepted() : ArrayList<InternshipApplication>
+    +setVisible(boolean visible) : void
+    +setStatus(Status status) : void
+    +changeSlots(int newTotal) : int
+    +addApplication(InternshipApplication app) : void
+    +isOpenForApplications() : boolean
+    +hasAvailableSlot() : boolean
+    +updateFilledStatus() : void
+    +approve(String UserId) : boolean
+    +accept(String UserId) : boolean
+    +rejectPending(String UserId) : boolean
+    +reject(String UserId) : boolean
+    +toString() : String
+}
+
+class InternshipApplication {
+    -student : Student
+    -internship : Internship
+    -applicationDate : LocalDate
+    -applicationStatus : ApplicationStatus
+    -withdrawalRequested : boolean
+    -withdrawalApproved : boolean
+    +InternshipApplication(Student student, Internship internship)
+    +getStudent() : Student
+    +getInternship() : Internship
+    +getApplicationStatus() : ApplicationStatus
+    +getApplicationDate() : LocalDate
+    +getWithdrawalRequested() : boolean
+    +isWithdrawalApproved() : boolean
+    +setApplicationStatus(ApplicationStatus status) : void
+    +setWithdrawalRequested(boolean withdrawalRequested) : void
+    +requestWithdrawal() : void
+    +approveWithdrawal() : void
+    +rejectWithdrawal() : void
+    +toString() : String
+}
+
+class Student {
+    -yearOfStudy : int
+    -major : String
+    -applications : ArrayList<InternshipApplication>
+    -acceptedInternship : Internship
+    -prefs : UserPreferences
+    +Student(String UserID, String Name, String Password, int yearOfStudy, String major)
+    +getYearOfStudy() : int
+    +getMajor() : String
+    +getApplications() : ArrayList<InternshipApplication>
+    +getAcceptedInternship() : Internship
+    +setAcceptedInternship(Internship internship) : void
+    +getPrefs() : UserPreferences
+    +isValidStudentID(String userID) : boolean
+    +applyForInternship(Internship internship) : String
+    +acceptInternship(Internship internship) : boolean
+    +toCsvString() : String
+}
+
+abstract class User {
+    #Name : String
+    #Password : String
+    #UserID : String
+    +User(String UserID, String Name, String Password)
+    +getName() : String
+    +getUserID() : String
+    +getPassword() : String
+    +updateName(String Name) : void
+    +login(String Password) : boolean
+    +logout() : void
+    +changePassword(String oldPassword, String newPassword) : boolean
+}
+
+class UserPreferences {
+    -majorFilter : String
+    -levelFilter : InternshipLevel
+    -statusFilter : Status
+    -closingDateFrom : LocalDate
+    -closingDateTo : LocalDate
+    -startDateFrom : LocalDate
+    -startDateTo : LocalDate
+    -endDateFrom : LocalDate
+    -endDateTo : LocalDate
+    -companyNameFilter : String
+    -sortBy : SortBy
+    -ascending : boolean
+    +setDefault() : void
+    +passesFilters(Internship internship) : boolean
+    +getComparator() : Comparator<Internship>
+    +getMajorFilter() : String
+    +setMajorFilter(String majorFilter) : void
+    +getLevelFilter() : InternshipLevel
+    +setLevelFilter(InternshipLevel levelFilter) : void
+    +getStatusFilter() : Status
+    +setStatusFilter(Status statusFilter) : void
+    +getClosingDateFrom() : LocalDate
+    +setClosingDateFrom(LocalDate closingDateFrom) : void
+    +getClosingDateTo() : LocalDate
+    +setClosingDateTo(LocalDate closingDateTo) : void
+    +getStartDateFrom() : LocalDate
+    +setStartDateFrom(LocalDate startDateFrom) : void
+    +getStartDateTo() : LocalDate
+    +setStartDateTo(LocalDate startDateTo) : void
+    +getEndDateFrom() : LocalDate
+    +setEndDateFrom(LocalDate endDateFrom) : void
+    +getEndDateTo() : LocalDate
+    +setEndDateTo(LocalDate endDateTo) : void
+    +getCompanyNameFilter() : String
+    +setCompanyNameFilter(String companyNameFilter) : void
+    +getSortBy() : SortBy
+    +setSortBy(SortBy sortBy) : void
+    +isAscending() : boolean
+    +setAscending(boolean ascending) : void
+}
+
+class Repository {
+    -users : ArrayList<User>
+    -pendingCompanyReps : ArrayList<CR>
+    -pendingInternships : ArrayList<Internship>
+    -internships : ArrayList<Internship>
+    -withdrawals : ArrayList<InternshipApplication>
+    +getUsers() : ArrayList<User>
+    +getStudents() : ArrayList<Student>
+    +getStaff() : ArrayList<CCStaff>
+    +getCompanyReps() : ArrayList<CR>
+    +getPendingCompanyReps() : ArrayList<CR>
+    +getPendingInternships() : ArrayList<Internship>
+    +getInternships() : ArrayList<Internship>
+    +getWithdrawals() : ArrayList<InternshipApplication>
+    +openFile(String filePath) : ArrayList<ArrayList<String>>
+    +loadCCStaff(String filePath) : void
+    +loadStudents(String filePath) : void
+    +saveData(String studentsPath, String staffPath, String crPath) : void
+    -saveToFile(String filePath, Class<T> type, String header) : void
+}
+
+class AuthService {
+    -isEmailUnique(String email, Repository repo) : boolean
+    +registerCR(Repository repo, String email, String name, String password, String companyName, String department, String position) : String
+    +login(Repository repo, String userID, String password) : User
+    +changePassword(User currentUser, String oldPassword, String newPassword) : String
+}
+
+class CCStaffService {
+    +approveCompanyRep(CR rep, Repository repo) : void
+    +approveInternshipOpportunity(Internship internship, Repository repo) : void
+    +rejectInternshipOpportunity(Internship internship, Repository repo) : void
+    +approveWithdrawal(InternshipApplication application, Repository repo) : void
+    +rejectWithdrawal(InternshipApplication application, Repository repo) : void
+    +getFilteredInternships(Repository repo, UserPreferences prefs) : ArrayList<Internship>
+    +generateReport(ArrayList<Internship> internships) : String
+}
+
+class CRService {
+    +createInternship(CR cr, String title, String description, InternshipLevel level, String preferredMajors, LocalDate openingDate, LocalDate closingDate, LocalDate startDate, LocalDate endDate, int slots, Repository repo) : String
+    +approveApplication(Internship internship, String UserID) : boolean
+    +rejectApplication(Internship internship, String UserID) : boolean
+    +changeSlots(Internship internship, int newSlots) : void
+    +toggleVisibility(Internship internship) : void
+}
+
+class StudentService {
+    +getFilteredInternships(Repository repo, UserPreferences prefs) : ArrayList<Internship>
+    +requestWithdrawal(InternshipApplication application, Repository repo) : String
+}
+
+class InputUtil {
+    +{static} VALID_MAJORS : String[]
+    +{static} getValidatedChoice(Scanner sc, int min, int max) : int
+    +{static} getValidatedDate(Scanner sc) : LocalDate
+    +{static} getValidStudentID(Scanner sc) : String
+}
+
+class AuthView {
+    +displayLoginForm(Scanner sc, AuthService authService, Repository repo) : User
+    +displayRegistrationForm(Scanner sc, AuthService authService, Repository repo) : void
+    +displayChangePasswordForm(Scanner sc, AuthService authService, User currentUser) : void
+}
+
+class CCStaffMenuView {
+    +displayMenu(Scanner sc) : int
+}
+
+class CCStaffView {
+    +displayDashboard(CCStaff staff, int pendingReps, int pendingInternships, int pendingWithdrawals) : void
+    +displayPendingCompanyReps(ArrayList<CR> pendingReps) : void
+    +displayPendingInternships(ArrayList<Internship> pendingInternships) : void
+    +displayPendingWithdrawals(ArrayList<InternshipApplication> withdrawals) : void
+    +displayMessage(String message) : void
+    +displayApproveRepsForm(Scanner sc, CCStaffService ccStaffService, Repository repo) : void
+    +displayApproveInternshipsForm(Scanner sc, CCStaffService ccStaffService, Repository repo) : void
+    +displayApproveWithdrawalsForm(Scanner sc, CCStaffService ccStaffService, Repository repo) : void
+    +displayInternshipReportForm(CCStaffService ccStaffService, Repository repo, UserPreferences prefs) : void
+    +displayStudentList(Repository repo) : void
+    +displayCompanyRepList(Repository repo) : void
+}
+
+class CRMenuView {
+    +displayMenu(Scanner sc) : int
+}
+
+class CRView {
+    +displayDashboard(CR cr) : void
+    +displayCreatedInternships(CR cr) : void
+    +displayApplications(ArrayList<InternshipApplication> applications) : void
+    +displayMessage(String message) : void
+    +displayCreateInternshipForm(Scanner sc, CRService crService, CR cr, Repository repo) : void
+    +displayProcessApplicationsForm(Scanner sc, CRService crService, CR cr, Repository repo) : void
+    +displayToggleVisibilityForm(Scanner sc, CRService crService, CR cr) : void
+    +selectInternshipLevel(Scanner sc) : InternshipLevel
+    +selectMajor(Scanner sc) : String
+}
+
+class FilterView {
+    +displayFilterMenu(Scanner sc, UserPreferences prefs) : void
+    +setMajorFilter(Scanner sc, UserPreferences prefs) : void
+    +setLevelFilter(Scanner sc, UserPreferences prefs) : void
+    +setStatusFilter(Scanner sc, UserPreferences prefs) : void
+    +setCompanyNameFilter(Scanner sc, UserPreferences prefs) : void
+    +setStartDateFrom(Scanner sc, UserPreferences prefs) : void
+    +setStartDateTo(Scanner sc, UserPreferences prefs) : void
+    +setEndDateFrom(Scanner sc, UserPreferences prefs) : void
+    +setEndDateTo(Scanner sc, UserPreferences prefs) : void
+    +setSortBy(Scanner sc, UserPreferences prefs) : void
+}
+
+class MainMenuView {
+    +displayMenu(Scanner sc) : int
+}
+
+class StudentMenuView {
+    +displayMenu(Scanner sc) : int
+}
+
+class StudentView {
+    +displayDashboard(Student student) : void
+    +displayMyApplications(Student student) : void
+    +displayInternshipList(ArrayList<Internship> filteredInternships) : void
+    +displayApplyForInternshipForm(Scanner sc, StudentService studentService, Repository repo, Student student) : void
+    +displayWithdrawApplicationForm(Scanner sc, Student student, StudentService studentService, Repository repo) : void
+}
+
+' Enums
+enum ApplicationStatus {
+    PENDING
+    SUCCESSFUL
+    UNSUCCESSFUL
+    ACCEPTED
+}
+
+enum InternshipLevel {
+    BASIC
+    INTERMEDIATE
+    ADVANCED
+}
+
+enum Status {
+    PENDING
+    APPROVED
+    REJECTED
+    FILLED
+}
+
+enum SortBy {
+    COMPANYNAME
+    CLOSINGDATE
+    OPENINGDATE
+    LEVEL
+    TITLE
+}
+
+' Interfaces
+interface ISaveable {
+    +toCsvString() : String
+}
+
+' Inheritance
+CCStaff --|> User
+CR --|> User
+Student --|> User
+
+' Implementation
+CCStaff ..|> ISaveable
+CR ..|> ISaveable
+Student ..|> ISaveable
+
+' Composition/Aggregation
+App --> Repository
+App --> AuthService
+App --> StudentService
+App --> CCStaffService
+App --> CRService
+App --> AuthView
+App --> StudentView
+App --> CCStaffView
+App --> CRView
+App --> FilterView
+App --> MainMenuView
+App --> StudentMenuView
+App --> CCStaffMenuView
+App --> CRMenuView
+
+User --> "1" UserPreferences
+Student --> "1" UserPreferences
+CR --> "1" UserPreferences
+
+Student --> "0..*" InternshipApplication
+Internship --> "0..*" InternshipApplication
+InternshipApplication --> "1" Student
+InternshipApplication --> "1" Internship
+
+CR --> "0..*" Internship
+Internship --> "1" CR
+
+Repository --> "0..*" User
+Repository --> "0..*" CR
+Repository --> "0..*" Internship
+Repository --> "0..*" InternshipApplication
+
+AuthService --> Repository
+CCStaffService --> Repository
+CRService --> Repository
+StudentService --> Repository
+
+AuthView --> AuthService
+AuthView --> Repository
+
+CCStaffView --> CCStaffService
+CCStaffView --> Repository
+
+CRView --> CRService
+CRView --> Repository
+
+FilterView --> UserPreferences
+
+StudentView --> StudentService
+StudentView --> Repository
+
+@enduml
+

@@ -44,6 +44,7 @@ public class App {
                         saveData();
                         System.exit(0);
                     }
+                    case -1 -> System.exit(0);
                 }
             } else {
                 if (currentUser instanceof Student student) {
@@ -95,6 +96,7 @@ public class App {
                 case 5 -> filterView.displayFilterMenu(sc, student.getPrefs());
                 case 6 -> authView.displayChangePasswordForm(sc, authService, student);
                 case 7 -> stayLoggedIn = false;
+                case -1 -> System.exit(0);
             }
         }
     }
@@ -118,6 +120,7 @@ public class App {
                 case 7 -> ccStaffView.displayCompanyRepList(repository);
                 case 8 -> authView.displayChangePasswordForm(sc, authService, staff);
                 case 9 -> stayLoggedIn = false;
+                case -1 -> System.exit(0);
             }
         }
     }
@@ -141,6 +144,7 @@ public class App {
                 case 5 -> crView.displayToggleVisibilityForm(sc, crService, cr);
                 case 6 -> authView.displayChangePasswordForm(sc, authService, cr);
                 case 7 -> stayLoggedIn = false;
+                case -1 -> System.exit(0);
             }
         }
     }
