@@ -3,7 +3,6 @@ package views;
 import models2.Student;
 import models2.Internship;
 import models2.InternshipApplication;
-import models2.InternshipLevel;
 import repo.Repository;
 import services.StudentService;
 import utils.InputUtil;

@@ -1,6 +1,5 @@
 package views;
 
-import java.time.LocalDate;
 import java.util.Scanner;
 import models2.InternshipLevel;
 import models2.SortBy;
