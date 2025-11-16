@@ -6,11 +6,6 @@ import views.*;
 
 public class App {
 
-    // --- Define File Paths ---
-    private static final String STUDENT_FILE = "src/main/resources/csv/sample_student_list.csv";
-    private static final String STAFF_FILE = "src/main/resources/csv/sample_staff_list.csv";
-    private static final String CR_FILE = "src/main/resources/csv/sample_company_representative_list.csv";
-
     private static Scanner sc = new Scanner(System.in);
     private static Repository repository = new Repository();
 
@@ -63,9 +58,8 @@ public class App {
 
     private static void loadData() {
         try {
-            repository.loadStudents(STUDENT_FILE);
-            repository.loadCCStaff(STAFF_FILE);
-            // You may need a loadCRs(CR_FILE) method here if you want to preload reps
+            repository.loadStudents("students.csv");
+            repository.loadCCStaff("staff.csv");
             System.out.println("Data loaded successfully.");
         } catch (Exception e) {
             System.err.println("Failed to load data: " + e.getMessage());
@@ -74,7 +68,7 @@ public class App {
 
     private static void saveData() {
         try {
-            repository.saveData(STUDENT_FILE, STAFF_FILE, CR_FILE);
+            repository.saveData("students.csv", "staff.csv", "companyreps.csv");
             System.out.println("Data saved successfully.");
         } catch (Exception e) {
             System.err.println("Failed to save data: " + e.getMessage());
