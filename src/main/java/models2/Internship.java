@@ -12,6 +12,7 @@ public class Internship {
     private LocalDate closeDate;
     private LocalDate startDate;
     private LocalDate endDate;
+    private int monthlyPay;
     private Status status;
     private String companyName;
     private CR representative;
@@ -26,6 +27,7 @@ public class Internship {
     public Internship(String title, String description, InternshipLevel level,
                       String preferredMajor, LocalDate openDate, LocalDate closeDate,
                       LocalDate startDate, LocalDate endDate,
+                      int monthlyPay,
                       String companyName, CR representative, int slots) {
         this.title = title;
         this.description = description;
@@ -35,6 +37,7 @@ public class Internship {
         this.closeDate = closeDate;
         this.startDate = startDate;
         this.endDate = endDate;
+        this.monthlyPay = monthlyPay;
         this.status = Status.PENDING;
         this.companyName = companyName;
         this.representative = representative;
@@ -53,6 +56,7 @@ public class Internship {
     public LocalDate getCloseDate() { return closeDate; }
     public LocalDate getStartDate() { return startDate; }
     public LocalDate getEndDate() { return endDate; }
+    public int getMonthlyPay() { return monthlyPay; }
     public Status getStatus() { return status; }
     public String getCompanyName() { return companyName; }
     public CR getRepresentative() { return representative; }

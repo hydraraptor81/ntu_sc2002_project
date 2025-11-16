@@ -48,9 +48,10 @@ public class StudentView {
         for (int i = 0; i < filteredInternships.size(); i++) {
             Internship internship = filteredInternships.get(i);
             System.out.println(i + 1 + ". Title: " + internship.getTitle() +
-                    " Company: " + internship.getCompanyName() +
-                    " Level: " + internship.getLevel() + 
-                    " Slots: " + internship.getSlots() +
+                    " | Company: " + internship.getCompanyName() +
+                    " | Pay: $" + internship.getMonthlyPay() +
+                    "\n   Level: " + internship.getLevel() + 
+                    " | Slots: " + internship.getSlots() +
                     "\n   Apply by: " + internship.getCloseDate() +
                     " | Starts: " + internship.getStartDate() +
                     " | Ends: " + internship.getEndDate());

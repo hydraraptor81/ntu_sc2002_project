@@ -29,6 +29,27 @@ public final class InputUtil {
         }
     }
 
+    public static int getValidatedInt(Scanner sc, String prompt) {
+        int value;
+        while (true) {
+            System.out.print(prompt);
+            if (sc.hasNextInt()) {
+                value = sc.nextInt();
+                sc.nextLine(); 
+                if (value == -1) {
+                    return -1;
+                }
+                if (value >= 0) {
+                    return value;
+                }
+                System.out.println("Invalid input. Please enter a positive number.");
+            } else {
+                System.out.println("Invalid input. Please enter a valid number.");
+                sc.nextLine();
+            }
+        }
+    }
+
     public static LocalDate getValidatedDate(Scanner sc) {
         String datePattern = "\\d{4}-\\d{2}-\\d{2}";
         LocalDate date;

@@ -95,6 +95,9 @@ public class CRView {
         System.out.println("Number of Slots (1-10):");
         int slots = InputUtil.getValidatedChoice(sc, 1, 10);
         if (slots == -1) return;
+        
+        int monthlyPay = InputUtil.getValidatedInt(sc, "Enter Monthly Pay (e.g., 1000): ");
+        if (monthlyPay == -1) return;
 
         System.out.println("Opening Date (YYYY-MM-DD):");
         LocalDate openingDate = InputUtil.getValidatedDate(sc);
@@ -116,7 +119,7 @@ public class CRView {
             cr, title, description, level, preferredMajors, 
             openingDate, closingDate, 
             startDate, endDate,
-            slots, repo
+            monthlyPay, slots, repo
         );
         
         System.out.println(result);
