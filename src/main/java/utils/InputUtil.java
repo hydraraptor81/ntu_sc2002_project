@@ -79,9 +79,12 @@ public final class InputUtil {
         String userId;
         String studentIdPattern = "[uU]\\d{7}[a-zA-Z]";
         while (true) {
-            System.out.print("Enter StudentID (e.g., U1234567A): ");
+            System.out.print("Enter StudentID to process (e.g., U1234567A): ");
+            System.out.println("Enter -1 to quit");
             userId = sc.nextLine().trim();
-            
+            if (userId == "-1"){
+                return "-1";
+            }
             if (userId.matches(studentIdPattern)){
                 return userId.toUpperCase(); 
             } else {

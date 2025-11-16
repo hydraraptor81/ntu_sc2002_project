@@ -4,6 +4,8 @@ import models2.Internship;
 import models2.InternshipApplication;
 import models2.UserPreferences;
 import repo.Repository;
+
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.stream.Collectors;
@@ -16,7 +18,7 @@ public class StudentService {
         ArrayList<Internship> filteredInternships = new ArrayList<>();
 
         for (Internship internship : internships) {
-            if (prefs.passesFilters(internship) && internship.isVisible()) {
+            if (prefs.passesFilters(internship) && internship.isVisible() && internship.getCloseDate().isAfter(LocalDate.now()) && internship.getOpenDate().isBefore(LocalDate.now())) {
                 filteredInternships.add(internship);
             }
         }

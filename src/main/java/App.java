@@ -6,7 +6,7 @@ import views.*;
 
 public class App {
 
-    private static final String STUDENT_FILE = "data/csv/sample_student.csv";
+    private static final String STUDENT_FILE = "data/csv/sample_student_list.csv";
     private static final String STAFF_FILE = "data/csv/sample_staff_list.csv";
     private static final String CR_FILE = "data/csv/sample_company_representative_list.csv";
 
@@ -36,6 +36,7 @@ public class App {
         while (true) {
             if (currentUser == null) {
                 int choice = mainMenuView.displayMenu(sc);
+                if (choice == -1) return;
                 switch (choice) {
                     case 1 -> currentUser = authView.displayLoginForm(sc, authService, repository);
                     case 2 -> authView.displayRegistrationForm(sc, authService, repository);
@@ -91,11 +92,12 @@ public class App {
                     studentView.displayInternshipList(internships);
                 }
                 case 2 -> studentView.displayMyApplications(student);
-                case 3 -> studentView.displayApplyForInternshipForm(sc, studentService, repository, student);
-                case 4 -> studentView.displayWithdrawApplicationForm(sc, student, studentService, repository);
-                case 5 -> filterView.displayFilterMenu(sc, student.getPrefs());
-                case 6 -> authView.displayChangePasswordForm(sc, authService, student);
-                case 7 -> stayLoggedIn = false;
+                case 3 -> studentView.displayApplyForInternshipForm(sc, student, studentService, repository);
+                case 4 -> studentView.displayAcceptInternshipform(sc, student, studentService, repository);
+                case 5 -> studentView.displayWithdrawApplicationForm(sc, student, studentService, repository);
+                case 6 -> filterView.displayFilterMenu(sc, student.getPrefs());
+                case 7 -> authView.displayChangePasswordForm(sc, authService, student);
+                case 8 -> stayLoggedIn = false;
             }
         }
     }

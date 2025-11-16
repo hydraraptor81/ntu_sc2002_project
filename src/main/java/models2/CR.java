@@ -33,7 +33,7 @@ public class CR extends User implements ISaveable {
         return String.join(",", 
             this.UserID,
             this.Name,
-            "password",
+            this.Password,
             this.companyName,
             this.department,
             this.position

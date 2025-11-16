@@ -3,7 +3,7 @@ package models2;
 public abstract class User {
     protected String Name, Password;
     protected final String UserID;
-
+    
     public User(String UserID, String Name, String Password){
         this.UserID = UserID;
         this.Name = Name;

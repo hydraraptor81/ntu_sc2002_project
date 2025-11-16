@@ -59,7 +59,7 @@ public class StudentView {
         System.out.println();
     }
 
-    public void displayApplyForInternshipForm(Scanner sc, StudentService studentService, Repository repo, Student student) {
+    public void displayApplyForInternshipForm(Scanner sc, Student student, StudentService studentService, Repository repo) {
         System.out.println("--- Apply for Internship ---");
         ArrayList<Internship> internships = studentService.getFilteredInternships(repo, student.getPrefs());
         displayInternshipList(internships);
@@ -78,6 +78,32 @@ public class StudentView {
         Internship selectedInternship = internships.get(choice - 1);
         String result = student.applyForInternship(selectedInternship);
         System.out.println(result);
+    }
+
+    public void displayAcceptInternshipform(Scanner sc, Student student, StudentService studentService, Repository repo){
+        System.out.println("--- Accept Internship ---");
+        System.out.println("--- Only successful internship can be accepted ---");
+        displayMyApplications(student);
+
+        if (student.getApplications().isEmpty()) {
+            return;
+        }
+        System.out.println("Enter the Internship you wish to accept");
+        int choice = InputUtil.getValidatedChoice(sc, 1, student.getApplications().size());
+
+        if (choice == -1) {
+            System.out.println("Returning to menu.");
+            return;
+        }
+        Internship selectedIntern = (student.getApplications().get(choice - 1)).getInternship();
+        Boolean result = student.acceptInternship(selectedIntern);
+        if (result){
+            System.out.println("Internship Accepted Successfully.");
+        }
+        else{
+            System.out.println("Internship Acceptance Failed");
+        }
+
     }
 
     public void displayWithdrawApplicationForm(Scanner sc, Student student, StudentService studentService, Repository repo) {
