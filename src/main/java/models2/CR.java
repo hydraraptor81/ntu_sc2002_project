@@ -29,6 +29,32 @@ public class CR extends User implements ISaveable {
     public UserPreferences getPrefs() { return prefs; }
     public void setApproved(boolean approved) { this.approved = approved; }
 
+    public void displayDashboard() {
+        System.out.println("=== Company Representative Dashboard ===");
+        System.out.println("UserID: " + this.getUserID() + " Company: " +
+                this.getCompanyName() + " Department: " + this.getDepartment() +
+                " Position: " + this.getPosition());
+        displayCreatedInternships();
+        System.out.println();
+    }
+
+    public void displayCreatedInternships() {
+        if (this.getCreatedInternships().isEmpty()) {
+            System.out.println("No internships created yet.");
+            return;
+        }
+        for (int i = 0; i < this.getCreatedInternships().size(); i++) {
+            Internship internship = this.getCreatedInternships().get(i);
+            System.out.println((i + 1) + ". " +
+                    internship.getTitle() + " (Status: " +
+                    internship.getStatus() + " Visible: " +
+                    internship.isVisible() + " Slots: " +
+                    internship.getSlots() + " Number of applicants: " +
+                    internship.getApplications().size() + ")");
+        }
+        System.out.println();
+    }
+
     public String toCsvString() {
         return String.join(",", 
             this.UserID,

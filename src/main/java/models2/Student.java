@@ -38,6 +38,34 @@ public class Student extends User implements ISaveable {
         return userID.matches("U\\d{7}[A-Za-z]");
     }
 
+    public void displayDashboard(){
+        System.out.println("=== Student Dashboard ===");
+        System.out.println("UserID: " + this.getUserID() + " Major: " +
+                this.getMajor() + " Year of Study: " +
+                this.getYearOfStudy());
+
+        if (this.getAcceptedInternship() != null) {
+            System.out.println("Accepted Internship: " +
+                    this.getAcceptedInternship().getTitle() + " at " +
+                    this.getAcceptedInternship().getCompanyName());
+        } else {
+            displayMyApplications();
+        }
+        System.out.println();
+    }
+
+    public void displayMyApplications() {
+        if (this.getApplications().isEmpty()) {
+            System.out.println("No applications found.");
+            return;
+        }
+        for (int i = 0; i < this.getApplications().size(); i++) {
+            InternshipApplication application = this.getApplications().get(i);
+            System.out.println((i + 1) + ". " + application.toString());
+        }
+        System.out.println();
+    }
+
     public String applyForInternship(Internship internship) {
         if (applications.size() >= 3) {
             return "You have reached the cap of 3 internship applications. " +

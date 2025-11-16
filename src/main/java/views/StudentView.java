@@ -13,31 +13,11 @@ import java.util.Scanner;
 public class StudentView {
 
     public void displayDashboard(Student student) {
-        System.out.println("=== Student Dashboard ===");
-        System.out.println("UserID: " + student.getUserID() + " Major: " +
-                student.getMajor() + " Year of Study: " +
-                student.getYearOfStudy());
-
-        if (student.getAcceptedInternship() != null) {
-            System.out.println("Accepted Internship: " +
-                    student.getAcceptedInternship().getTitle() + " at " +
-                    student.getAcceptedInternship().getCompanyName());
-        } else {
-            displayMyApplications(student);
-        }
-        System.out.println();
+        student.displayDashboard();
     }
 
     public void displayMyApplications(Student student) {
-        if (student.getApplications().isEmpty()) {
-            System.out.println("No applications found.");
-            return;
-        }
-        for (int i = 0; i < student.getApplications().size(); i++) {
-            InternshipApplication application = student.getApplications().get(i);
-            System.out.println((i + 1) + ". " + application.toString());
-        }
-        System.out.println();
+        student.displayMyApplications();
     }
 
     public void displayInternshipList(ArrayList<Internship> filteredInternships) {
@@ -83,7 +63,7 @@ public class StudentView {
     public void displayAcceptInternshipform(Scanner sc, Student student, StudentService studentService, Repository repo){
         System.out.println("--- Accept Internship ---");
         System.out.println("--- Only successful internship can be accepted ---");
-        displayMyApplications(student);
+        student.displayMyApplications();
 
         if (student.getApplications().isEmpty()) {
             return;
@@ -108,7 +88,7 @@ public class StudentView {
 
     public void displayWithdrawApplicationForm(Scanner sc, Student student, StudentService studentService, Repository repo) {
         System.out.println("--- Withdraw Application ---");
-        displayMyApplications(student);
+        student.displayMyApplications();
         
         if (student.getApplications().isEmpty()) {
             return;

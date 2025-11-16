@@ -12,29 +12,11 @@ import java.util.Scanner;
 public class CRView {
 
     public void displayDashboard(CR cr) {
-        System.out.println("=== Company Representative Dashboard ===");
-        System.out.println("UserID: " + cr.getUserID() + " Company: " +
-                cr.getCompanyName() + " Department: " + cr.getDepartment() +
-                " Position: " + cr.getPosition());
-        displayCreatedInternships(cr);
-        System.out.println();
+        cr.displayDashboard();
     }
 
     public void displayCreatedInternships(CR cr) {
-        if (cr.getCreatedInternships().isEmpty()) {
-            System.out.println("No internships created yet.");
-            return;
-        }
-        for (int i = 0; i < cr.getCreatedInternships().size(); i++) {
-            Internship internship = cr.getCreatedInternships().get(i);
-            System.out.println((i + 1) + ". " +
-                    internship.getTitle() + " (Status: " +
-                    internship.getStatus() + " Visible: " +
-                    internship.isVisible() + " Slots: " +
-                    internship.getSlots() + " Number of applicants: " +
-                    internship.getApplications().size() + ")");
-        }
-        System.out.println();
+        cr.displayCreatedInternships();
     }
 
     public void displayApplications(Internship internship) {
