@@ -6,8 +6,8 @@ import views.*;
 
 public class App {
 
-    private static final String STUDENT_FILE = "data/csv/sample_company_representative_list.csv";
-    private static final String STAFF_FILE = "data/csv/sample_company_representative_list.csv";
+    private static final String STUDENT_FILE = "data/csv/sample_student.csv";
+    private static final String STAFF_FILE = "data/csv/sample_staff_list.csv";
     private static final String CR_FILE = "data/csv/sample_company_representative_list.csv";
 
     private static Scanner sc = new Scanner(System.in);
