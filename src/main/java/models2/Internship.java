@@ -2,7 +2,6 @@ package models2;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
 
 public class Internship {
     private String title;
