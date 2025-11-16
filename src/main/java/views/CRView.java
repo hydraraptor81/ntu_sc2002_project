@@ -193,6 +193,7 @@ public class CRView {
         System.out.println("2. INTERMEDIATE");
         System.out.println("3. ADVANCED");
         int levelChoice = InputUtil.getValidatedChoice(sc, 1, 3);
+        if (levelChoice == -1) return null;
         return switch (levelChoice) {
             case 1 -> InternshipLevel.BASIC;
             case 2 -> InternshipLevel.INTERMEDIATE;

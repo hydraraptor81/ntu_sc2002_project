@@ -27,7 +27,7 @@ public class FilterView {
             System.out.println("11. Back to Main Menu");
 
             int choice = InputUtil.getValidatedChoice(sc, 1, 11);
-
+            if (choice == -1) return;
             switch (choice) {
                 case 1 -> setMajorFilter(sc, prefs);
                 case 2 -> setLevelFilter(sc, prefs);

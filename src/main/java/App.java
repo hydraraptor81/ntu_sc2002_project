@@ -84,6 +84,7 @@ public class App {
         boolean stayLoggedIn = true;
         while (stayLoggedIn) {
             int choice = studentMenuView.displayMenu(sc);
+            if (choice == -1) return;
             switch (choice) {
                 case 1 -> {
                     var internships = studentService.getFilteredInternships(repository, student.getPrefs());
@@ -108,6 +109,7 @@ public class App {
         boolean stayLoggedIn = true;
         while (stayLoggedIn) {
             int choice = ccStaffMenuView.displayMenu(sc);
+            if (choice == -1) return;
             switch (choice) {
                 case 1 -> ccStaffView.displayApproveRepsForm(sc, ccStaffService, repository);
                 case 2 -> ccStaffView.displayApproveInternshipsForm(sc, ccStaffService, repository);
@@ -133,6 +135,7 @@ public class App {
         boolean stayLoggedIn = true;
         while (stayLoggedIn) {
             int choice = crMenuView.displayMenu(sc);
+            if (choice == -1) return;
             switch (choice) {
                 case 1 -> crView.displayCreatedInternships(cr);
                 case 2 -> filterView.displayFilterMenu(sc, cr.getPrefs());
