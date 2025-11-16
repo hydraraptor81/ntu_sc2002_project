@@ -57,8 +57,8 @@ public class App {
 
     private static void loadData() {
         try {
-            repository.loadStudents("students.csv");
-            repository.loadCCStaff("staff.csv");
+            repository.loadStudents("src/main/resources/csv/sample_student_list.csv");
+            repository.loadCCStaff("src/main/resources/csv/sample_staff_list.csv");
             System.out.println("Data loaded successfully.");
         } catch (Exception e) {
             System.err.println("Failed to load data: " + e.getMessage());
