@@ -2,12 +2,16 @@ package models2;
 
 import java.util.ArrayList;
 
+import views.handler.MenuHandler;
+
+
 public class CR extends User implements ISaveable {
     private String companyName;
     private String department;
     private String position;
     private boolean approved = false;
     private ArrayList<Internship> createdInternships = new ArrayList<>();
+    private static MenuHandler HANDLER = null;
 
     public CR(String userID, String name, String password, String companyName,
               String department, String position) {
@@ -33,6 +37,13 @@ public class CR extends User implements ISaveable {
                 " Position: " + this.getPosition());
         displayCreatedInternships();
         System.out.println();
+    }
+
+    public static void initHandler(MenuHandler handler){
+        HANDLER = handler;
+    }
+    public MenuHandler getMenuHandler(){
+        return HANDLER;
     }
 
     public void displayCreatedInternships() {

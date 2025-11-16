@@ -3,6 +3,9 @@ import models2.*;
 import repo.Repository;
 import services.*;
 import views.*;
+import views.handler.CCStaffMenuHandler;
+import views.handler.CRMenuHandler;
+import views.handler.StudentHandler;
 
 public class App {
 
@@ -29,9 +32,17 @@ public class App {
     private static CCStaffMenuView ccStaffMenuView = new CCStaffMenuView();
     private static CRMenuView crMenuView = new CRMenuView();
 
+    
     public static void main(String[] args) {
         loadData();
         User currentUser = null;
+        StudentHandler studentHandler  = new StudentHandler(repository, studentMenuView,studentView,studentService,authView,authService,filterView);
+        CCStaffMenuHandler ccStaffMenuHandler = new CCStaffMenuHandler(repository, ccStaffMenuView, ccStaffView, ccStaffService, authView, authService, filterView);
+        CRMenuHandler crMenuHandler = new CRMenuHandler(repository, crMenuView, crView, crService, authView, authService, filterView);
+        Student.initHandler(studentHandler);
+        CCStaff.initHandler(ccStaffMenuHandler);
+        CR.initHandler(crMenuHandler);
+
 
         while (true) {
             if (currentUser == null) {
@@ -47,14 +58,9 @@ public class App {
                     }
                 }
             } else {
-                if (currentUser instanceof Student student) {
-                    runStudentDashboard(student);
-                } else if (currentUser instanceof CCStaff staff) {
-                    runCCStaffDashboard(staff);
-                } else if (currentUser instanceof CR cr) {
-                    runCRDashboard(cr);
-                }
-                
+                views.handler.MenuHandler menuHandler = currentUser.getMenuHandler();
+                menuHandler.runMenu(currentUser, sc);
+
                 currentUser = null; 
                 System.out.println("You have been logged out.");
             }
@@ -80,73 +86,4 @@ public class App {
         }
     }
 
-    private static void runStudentDashboard(Student student) {
-        studentView.displayDashboard(student);
-        boolean stayLoggedIn = true;
-        while (stayLoggedIn) {
-            int choice = studentMenuView.displayMenu(sc);
-            if (choice == -1) return;
-            switch (choice) {
-                case 1 -> {
-                    var internships = studentService.getFilteredInternships(repository, student.getPrefs());
-                    studentView.displayInternshipList(internships);
-                }
-                case 2 -> studentView.displayMyApplications(student);
-                case 3 -> studentView.displayApplyForInternshipForm(sc, student, studentService, repository);
-                case 4 -> studentView.displayAcceptInternshipform(sc, student, studentService, repository);
-                case 5 -> studentView.displayWithdrawApplicationForm(sc, student, studentService, repository);
-                case 6 -> filterView.displayFilterMenu(sc, student.getPrefs());
-                case 7 -> authView.displayChangePasswordForm(sc, authService, student);
-                case 8 -> stayLoggedIn = false;
-            }
-        }
-    }
-
-    private static void runCCStaffDashboard(CCStaff staff) {
-        ccStaffView.displayDashboard(staff,
-                repository.getPendingCompanyReps().size(),
-                repository.getPendingInternships().size(),
-                repository.getWithdrawals().size());
-        
-        boolean stayLoggedIn = true;
-        while (stayLoggedIn) {
-            int choice = ccStaffMenuView.displayMenu(sc);
-            if (choice == -1) return;
-            switch (choice) {
-                case 1 -> ccStaffView.displayApproveRepsForm(sc, ccStaffService, repository);
-                case 2 -> ccStaffView.displayApproveInternshipsForm(sc, ccStaffService, repository);
-                case 3 -> ccStaffView.displayApproveWithdrawalsForm(sc, ccStaffService, repository);
-                case 4 -> filterView.displayFilterMenu(sc, staff.getPrefs());
-                case 5 -> ccStaffView.displayInternshipReportForm(ccStaffService, repository, staff.getPrefs());
-                case 6 -> ccStaffView.displayStudentList(repository);
-                case 7 -> ccStaffView.displayCompanyRepList(repository);
-                case 8 -> authView.displayChangePasswordForm(sc, authService, staff);
-                case 9 -> stayLoggedIn = false;
-            }
-        }
-    }
-
-    private static void runCRDashboard(CR cr) {
-        if (!cr.isApproved()) {
-            System.out.println("Your account is pending approval by CC Staff. Please log out.");
-            crView.displayDashboard(cr);
-            return;
-        }
-        
-        crView.displayDashboard(cr);
-        boolean stayLoggedIn = true;
-        while (stayLoggedIn) {
-            int choice = crMenuView.displayMenu(sc);
-            if (choice == -1) return;
-            switch (choice) {
-                case 1 -> crView.displayCreatedInternships(cr);
-                case 2 -> filterView.displayFilterMenu(sc, cr.getPrefs());
-                case 3 -> crView.displayCreateInternshipForm(sc, crService, cr, repository);
-                case 4 -> crView.displayProcessApplicationsForm(sc, crService, cr, repository);
-                case 5 -> crView.displayToggleVisibilityForm(sc, crService, cr);
-                case 6 -> authView.displayChangePasswordForm(sc, authService, cr);
-                case 7 -> stayLoggedIn = false;
-            }
-        }
-    }
 }

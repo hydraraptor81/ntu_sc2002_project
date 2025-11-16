@@ -2,11 +2,14 @@ package models2;
 
 import java.util.ArrayList;
 
+import views.handler.MenuHandler;
+
 public class Student extends User implements ISaveable {
     private int yearOfStudy;
     private String major;
     private ArrayList<InternshipApplication> applications;
     private Internship acceptedInternship;
+    private static MenuHandler HANDLER = null;
 
     public Student(String UserID, String Name, String Password,
                    int yearOfStudy, String major) {
@@ -50,6 +53,13 @@ public class Student extends User implements ISaveable {
             displayMyApplications();
         }
         System.out.println();
+    }
+
+    public static void initHandler(MenuHandler handler){
+        HANDLER = handler;
+    }
+    public MenuHandler getMenuHandler(){
+        return HANDLER;
     }
 
     public void displayMyApplications() {

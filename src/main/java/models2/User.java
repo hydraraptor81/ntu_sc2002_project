@@ -1,5 +1,7 @@
 package models2;
 
+import views.handler.MenuHandler;
+
 public abstract class User {
     protected String Name, Password;
     protected final String UserID;
@@ -15,7 +17,7 @@ public abstract class User {
     public String getName() {return Name;}
     public String getUserID() {return UserID;}
     public String getPassword() {return Password;} 
-    public UserPreferences getPrefs() {return prefs;}
+    public UserPreferences getPrefs() {return this.prefs;}
 
     public void updateName(String Name) {
         this.Name = Name;
@@ -36,4 +38,5 @@ public abstract class User {
     public void displayDashboard(){
         System.out.println("Welcome to the Internship portal Dashboard, " + this.Name);
     }
+    public abstract MenuHandler getMenuHandler();
 }
