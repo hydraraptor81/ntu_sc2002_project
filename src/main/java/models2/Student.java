@@ -7,7 +7,6 @@ public class Student extends User implements ISaveable {
     private String major;
     private ArrayList<InternshipApplication> applications;
     private Internship acceptedInternship;
-    private UserPreferences prefs = new UserPreferences();
 
     public Student(String UserID, String Name, String Password,
                    int yearOfStudy, String major) {
@@ -20,10 +19,9 @@ public class Student extends User implements ISaveable {
         this.major = major;
         this.applications = new ArrayList<>();
         this.acceptedInternship = null;
-        prefs.setDefault();
-        prefs.setMajorFilter(major);
+        this.prefs.setMajorFilter(major);
         if (this.yearOfStudy <= 2) {
-            prefs.setLevelFilter(InternshipLevel.BASIC);
+            this.prefs.setLevelFilter(InternshipLevel.BASIC);
         }
     }
 

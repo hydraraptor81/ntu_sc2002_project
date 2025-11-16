@@ -3,16 +3,19 @@ package models2;
 public abstract class User {
     protected String Name, Password;
     protected final String UserID;
+    protected UserPreferences prefs = new UserPreferences();
 
     public User(String UserID, String Name, String Password){
         this.UserID = UserID;
         this.Name = Name;
         this.Password = Password;
+        this.prefs.setDefault();
     }
 
     public String getName() {return Name;}
     public String getUserID() {return UserID;}
     public String getPassword() {return Password;} 
+    public UserPreferences getPrefs() {return prefs;}
 
     public void updateName(String Name) {
         this.Name = Name;

@@ -8,7 +8,6 @@ public class CR extends User implements ISaveable {
     private String position;
     private boolean approved = false;
     private ArrayList<Internship> createdInternships = new ArrayList<>();
-    private UserPreferences prefs = new UserPreferences();
 
     public CR(String userID, String name, String password, String companyName,
               String department, String position) {
@@ -16,7 +15,6 @@ public class CR extends User implements ISaveable {
         this.companyName = companyName;
         this.department = department;
         this.position = position;
-        this.prefs.setDefault();
     }
 
     public String getCompanyName() { return companyName; }
@@ -26,7 +24,6 @@ public class CR extends User implements ISaveable {
     public ArrayList<Internship> getCreatedInternships() {
         return createdInternships;
     }
-    public UserPreferences getPrefs() { return prefs; }
     public void setApproved(boolean approved) { this.approved = approved; }
 
     public void displayDashboard() {
