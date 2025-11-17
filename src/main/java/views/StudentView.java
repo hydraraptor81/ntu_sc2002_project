@@ -1,6 +1,7 @@
 package views;
 
 import models2.Student;
+import models2.ApplicationStatus;
 import models2.Internship;
 import models2.InternshipApplication;
 import models2.InternshipLevel;
@@ -101,5 +102,33 @@ public class StudentView {
         
         String result = studentService.requestWithdrawal(selectedApp, repo);
         System.out.println(result);
+    }
+
+    public void displayAcceptInternshipForm(Scanner sc, Student student) {
+        System.out.println("--- Accept Internship Offer ---");
+        displayMyApplications(student);
+
+        if (student.getApplications().isEmpty()) {
+            System.out.println("You have no applications to accept.");
+            return;
+        }
+
+        System.out.println("Enter the application number to accept:");
+        int choice = InputUtil.getValidatedChoice(sc, 1, student.getApplications().size());
+        if (choice == -1) return;
+
+        InternshipApplication appToAccept = student.getApplications().get(choice - 1);
+        
+        if (appToAccept.getApplicationStatus() != ApplicationStatus.SUCCESSFUL) {
+            System.out.println("You can only accept applications with a 'SUCCESSFUL' status.");
+            return;
+        }
+
+        boolean result = student.acceptInternship(appToAccept.getInternship());
+        if (result) {
+            System.out.println("Internship accepted successfully. All other applications have been withdrawn.");
+        } else {
+            System.out.println("Acceptance failed. You may have already accepted another offer.");
+        }
     }
 }
