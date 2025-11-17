@@ -107,6 +107,8 @@ public class CRView {
         LocalDate closingDate = InputUtil.getValidatedDate(sc);
         if (closingDate == null) return;
 
+        if (openingDate.isAfter(closingDate)) return;
+
         System.out.println("Internship Start Date (YYYY-MM-DD):");
         LocalDate startDate = InputUtil.getValidatedDate(sc);
         if (startDate == null) return;
@@ -114,6 +116,8 @@ public class CRView {
         System.out.println("Internship End Date (YYYY-MM-DD):");
         LocalDate endDate = InputUtil.getValidatedDate(sc);
         if (endDate == null) return;
+
+        if (startDate.isAfter(endDate)) return;
 
         String result = crService.createInternship(
             cr, title, description, level, preferredMajors, 
@@ -146,8 +150,8 @@ public class CRView {
             return;
         }
 
-        System.out.println("Enter the Student UserID to process (e.g., U1234567A):");
-        String studentID = sc.nextLine().trim();
+        String studentID = InputUtil.getValidStudentID(sc);
+        if (studentID == "-1") return;
 
         System.out.println("1. Approve Application");
         System.out.println("2. Reject Application");
@@ -193,6 +197,7 @@ public class CRView {
         System.out.println("2. INTERMEDIATE");
         System.out.println("3. ADVANCED");
         int levelChoice = InputUtil.getValidatedChoice(sc, 1, 3);
+        if (levelChoice == -1) return null;
         return switch (levelChoice) {
             case 1 -> InternshipLevel.BASIC;
             case 2 -> InternshipLevel.INTERMEDIATE;
