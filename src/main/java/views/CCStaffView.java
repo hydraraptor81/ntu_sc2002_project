@@ -10,8 +10,29 @@ import java.util.Scanner;
 
 public class CCStaffView {
 
-    public void displayDashboard(CCStaff staff,Repository repo) {
-        staff.displayDashboard(repo);
+    public void displayDashboard(CCStaff staff, int pendingReps, int pendingInternships, int pendingWithdrawals) {
+        System.out.println("=== CC Staff Dashboard ===");
+        System.out.println("UserID: " + staff.getUserID() + " Department: " +
+                staff.getStaffDepartment());
+        
+        if (pendingReps > 0) {
+            System.out.println("Company Representatives pending approval: " + pendingReps);
+        } else {
+            System.out.println("No Company Representatives pending approval");
+        }
+        
+        if (pendingInternships > 0) {
+            System.out.println("Internship Opportunities pending approval: " + pendingInternships);
+        } else {
+            System.out.println("No Internship Opportunities pending approval");
+        }
+
+        if (pendingWithdrawals > 0) {
+            System.out.println("Internship Applications pending withdrawal approval: " + pendingWithdrawals);
+        } else {
+            System.out.println("No Application withdrawals pending approval");
+        }
+        System.out.println();
     }
 
     public void displayPendingCompanyReps(ArrayList<CR> pendingReps) {
@@ -100,7 +121,6 @@ public class CCStaffView {
         System.out.println("1. Approve");
         System.out.println("2. Reject");
         int actionChoice = InputUtil.getValidatedChoice(sc, 1, 2);
-        if (actionChoice == -1) return;
 
         String result = "";
         if (actionChoice == 1) {
@@ -132,7 +152,6 @@ public class CCStaffView {
         System.out.println("1. Approve Withdrawal");
         System.out.println("2. Reject Withdrawal");
         int actionChoice = InputUtil.getValidatedChoice(sc, 1, 2);
-        if (actionChoice == -1) return;
 
         String result = "";
         if (actionChoice == 1) {

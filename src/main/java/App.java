@@ -1,17 +1,17 @@
 import java.util.Scanner;
+import java.util.Map;
+import java.util.HashMap;
 import models2.*;
 import repo.Repository;
 import services.*;
+import views.Dashboard.*;
 import views.*;
-import views.handler.CCStaffMenuHandler;
-import views.handler.CRMenuHandler;
-import views.handler.StudentHandler;
 
 public class App {
 
-    private static final String STUDENT_FILE = "data/csv/sample_student_list.csv";
+    private static final String STUDENT_FILE = "data/csv/sample_company_representative_list.csv";
     private static final String STAFF_FILE = "data/csv/sample_staff_list.csv";
-    private static final String CR_FILE = "data/csv/sample_company_representative_list.csv";
+    private static final String CR_FILE = "data/csv/sample_student_list.csv";
 
     private static Scanner sc = new Scanner(System.in);
     private static Repository repository = new Repository();
@@ -32,22 +32,16 @@ public class App {
     private static CCStaffMenuView ccStaffMenuView = new CCStaffMenuView();
     private static CRMenuView crMenuView = new CRMenuView();
 
-    
+    private static Map<Class<? extends User>, IUserDashboard> dashboardStrategies = new HashMap<>();
+
     public static void main(String[] args) {
         loadData();
+        initializeStrategies();
         User currentUser = null;
-        StudentHandler studentHandler  = new StudentHandler(repository, studentMenuView,studentView,studentService,authView,authService,filterView);
-        CCStaffMenuHandler ccStaffMenuHandler = new CCStaffMenuHandler(repository, ccStaffMenuView, ccStaffView, ccStaffService, authView, authService, filterView);
-        CRMenuHandler crMenuHandler = new CRMenuHandler(repository, crMenuView, crView, crService, authView, authService, filterView);
-        Student.initHandler(studentHandler);
-        CCStaff.initHandler(ccStaffMenuHandler);
-        CR.initHandler(crMenuHandler);
-
 
         while (true) {
             if (currentUser == null) {
                 int choice = mainMenuView.displayMenu(sc);
-                if (choice == -1) return;
                 switch (choice) {
                     case 1 -> currentUser = authView.displayLoginForm(sc, authService, repository);
                     case 2 -> authView.displayRegistrationForm(sc, authService, repository);
@@ -58,13 +52,26 @@ public class App {
                     }
                 }
             } else {
-                views.handler.MenuHandler menuHandler = currentUser.getMenuHandler();
-                menuHandler.runMenu(currentUser, sc);
+                IUserDashboard dashboard = dashboardStrategies.get(currentUser.getClass());
 
+                if (dashboard != null) {
+                    dashboard.runDashboard(currentUser, sc, repository,
+                                            authService, studentService,
+                                            ccStaffService, crService,
+                                            filterView, authView,
+                                            studentView, ccStaffView, crView);
+                }
+                
                 currentUser = null; 
                 System.out.println("You have been logged out.");
             }
         }
+    }
+
+    private static void initializeStrategies() {
+        dashboardStrategies.put(Student.class, new StudentDashboard(studentMenuView));
+        dashboardStrategies.put(CCStaff.class, new CCStaffDashboard(ccStaffMenuView));
+        dashboardStrategies.put(CR.class, new CRDashboard(crMenuView));
     }
 
     private static void loadData() {
@@ -85,5 +92,4 @@ public class App {
             System.err.println("Failed to save data: " + e.getMessage());
         }
     }
-
 }

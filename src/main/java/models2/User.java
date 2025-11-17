@@ -1,7 +1,5 @@
 package models2;
 
-import views.handler.MenuHandler;
-
 public abstract class User {
     protected String Name, Password;
     protected final String UserID;
@@ -26,8 +24,10 @@ public abstract class User {
     public boolean login(String Password){
         return this.Password.equals(Password);
     }
+
     public void logout(){
     };
+
     public boolean changePassword(String oldPassword, String newPassword){
         if(this.Password.equals(oldPassword)){
             this.Password = newPassword;
@@ -35,8 +35,4 @@ public abstract class User {
         }
         return false;
     };
-    public void displayDashboard(){
-        System.out.println("Welcome to the Internship portal Dashboard, " + this.Name);
-    }
-    public abstract MenuHandler getMenuHandler();
 }
