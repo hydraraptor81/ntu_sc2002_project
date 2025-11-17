@@ -121,6 +121,7 @@ public class CCStaffView {
         System.out.println("1. Approve");
         System.out.println("2. Reject");
         int actionChoice = InputUtil.getValidatedChoice(sc, 1, 2);
+        if (actionChoice == -1) return;
 
         String result = "";
         if (actionChoice == 1) {
@@ -152,7 +153,8 @@ public class CCStaffView {
         System.out.println("1. Approve Withdrawal");
         System.out.println("2. Reject Withdrawal");
         int actionChoice = InputUtil.getValidatedChoice(sc, 1, 2);
-
+        if (actionChoice == -1) return;
+        
         String result = "";
         if (actionChoice == 1) {
             result = ccStaffService.approveWithdrawal(selectedApp, repo);

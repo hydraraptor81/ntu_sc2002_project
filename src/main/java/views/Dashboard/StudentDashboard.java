@@ -8,18 +8,25 @@ import views.*;
 
 public class StudentDashboard implements IUserDashboard {
     
-    private StudentMenuView studentMenuView;
+    private final Repository repo;
+    private final StudentMenuView studentMenuView;
+    private final StudentView studentView;
+    private final StudentService studentService;
+    private final AuthView authView;
+    private final AuthService authService;
+    private final FilterView filterView;
 
-    public StudentDashboard(StudentMenuView menuView) {
-        this.studentMenuView = menuView;
+    public StudentDashboard(Repository repository,StudentMenuView studentMenuView,StudentView studentView, StudentService studentService, AuthView authView, AuthService authService, FilterView filterView) {
+        this.repo = repository;
+        this.studentMenuView = studentMenuView;
+        this.studentView = studentView;
+        this.studentService = studentService;
+        this.authView = authView;
+        this.authService = authService;
+        this.filterView = filterView;
     }
 
-    public void runDashboard(User user, Scanner sc, Repository repo,
-                             AuthService authService, StudentService studentService,
-                             CCStaffService ccStaffService, CRService crService,
-                             FilterView filterView, AuthView authView,
-                             StudentView studentView, CCStaffView ccStaffView,
-                             CRView crView) {
+    public void runDashboard(User user, Scanner sc) {
         
         Student student = (Student) user;
         studentView.displayDashboard(student);

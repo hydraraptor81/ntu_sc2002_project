@@ -8,19 +8,26 @@ import views.*;
 
 public class CCStaffDashboard implements IUserDashboard {
 
-    private CCStaffMenuView ccStaffMenuView;
+    private final Repository repo;
+    private final CCStaffMenuView ccStaffMenuView;
+    private final CCStaffService ccStaffService;
+    private final CCStaffView ccStaffView;
+    private final FilterView filterView;
+    private final AuthService authService;
+    private final AuthView authView;
 
-    public CCStaffDashboard(CCStaffMenuView menuView) {
-        this.ccStaffMenuView = menuView;
+    public CCStaffDashboard(Repository repository, CCStaffMenuView ccStaffMenuView, CCStaffView CCStaffView, CCStaffService CCStaffService, AuthView authView, AuthService authService, FilterView filterView) {
+        this.ccStaffMenuView = ccStaffMenuView;
+        this.repo = repository;
+        this.ccStaffView = CCStaffView;
+        this.ccStaffService = CCStaffService;
+        this.authView = authView;
+        this.authService = authService;
+        this.filterView = filterView;
     }
 
     @Override
-    public void runDashboard(User user, Scanner sc, Repository repo,
-                             AuthService authService, StudentService studentService,
-                             CCStaffService ccStaffService, CRService crService,
-                             FilterView filterView, AuthView authView,
-                             StudentView studentView, CCStaffView ccStaffView,
-                             CRView crView) {
+    public void runDashboard(User user, Scanner sc) {
         
         CCStaff staff = (CCStaff) user;
         ccStaffView.displayDashboard(staff,

@@ -89,8 +89,14 @@ public class Student extends User implements ISaveable {
             for (int j = 0; j < applications.size(); j++) {
                 InternshipApplication application = applications.get(j);
                 if (j != index) {
-                    application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
                     application.getInternship().reject(application.getStudent().getUserID());
+                    if (application.getApplicationStatus() == ApplicationStatus.SUCCESSFUL){
+                        application.getInternship().rejectPending(application.getStudent().getUserID());
+                    }
+                    else{
+                        application.getInternship().reject(application.getStudent().getUserID());
+                    }
+                    application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
                 } else {
                     application.setApplicationStatus(ApplicationStatus.ACCEPTED);
                     application.getInternship().accept(this.UserID);

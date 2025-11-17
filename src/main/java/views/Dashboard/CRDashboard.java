@@ -8,19 +8,26 @@ import views.*;
 
 public class CRDashboard implements IUserDashboard {
 
-    private CRMenuView crMenuView;
+    private final Repository repo;
+    private final CRMenuView crMenuView;
+    private final CRView crView;
+    private final CRService crService;
+    private final AuthView authView;
+    private final AuthService authService;
+    private final FilterView filterView;
 
-    public CRDashboard(CRMenuView menuView) {
-        this.crMenuView = menuView;
+    public CRDashboard(Repository repository, CRMenuView crMenuView,CRView crView, CRService crService, AuthView authView, AuthService authService, FilterView filterView) {
+        this.repo = repository;
+        this.crMenuView = crMenuView;
+        this.crView = crView;
+        this.crService = crService;
+        this.authView = authView;
+        this.authService = authService;
+        this.filterView = filterView;
     }
 
     @Override
-    public void runDashboard(User user, Scanner sc, Repository repo,
-                             AuthService authService, StudentService studentService,
-                             CCStaffService ccStaffService, CRService crService,
-                             FilterView filterView, AuthView authView,
-                             StudentView studentView, CCStaffView ccStaffView,
-                             CRView crView) {
+    public void runDashboard(User user, Scanner sc) {
         
         CR cr = (CR) user;
         if (!cr.isApproved()) {

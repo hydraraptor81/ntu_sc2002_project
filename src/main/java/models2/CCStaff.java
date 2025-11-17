@@ -1,11 +1,9 @@
 package models2;
 
 import repo.Repository;
-import views.handler.MenuHandler;
 
 public class CCStaff extends User implements ISaveable {
     private final String staffDepartment;
-    private static MenuHandler HANDLER = null;
 
     public CCStaff(String userID, String name, String password, String staffDepartment) {
         super(userID, name, password);
@@ -43,13 +41,6 @@ public class CCStaff extends User implements ISaveable {
             System.out.println("No Application withdrawals pending approval");
         }
         System.out.println();
-    }
-    
-    public static void initHandler(MenuHandler handler){
-        HANDLER = handler;
-    }
-    public MenuHandler getMenuHandler(){
-        return HANDLER;
     }
 
     public String toCsvString() {
