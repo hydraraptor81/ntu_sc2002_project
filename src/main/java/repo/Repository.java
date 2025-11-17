@@ -74,7 +74,7 @@ public class Repository {
             }
             try {
                 CCStaff newStaff = new CCStaff(row.get(0), row.get(1),
-                        "password", row.get(3));
+                        row.get(2), row.get(3));
                 users.add(newStaff); 
             } catch (IllegalArgumentException | IndexOutOfBoundsException e){
                 System.err.println("Error creating staff with ID " +
@@ -93,7 +93,7 @@ public class Repository {
             }
             try {
                 Student newStudent = new Student(row.get(0), row.get(1),
-                        "password", Integer.parseInt(row.get(3)), row.get(2));
+                        row.get(4), Integer.parseInt(row.get(3)), row.get(2));
                 users.add(newStudent); 
             } catch (IllegalArgumentException | IndexOutOfBoundsException e){
                 System.err.println("Error creating student with ID "
@@ -103,7 +103,7 @@ public class Repository {
     }
 
     public void saveData(String studentsPath, String staffPath, String crPath) {
-        saveToFile(studentsPath, Student.class, "UserID,Name,Major,YearOfStudy");
+        saveToFile(studentsPath, Student.class, "UserID,Name,Major,YearOfStudy,Password");
         saveToFile(staffPath, CCStaff.class, "UserID,Name,Password,Department");
         saveToFile(crPath, CR.class, "UserID,Name,Password,Company,Department,Position");
     }

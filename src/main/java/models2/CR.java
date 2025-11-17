@@ -9,9 +9,9 @@ public class CR extends User implements ISaveable {
     private boolean approved = false;
     private ArrayList<Internship> createdInternships = new ArrayList<>();
 
-    public CR(String userID, String name, String password, String companyName,
+    public CR(String userID, String name, String Password, String companyName,
               String department, String position) {
-        super(userID, name, password);
+        super(userID, name, Password);
         this.companyName = companyName;
         this.department = department;
         this.position = position;
@@ -26,12 +26,11 @@ public class CR extends User implements ISaveable {
     }
     public void setApproved(boolean approved) { this.approved = approved; }
 
-    @Override
     public String toCsvString() {
         return String.join(",", 
             this.UserID,
             this.Name,
-            "password",
+            this.Password,
             this.companyName,
             this.department,
             this.position

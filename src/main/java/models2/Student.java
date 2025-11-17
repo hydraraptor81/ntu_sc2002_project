@@ -102,13 +102,14 @@ public class Student extends User implements ISaveable {
         return false;
     }
 
-    @Override
+
     public String toCsvString() {
         return String.join(",", 
             this.UserID, 
             this.Name, 
             this.major, 
-            String.valueOf(this.yearOfStudy)
+            String.valueOf(this.yearOfStudy),
+            this.Password
         );
     }
 }
