@@ -4,8 +4,8 @@ import java.util.HashMap;
 import models2.*;
 import repo.Repository;
 import services.*;
-import views.*;
 import views.Dashboard.*;
+import views.*;
 
 public class App {
 
@@ -55,23 +55,19 @@ public class App {
                 IUserDashboard dashboard = dashboardStrategies.get(currentUser.getClass());
 
                 if (dashboard != null) {
-                    dashboard.runDashboard(currentUser, sc, repository,
-                                            authService, studentService,
-                                            ccStaffService, crService,
-                                            filterView, authView,
-                                            studentView, ccStaffView, crView);
+                    dashboard.runDashboard(currentUser, sc);
                 }
-                
-                currentUser = null; 
+
+                currentUser = null;
                 System.out.println("You have been logged out.");
             }
         }
     }
 
     private static void initializeStrategies() {
-        dashboardStrategies.put(Student.class, new StudentDashboard(studentMenuView));
-        dashboardStrategies.put(CCStaff.class, new CCStaffDashboard(ccStaffMenuView));
-        dashboardStrategies.put(CR.class, new CRDashboard(crMenuView));
+        dashboardStrategies.put(Student.class, new StudentDashboard(repository, studentMenuView, studentView, studentService, authView, authService, filterView));
+        dashboardStrategies.put(CCStaff.class, new CCStaffDashboard(repository, ccStaffMenuView, ccStaffView, ccStaffService, authView, authService, filterView));
+        dashboardStrategies.put(CR.class, new CRDashboard(repository, crMenuView, crView, crService, authView, authService, filterView));
     }
 
     private static void loadData() {

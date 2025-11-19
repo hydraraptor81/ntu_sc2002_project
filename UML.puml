@@ -19,20 +19,18 @@ class App {
     -studentMenuView : StudentMenuView
     -ccStaffMenuView : CCStaffMenuView
     -crMenuView : CRMenuView
-    +main(String[] args) : void
+    -dashboardStrategies : Map<Class<? extends User>, IUserDashboard>
+    -initializeStrategies() : void
     -loadData() : void
     -saveData() : void
-    -runStudentDashboard(Student student) : void
-    -runCCStaffDashboard(CCStaff staff) : void
-    -runCRDashboard(CR cr) : void
+    +main(String[] args) : void
 }
 
 class CCStaff {
     -staffDepartment : String
-    -prefs : UserPreferences
     +CCStaff(String userID, String name, String password, String staffDepartment)
     +getStaffDepartment() : String
-    +getPrefs() : UserPreferences
+    +displayDashboard(repository: Repository) : void
     +toCsvString() : String
 }
 
@@ -42,14 +40,12 @@ class CR {
     -position : String
     -approved : boolean
     -createdInternships : ArrayList<Internship>
-    -prefs : UserPreferences
     +CR(String userID, String name, String password, String companyName, String department, String position)
     +getCompanyName() : String
     +getDepartment() : String
     +getPosition() : String
     +isApproved() : boolean
     +getCreatedInternships() : ArrayList<Internship>
-    +getPrefs() : UserPreferences
     +setApproved(boolean approved) : void
     +toCsvString() : String
 }
@@ -64,6 +60,7 @@ class Internship {
     -startDate : LocalDate
     -endDate : LocalDate
     -status : Status
+    -monthlyPay : int
     -companyName : String
     -representative : CR
     -totalSlots : int
@@ -73,7 +70,7 @@ class Internship {
     -applications : ArrayList<InternshipApplication>
     -pending : ArrayList<InternshipApplication>
     -accepted : ArrayList<InternshipApplication>
-    +Internship(String title, String description, InternshipLevel level, String preferredMajor, LocalDate openDate, LocalDate closeDate, LocalDate startDate, LocalDate endDate, String companyName, CR representative, int slots)
+    +Internship(String title, String description, InternshipLevel level, String preferredMajor, LocalDate openDate, LocalDate closeDate, LocalDate startDate, LocalDate endDate, int monthlyPay, String companyName, CR representative, int slots)
     +getTitle() : String
     +getDescription() : String
     +getLevel() : InternshipLevel
@@ -83,6 +80,7 @@ class Internship {
     +getCloseDate() : LocalDate
     +getStartDate() : LocalDate
     +getEndDate() : LocalDate
+    +getMonthlyPay() : int
     +getStatus() : Status
     +getCompanyName() : String
     +getRepresentative() : CR
@@ -131,14 +129,12 @@ class Student {
     -major : String
     -applications : ArrayList<InternshipApplication>
     -acceptedInternship : Internship
-    -prefs : UserPreferences
     +Student(String UserID, String Name, String Password, int yearOfStudy, String major)
     +getYearOfStudy() : int
     +getMajor() : String
     +getApplications() : ArrayList<InternshipApplication>
     +getAcceptedInternship() : Internship
     +setAcceptedInternship(Internship internship) : void
-    +getPrefs() : UserPreferences
     +isValidStudentID(String userID) : boolean
     +applyForInternship(Internship internship) : String
     +acceptInternship(Internship internship) : boolean
@@ -149,10 +145,12 @@ abstract class User {
     #Name : String
     #Password : String
     #UserID : String
+    #prefs : UserPreferences
     +User(String UserID, String Name, String Password)
     +getName() : String
     +getUserID() : String
     +getPassword() : String
+    +getPrefs() : UserPreferences
     +updateName(String Name) : void
     +login(String Password) : boolean
     +logout() : void
@@ -240,9 +238,9 @@ class CCStaffService {
 }
 
 class CRService {
-    +createInternship(CR cr, String title, String description, InternshipLevel level, String preferredMajors, LocalDate openingDate, LocalDate closingDate, LocalDate startDate, LocalDate endDate, int slots, Repository repo) : String
-    +approveApplication(Internship internship, String UserID) : boolean
-    +rejectApplication(Internship internship, String UserID) : boolean
+    +createInternship(CR cr, String title, String description, InternshipLevel level, String preferredMajors, LocalDate openingDate, LocalDate closingDate, LocalDate startDate, LocalDate endDate, int monthlyPay, int slots, Repository repo) : String
+    +approveApplication(Internship internship, String UserID) : void
+    +rejectApplication(Internship internship, String UserID) : void
     +changeSlots(Internship internship, int newSlots) : void
     +toggleVisibility(Internship internship) : void
 }
@@ -253,10 +251,18 @@ class StudentService {
 }
 
 class InputUtil {
+    -InputUtil()
     +{static} VALID_MAJORS : String[]
     +{static} getValidatedChoice(Scanner sc, int min, int max) : int
+    +{static} getValidatedInt(Scanner sc, String prompt) : int
     +{static} getValidatedDate(Scanner sc) : LocalDate
     +{static} getValidStudentID(Scanner sc) : String
+}
+
+class handleRegistration {
+    -{static} repo : Repository
+    +{static} registerUser(Repository repository, Scanner sc) : boolean
+    +{static} isValidEmail(String email) : boolean
 }
 
 class AuthView {
@@ -326,6 +332,51 @@ class StudentView {
     +displayInternshipList(ArrayList<Internship> filteredInternships) : void
     +displayApplyForInternshipForm(Scanner sc, StudentService studentService, Repository repo, Student student) : void
     +displayWithdrawApplicationForm(Scanner sc, Student student, StudentService studentService, Repository repo) : void
+    +displayAcceptInternshipForm(Scanner sc, Student student) : void
+}
+
+class CCStaffDashboard {
+    -{final} repo : Repository
+    -{final} ccStaffMenuView : CCStaffMenuView
+    -{final} ccStaffService : CCStaffService
+    -{final} ccStaffView : CCStaffView
+    -{final} filterView : FilterView
+    -{final} authService : AuthService
+    -{final} authView : AuthView
+    + CCStaffDashboard(Repository repository, CCStaffMenuView ccStaffMenuView, CCStaffView CCStaffView, CCStaffService CCStaffService, AuthView authView, AuthService authService, FilterView filterView)
+    + runDashboard(User user, Scanner sc) : void
+}
+
+class CRDashboard {
+    -{final} repo : Repository
+    -{final} crMenuView : CRMenuView
+    -{final} crView : CRView
+    -{final} crService : CRService
+    -{final} authView : AuthView
+    -{final} authService : AuthService
+    -{final} filterView : FilterView
+    + CRDashboard(Repository repository, CRMenuView crMenuView, CRView crView, CRService crService, AuthView authView, AuthService authService, FilterView filterView)
+    + runDashboard(User user, Scanner sc) : void
+}
+
+class StudentDashboard {
+    -{final} repo : Repository
+    -{final} studentMenuView : StudentMenuView
+    -{final} studentView : StudentView
+    -{final} studentService : StudentService
+    -{final} authView : AuthView
+    -{final} authService : AuthService
+    -{final} filterView : FilterView
+    + StudentDashboard(Repository repository, StudentMenuView studentMenuView, StudentView studentView, StudentService studentService, AuthView authView, AuthService authService, FilterView filterView)
+    + runDashboard(User user, Scanner sc) : void
+}
+
+interface IUserDashboard {
+    + runDashboard(User user, Scanner sc) : void
+}
+
+interface ISaveable {
+    + toCsvString() : String
 }
 
 ' Enums
@@ -357,22 +408,15 @@ enum SortBy {
     TITLE
 }
 
-' Interfaces
-interface ISaveable {
-    +toCsvString() : String
-}
-
-' Inheritance
+ ' App.java
 CCStaff --|> User
 CR --|> User
 Student --|> User
 
-' Implementation
-CCStaff ..|> ISaveable
-CR ..|> ISaveable
-Student ..|> ISaveable
+StudentDashboard ..|> IUserDashboard
+CCStaffDashboard ..|> IUserDashboard
+CRDashboard ..|> IUserDashboard
 
-' Composition/Aggregation
 App --> Repository
 App --> AuthService
 App --> StudentService
@@ -387,42 +431,222 @@ App --> MainMenuView
 App --> StudentMenuView
 App --> CCStaffMenuView
 App --> CRMenuView
+App --> StudentDashboard
+App --> CCStaffDashboard
+App --> CRDashboard
+App --> User
 
-User --> "1" UserPreferences
-Student --> "1" UserPreferences
-CR --> "1" UserPreferences
+Repository --> Student : loads/saves
+Repository --> CCStaff : loads/saves
+Repository --> CR : loads/saves
 
-Student --> "0..*" InternshipApplication
-Internship --> "0..*" InternshipApplication
-InternshipApplication --> "1" Student
-InternshipApplication --> "1" Internship
+AuthService --> User : authenticates
 
-CR --> "0..*" Internship
-Internship --> "1" CR
-
-Repository --> "0..*" User
-Repository --> "0..*" CR
-Repository --> "0..*" Internship
-Repository --> "0..*" InternshipApplication
-
-AuthService --> Repository
-CCStaffService --> Repository
-CRService --> Repository
-StudentService --> Repository
+StudentService --> Student
+CCStaffService --> CCStaff
+CRService --> CR
 
 AuthView --> AuthService
-AuthView --> Repository
+StudentView --> Student
+CCStaffView --> CCStaff
+CRView --> CR
 
-CCStaffView --> CCStaffService
-CCStaffView --> Repository
+StudentDashboard --> StudentMenuView
+CCStaffDashboard --> CCStaffMenuView
+CRDashboard --> CRMenuView
 
-CRView --> CRService
-CRView --> Repository
+ ' CCStaff
+CCStaff --|> User
+CCStaff ..|> ISaveable
+CCStaff ..> Repository
 
-FilterView --> UserPreferences
+ ' CR
+CR --|> User
+CR ..|> ISaveable
+CR o-- "0..*" Internship
 
-StudentView --> StudentService
-StudentView --> Repository
+ ' Internship
+Internship --> "1" CR
+Internship *-- "0..*" InternshipApplication
+Internship ..> InternshipLevel
+Internship ..> Status
 
+ ' InternshipApplication
+InternshipApplication --> "1" Student : links to
+InternshipApplication --> "1" Internship : applies to
+InternshipApplication ..> ApplicationStatus
+InternshipApplication ..> Status
+
+ ' Student
+Student --|> User
+Student ..|> ISaveable
+Student *-- "0..*" InternshipApplication
+Student --> Internship : accepts
+Student ..> InternshipLevel
+Student ..> ApplicationStatus
+
+ ' User
+User *-- "1" UserPreferences : has
+User ..> InternshipLevel
+
+ ' UserPreferences
+UserPreferences ..> Internship
+UserPreferences ..> InternshipLevel
+UserPreferences ..> Status
+UserPreferences ..> SortBy
+UserPreferences ..> Comparator
+
+ ' Repository
+Repository o-- "0..*" User
+Repository o-- "0..*" CR
+Repository o-- "0..*" Internship
+Repository o-- "0..*" InternshipApplication
+Repository ..> Student
+Repository ..> CCStaff
+Repository ..> ISaveable
+
+ ' AuthService
+AuthService ..> User
+AuthService ..> CR
+AuthService ..> Repository
+
+ ' CCStaffService
+CCStaffService --> CR
+CCStaffService --> Internship
+CCStaffService --> InternshipApplication
+CCStaffService ..> Repository
+CCStaffService ..> UserPreferences
+CCStaffService ..> Status
+CCStaffService ..> Comparator
+
+ ' CRService
+CRService ..> CR
+CRService --> Internship
+CRService ..> Repository
+CRService ..> InternshipLevel
+CRService ..> LocalDate
+
+ ' StudentService
+StudentService --> Internship
+StudentService --> InternshipApplication
+StudentService ..> UserPreferences
+StudentService ..> Repository
+StudentService ..> LocalDate
+StudentService ..> Comparator
+
+ ' InputUtil (check if needed)
+ ' InputUtil ..> Scanner
+ 'InputUtil ..> LocalDate
+
+ ' handleRegistration (check if needed)
+handleRegistration ..> Repository
+handleRegistration ..> CR
+ ' handleRegistration ..> Scanner
+
+ ' AuthView
+AuthView ..> Scanner
+AuthView ..> AuthService
+AuthView ..> Repository
+AuthView ..> User
+
+ ' CCStaffMenuView
+ ' CCStaffMenuView ..> Scanner
+CCStaffMenuView ..> InputUtil
+
+ ' CCStaffView
+CCStaffView ..> CCStaff
+CCStaffView ..> CR
+CCStaffView ..> Internship
+CCStaffView ..> InternshipApplication
+CCStaffView ..> Student
+CCStaffView ..> Scanner
+CCStaffView ..> CCStaffService
+CCStaffView ..> Repository
+CCStaffView ..> UserPreferences
+CCStaffView ..> InputUtil
+
+ ' CRMenuView
+ ' CRMenuView ..> Scanner
+CRMenuView ..> InputUtil
+
+ ' CRView
+CRView ..> CR
+CRView ..> Internship
+CRView ..> InternshipApplication
+CRView ..> Student
+ ' CRView ..> Scanner
+CRView ..> CRService
+CRView ..> Repository
+CRView ..> InputUtil
+CRView ..> InternshipLevel
+CRView ..> Status
+CRView ..> LocalDate
+
+ ' FilterView
+
+FilterView ..> Scanner
+FilterView ..> UserPreferences
+FilterView ..> InputUtil
+FilterView ..> InternshipLevel
+FilterView ..> Status
+FilterView ..> SortBy
+FilterView ..> LocalDate
+
+ ' MainMenuView
+ ' MainMenuView ..> Scanner
+MainMenuView ..> InputUtil
+
+ ' StudentMenuView
+ ' StudentMenuView ..> Scanner
+StudentMenuView ..> InputUtil
+
+ ' StudentView
+StudentView ..> Student
+StudentView ..> Internship
+StudentView ..> InternshipApplication
+StudentView ..> Scanner
+StudentView ..> StudentService
+StudentView ..> Repository
+StudentView ..> InputUtil
+StudentView ..> ApplicationStatus
+
+ ' CCStaffDashboard
+CCStaffDashboard ..|> IUserDashboard
+CCStaffDashboard --> Repository
+CCStaffDashboard --> CCStaffMenuView
+CCStaffDashboard --> CCStaffService
+CCStaffDashboard --> CCStaffView
+CCStaffDashboard --> FilterView
+CCStaffDashboard --> AuthService
+CCStaffDashboard --> AuthView
+CCStaffDashboard ..> CCStaff
+CCStaffDashboard ..> Scanner
+CCStaffDashboard ..> User
+
+ ' CRDashboard
+CRDashboard ..|> IUserDashboard
+CRDashboard --> Repository
+CRDashboard --> CRMenuView
+CRDashboard --> CRView
+CRDashboard --> CRService
+CRDashboard --> AuthView
+CRDashboard --> AuthService
+CRDashboard --> FilterView
+CRDashboard ..> CR
+CRDashboard ..> Scanner
+CRDashboard ..> User
+
+ ' StudentDashboard
+StudentDashboard ..|> IUserDashboard
+StudentDashboard --> Repository
+StudentDashboard --> StudentMenuView
+StudentDashboard --> StudentView
+StudentDashboard --> StudentService
+StudentDashboard --> AuthView
+StudentDashboard --> AuthService
+StudentDashboard --> FilterView
+StudentDashboard ..> Student
+StudentDashboard ..> Scanner
+StudentDashboard ..> User
 @enduml
 
