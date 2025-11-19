@@ -8,20 +8,22 @@ import java.util.stream.Collectors;
 
 public class CCStaffService {
 
-    public String approveCompanyRep(CR rep, Repository repo) { 
+    public String approveCompanyRep(CR rep, Repository repo) {
         if (rep == null) {
             return "Invalid company representative";
         }
         if (repo.getPendingCompanyReps().contains(rep)) {
             rep.setApproved(true);
             repo.getPendingCompanyReps().remove(rep);
-            repo.getUsers().add(rep); 
+            repo.getUsers().add(rep);
             return "Company representative approved successfully";
         }
-        return "Company representative was not in the pending list or was already approved";
+        return "Company representative was not in the pending list " +
+        "or was already approved";
     }
 
-    public String approveInternshipOpportunity(Internship internship, Repository repo) {
+    public String approveInternshipOpportunity(Internship internship,
+    Repository repo) {
         if (internship == null) {
             return "invalid internship opportunity";
         }
@@ -32,10 +34,12 @@ public class CCStaffService {
             repo.getInternships().add(internship);
             return "Internship opportunity approved successfully";
         }
-        return "Internship opportunity was not in the pending list or was already approved";
+        return "Internship opportunity was not in the pending list " +
+        "or was already approved";
     }
 
-    public String rejectInternshipOpportunity(Internship internship, Repository repo) {
+    public String rejectInternshipOpportunity(Internship internship,
+    Repository repo) {
         if (internship == null) {
             return "Invalid internship opportunity";
         }
@@ -48,7 +52,8 @@ public class CCStaffService {
         return "Internship opportunity was not in the pending list";
     }
 
-    public String approveWithdrawal(InternshipApplication application, Repository repo) {
+    public String approveWithdrawal(InternshipApplication application,
+    Repository repo) {
         if (application == null) {
             return "Invalid application";
         }
@@ -63,7 +68,8 @@ public class CCStaffService {
         return "Application was not in the pending withdrawal list";
     }
 
-    public String rejectWithdrawal(InternshipApplication application, Repository repo) {
+    public String rejectWithdrawal(InternshipApplication application,
+    Repository repo) {
         if (application == null) {
             return "Invalid application";
         }
@@ -75,7 +81,8 @@ public class CCStaffService {
         return "Application was not in the pending withdrawal list";
     }
 
-    public ArrayList<Internship> getFilteredInternships(Repository repo, UserPreferences prefs) {
+    public ArrayList<Internship> getFilteredInternships(Repository repo,
+    UserPreferences prefs) {
         ArrayList<Internship> allInternships = new ArrayList<>();
         allInternships.addAll(repo.getInternships());
         allInternships.addAll(repo.getPendingInternships());
@@ -86,7 +93,7 @@ public class CCStaffService {
                 filteredInternships.add(internship);
             }
         }
-        
+
         Comparator<Internship> SortBy = prefs.getComparator();
         return filteredInternships.stream()
                 .sorted(prefs.isAscending() ? SortBy : SortBy.reversed())

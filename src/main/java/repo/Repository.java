@@ -8,11 +8,11 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.stream.Collectors;
-import models2.*; 
+import models2.*;
 
 public class Repository {
-    
-    private ArrayList<User> users = new ArrayList<>(); 
+
+    private ArrayList<User> users = new ArrayList<>();
     private ArrayList<CR> pendingCompanyReps = new ArrayList<>();
     private ArrayList<Internship> pendingInternships = new ArrayList<>();
     private ArrayList<Internship> internships = new ArrayList<>();
@@ -42,7 +42,7 @@ public class Repository {
                 .map(user -> (CR) user)
                 .collect(Collectors.toCollection(ArrayList::new));
     }
-    
+
     public ArrayList<CR> getPendingCompanyReps() { return pendingCompanyReps; }
     public ArrayList<Internship> getPendingInternships() { return pendingInternships; }
     public ArrayList<Internship> getInternships() { return internships; }
@@ -75,14 +75,14 @@ public class Repository {
             String password;
             try {
                 password = row.get(5);
-            } 
+            }
             catch (Exception e){
                 password = "password";
             }
             try {
                 CCStaff newStaff = new CCStaff(row.get(0), row.get(1),
                         row.get(2), row.get(3),row.get(4), password);
-                users.add(newStaff); 
+                users.add(newStaff);
             } catch (IllegalArgumentException | IndexOutOfBoundsException e){
                 System.err.println("Error creating staff with ID " +
                         row.get(0) + ": " + e.getMessage());
@@ -101,14 +101,15 @@ public class Repository {
             String password;
             try {
                 password = row.get(5);
-            } 
+            }
             catch (Exception e){
                 password = "password";
             }
             try {
                 Student newStudent = new Student(row.get(0), row.get(1),
-                        row.get(2), Integer.parseInt(row.get(3)), row.get(4),password);
-                users.add(newStudent); 
+                        row.get(2), Integer.parseInt(row.get(3)),
+                        row.get(4),password);
+                users.add(newStudent);
             } catch (IllegalArgumentException | IndexOutOfBoundsException e){
                 System.err.println("Error creating student with ID "
                         + row.get(0) + ": " + e.getMessage());
@@ -128,7 +129,7 @@ public class Repository {
             boolean status = row.get(6).equalsIgnoreCase("true") ? true : false;
             try {
                 password = row.get(7);
-            } 
+            }
             catch (Exception e){
                 password = "password";
             }
@@ -136,7 +137,7 @@ public class Repository {
                 CR cr = new CR(row.get(0), row.get(1),
                         row.get(2),row.get(3), row.get(4),true,  password);
                 if (status){
-                users.add(cr); 
+                users.add(cr);
                 }
                 else{
                 pendingCompanyReps.add(cr);
@@ -149,15 +150,19 @@ public class Repository {
     }
 
     public void saveData(String studentsPath, String staffPath, String crPath) {
-        saveToFile(studentsPath, Student.class, "StudentID,Name,Major,Year,Email,Password");
-        saveToFile(staffPath, CCStaff.class, "StaffID,Name,Role,Department,Email,Password");
-        saveToFile(crPath, CR.class, "CompanyRepID,Name,CompanyName,Department,Position,Email,Status,Password");
+        saveToFile(studentsPath, Student.class,
+        "StudentID,Name,Major,Year,Email,Password");
+        saveToFile(staffPath, CCStaff.class,
+        "StaffID,Name,Role,Department,Email,Password");
+        saveToFile(crPath, CR.class,
+        "CompanyRepID,Name,CompanyName,Department,Position,Email,Status,Password");
     }
 
-    private <T extends User & ISaveable> void saveToFile(String filePath, Class<T> type, String header) {
+    private <T extends User & ISaveable> void saveToFile(String filePath,
+    Class<T> type, String header) {
         try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
             writer.println(header);
-            
+
             for (User user : this.users) {
                 if (type.isInstance(user)) {
                     writer.println(((ISaveable) user).toCsvString());
@@ -169,7 +174,8 @@ public class Repository {
                 }
             }
         } catch (IOException e) {
-            System.err.println("Error saving file to " + filePath + ": " + e.getMessage());
+            System.err.println("Error saving file to " + filePath +
+            ": " + e.getMessage());
         }
     }
 }

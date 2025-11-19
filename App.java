@@ -66,9 +66,15 @@ public class App {
     }
 
     private static void initializeStrategies() {
-        dashboardStrategies.put(Student.class, new StudentDashboard(repository, studentMenuView, studentView, studentService, authView, authService, filterView));
-        dashboardStrategies.put(CCStaff.class, new CCStaffDashboard(repository, ccStaffMenuView, ccStaffView, ccStaffService, authView, authService, filterView));
-        dashboardStrategies.put(CR.class, new CRDashboard(repository, crMenuView, crView, crService, authView, authService, filterView));
+        dashboardStrategies.put(Student.class, new StudentDashboard(repository,
+        studentMenuView, studentView, studentService,
+        authView, authService, filterView));
+        dashboardStrategies.put(CCStaff.class, new CCStaffDashboard(repository,
+        ccStaffMenuView, ccStaffView, ccStaffService,
+        authView, authService, filterView));
+        dashboardStrategies.put(CR.class, new CRDashboard(repository,
+        crMenuView, crView, crService,
+        authView, authService, filterView));
     }
 
     private static void loadData() {

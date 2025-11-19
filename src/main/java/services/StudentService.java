@@ -10,13 +10,16 @@ import java.util.stream.Collectors;
 
 public class StudentService {
 
-    public ArrayList<Internship> getFilteredInternships(Repository repo, UserPreferences prefs) {
-        
+    public ArrayList<Internship> getFilteredInternships(Repository repo,
+    UserPreferences prefs) {
+
         ArrayList<Internship> internships = repo.getInternships();
         ArrayList<Internship> filteredInternships = new ArrayList<>();
 
         for (Internship internship : internships) {
-            if (prefs.passesFilters(internship) && internship.isVisible() && internship.getCloseDate().isAfter(LocalDate.now()) && internship.getOpenDate().isBefore(LocalDate.now())) {
+            if (prefs.passesFilters(internship) && internship.isVisible() &&
+            internship.getCloseDate().isAfter(LocalDate.now()) &&
+            internship.getOpenDate().isBefore(LocalDate.now())) {
                 filteredInternships.add(internship);
             }
         }
@@ -29,32 +32,38 @@ public class StudentService {
         return sortedList;
     }
 
-    public String requestWithdrawal(InternshipApplication application, Repository repo) {
+    public String requestWithdrawal(InternshipApplication application,
+    Repository repo) {
         if (application.getWithdrawalRequested()) {
-            return "A withdrawal has already been requested for this application.";
+            return "A withdrawal has already been requested " +
+            "for this application.";
         }
 
         if (application.isWithdrawalApproved()) {
-            return "This application has already been withdrawn and cannot be modified.";
+            return "This application has already been withdrawn " +
+            "and cannot be modified.";
         }
 
         application.requestWithdrawal();
         repo.getWithdrawals().add(application);
 
-        return "Withdrawal request submitted successfully. A CC Staff will review it.";
+        return "Withdrawal request submitted successfully. " +
+        "A CC Staff will review it.";
     }
-    
+
     public String applyForInternship(Student student, Internship internship) {
         if (student.getApplications().size() >= 3) {
             return "You have reached the cap of 3 internship applications. " +
                     "You are not allowed to apply for more internships.";
         }
-        if (student.getYearOfStudy() < 3 && internship.getLevel() != InternshipLevel.BASIC) {
+        if (student.getYearOfStudy() < 3 &&
+        internship.getLevel() != InternshipLevel.BASIC) {
             return "You are not eligible for this internship, only " +
                     "basic internships are allowed for year 1 and 2s.";
         }
         if (internship.getPreferredMajor() != null &&
-                !internship.getPreferredMajor().equalsIgnoreCase(student.getMajor())) {
+                !internship.getPreferredMajor()
+                .equalsIgnoreCase(student.getMajor())) {
             return "You are not eligible for this internship; " +
                     "not preferred major";
         }

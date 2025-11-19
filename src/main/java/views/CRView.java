@@ -73,12 +73,13 @@ public class CRView {
         }
         System.out.println();
     }
-    
+
     public void displayMessage(String message) {
         System.out.println(message);
     }
 
-    public void displayCreateInternshipForm(Scanner sc, CRService crService, CR cr, Repository repo) {
+    public void displayCreateInternshipForm(Scanner sc, CRService crService,
+                                            CR cr, Repository repo) {
         System.out.println("--- Create New Internship ---");
         System.out.println("Enter Title:");
         String title = sc.nextLine();
@@ -95,8 +96,9 @@ public class CRView {
         System.out.println("Number of Slots (1-10):");
         int slots = InputUtil.getValidatedChoice(sc, 1, 10);
         if (slots == -1) return;
-        
-        int monthlyPay = InputUtil.getValidatedInt(sc, "Enter Monthly Pay (e.g., 1000): ");
+
+        int monthlyPay = InputUtil.getValidatedInt(sc,
+        "Enter Monthly Pay (e.g., 1000): ");
         if (monthlyPay == -1) return;
 
         System.out.println("Opening Date (YYYY-MM-DD):");
@@ -120,18 +122,19 @@ public class CRView {
         if (startDate.isAfter(endDate)) return;
 
         String result = crService.createInternship(
-            cr, title, description, level, preferredMajors, 
-            openingDate, closingDate, 
+            cr, title, description, level, preferredMajors,
+            openingDate, closingDate,
             startDate, endDate,
             monthlyPay, slots, repo
         );
-        
+
         System.out.println(result);
     }
 
-    public void displayProcessApplicationsForm(Scanner sc, CRService crService, CR cr, Repository repo) {
+    public void displayProcessApplicationsForm(Scanner sc,
+                                CRService crService, CR cr, Repository repo) {
         System.out.println("--- Process Applications ---");
-        
+
         if (cr.getCreatedInternships().isEmpty()) {
             System.out.println("You have not created any internships.");
             return;
@@ -139,14 +142,16 @@ public class CRView {
 
         System.out.println("Select an internship to view its applications:");
         displayCreatedInternships(cr);
-        int choice = InputUtil.getValidatedChoice(sc, 1, cr.getCreatedInternships().size());
+        int choice = InputUtil.getValidatedChoice(sc, 1,
+                                            cr.getCreatedInternships().size());
         if (choice == -1) return;
 
         Internship selectedInternship = cr.getCreatedInternships().get(choice - 1);
         displayApplications(selectedInternship);
 
         if (selectedInternship.getApplications().isEmpty()) {
-            System.out.println("There are no new applications to process for this internship.");
+            System.out.println("There are no new applications " +
+                                "to process for this internship.");
             return;
         }
 
@@ -160,14 +165,16 @@ public class CRView {
 
         if (actionChoice == 1) {
             crService.approveApplication(selectedInternship, studentID);
-            System.out.println("Application approved and moved to 'Pending Student Acceptance'.");
+            System.out.println("Application approved and moved to " +
+            "'Pending Student Acceptance'.");
         } else {
             crService.rejectApplication(selectedInternship, studentID);
             System.out.println("Application rejected.");
         }
     }
 
-    public void displayToggleVisibilityForm(Scanner sc, CRService crService, CR cr) {
+    public void displayToggleVisibilityForm(Scanner sc,
+                                        CRService crService, CR cr) {
         System.out.println("--- Toggle Internship Visibility ---");
         if (cr.getCreatedInternships().isEmpty()) {
             System.out.println("You have not created any internships.");
@@ -176,19 +183,23 @@ public class CRView {
 
         System.out.println("Select an internship to toggle its visibility:");
         displayCreatedInternships(cr);
-        int choice = InputUtil.getValidatedChoice(sc, 1, cr.getCreatedInternships().size());
+        int choice = InputUtil.getValidatedChoice(sc, 1,
+        cr.getCreatedInternships().size());
         if (choice == -1) return;
 
-        Internship selectedInternship = cr.getCreatedInternships().get(choice - 1);
-        
+        Internship selectedInternship = cr.getCreatedInternships()
+        .get(choice - 1);
+
         if (selectedInternship.getStatus() != Status.APPROVED) {
-            System.out.println("Only APPROVED internships can have their visibility toggled.");
+            System.out.println("Only APPROVED internships can have " +
+            "their visibility toggled.");
             return;
         }
-        
+
         crService.toggleVisibility(selectedInternship);
-        System.out.println("Visibility toggled. New status: " + 
-                            (selectedInternship.isVisible() ? "Visible" : "Hidden"));
+        System.out.println("Visibility toggled. New status: " +
+                            (selectedInternship.isVisible() ?
+                            "Visible" : "Hidden"));
     }
 
     private InternshipLevel selectInternshipLevel(Scanner sc) {
@@ -211,7 +222,8 @@ public class CRView {
         for (int i = 0; i < InputUtil.VALID_MAJORS.length; i++) {
             System.out.println((i + 1) + ". " + InputUtil.VALID_MAJORS[i]);
         }
-        int majorIndex = InputUtil.getValidatedChoice(sc, 1, InputUtil.VALID_MAJORS.length);
+        int majorIndex = InputUtil.getValidatedChoice(sc, 1,
+                                                InputUtil.VALID_MAJORS.length);
         if (majorIndex == -1) return null;
         return InputUtil.VALID_MAJORS[majorIndex - 1];
     }

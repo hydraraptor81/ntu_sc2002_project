@@ -16,7 +16,10 @@ public class CCStaffDashboard implements IUserDashboard {
     private final AuthService authService;
     private final AuthView authView;
 
-    public CCStaffDashboard(Repository repository, CCStaffMenuView ccStaffMenuView, CCStaffView CCStaffView, CCStaffService CCStaffService, AuthView authView, AuthService authService, FilterView filterView) {
+    public CCStaffDashboard(Repository repository, CCStaffMenuView
+    ccStaffMenuView, CCStaffView CCStaffView, CCStaffService
+    CCStaffService, AuthView authView, AuthService authService,
+    FilterView filterView) {
         this.ccStaffMenuView = ccStaffMenuView;
         this.repo = repository;
         this.ccStaffView = CCStaffView;
@@ -28,13 +31,13 @@ public class CCStaffDashboard implements IUserDashboard {
 
     @Override
     public void runDashboard(User user, Scanner sc) {
-        
+
         CCStaff staff = (CCStaff) user;
         ccStaffView.displayDashboard(staff,
                 repo.getPendingCompanyReps().size(),
                 repo.getPendingInternships().size(),
                 repo.getWithdrawals().size());
-        
+
         boolean stayLoggedIn = true;
         while (stayLoggedIn) {
             int choice = ccStaffMenuView.displayMenu(sc);

@@ -10,7 +10,8 @@ public class Student extends User implements ISaveable {
     private Internship acceptedInternship;
 
     public Student(String UserID, String Name,
-                    String major, int yearOfStudy, String email, String Password) {
+                    String major, int yearOfStudy,
+                    String email, String Password) {
         super(UserID, Name, Password);
         if (!isValidStudentID(UserID)) {
             throw new IllegalArgumentException("Invalid Student ID. " +
@@ -21,7 +22,7 @@ public class Student extends User implements ISaveable {
         this.email = email;
         this.applications = new ArrayList<>();
         this.acceptedInternship = null;
-        
+
         this.prefs.setMajorFilter(major);
         if (this.yearOfStudy <= 2) {
             this.prefs.setLevelFilter(InternshipLevel.BASIC);
@@ -40,10 +41,10 @@ public class Student extends User implements ISaveable {
     }
 
     public String toCsvString() {
-        return String.join(",", 
-            this.userID, 
-            this.name, 
-            this.major, 
+        return String.join(",",
+            this.userID,
+            this.name,
+            this.major,
             String.valueOf(this.yearOfStudy),
             this.email,
             this.password

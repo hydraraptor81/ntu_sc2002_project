@@ -51,7 +51,7 @@ public class StudentView {
             System.out.println(i + 1 + ". Title: " + internship.getTitle() +
                     " | Company: " + internship.getCompanyName() +
                     " | Pay: $" + internship.getMonthlyPay() +
-                    "\n   Level: " + internship.getLevel() + 
+                    "\n   Level: " + internship.getLevel() +
                     " | Slots: " + internship.getSlots() +
                     "\n   Apply by: " + internship.getCloseDate() +
                     " | Starts: " + internship.getStartDate() +
@@ -60,9 +60,11 @@ public class StudentView {
         System.out.println();
     }
 
-    public void displayApplyForInternshipForm(Scanner sc, Student student, StudentService studentService, Repository repo) {
+    public void displayApplyForInternshipForm(Scanner sc, Student student,
+    StudentService studentService, Repository repo) {
         System.out.println("--- Apply for Internship ---");
-        ArrayList<Internship> internships = studentService.getFilteredInternships(repo, student.getPrefs());
+        ArrayList<Internship> internships = studentService
+        .getFilteredInternships(repo, student.getPrefs());
         displayInternshipList(internships);
 
         if (internships.isEmpty()) {
@@ -81,16 +83,19 @@ public class StudentView {
         System.out.println(result);
     }
 
-    public void displayWithdrawApplicationForm(Scanner sc, Student student, StudentService studentService, Repository repo) {
+    public void displayWithdrawApplicationForm(Scanner sc, Student student,
+                            StudentService studentService, Repository repo) {
         System.out.println("--- Withdraw Application ---");
         displayMyApplications(student);
-        
+
         if (student.getApplications().isEmpty()) {
             return;
         }
 
-        System.out.println("Enter the application number you wish to withdraw:");
-        int choice = InputUtil.getValidatedChoice(sc, 1, student.getApplications().size());
+        System.out.println("Enter the application " +
+                            "number you wish to withdraw:");
+        int choice = InputUtil.getValidatedChoice(sc, 1,
+        student.getApplications().size());
 
         if (choice == -1) {
             System.out.println("Returning to menu.");
@@ -98,12 +103,13 @@ public class StudentView {
         }
 
         InternshipApplication selectedApp = student.getApplications().get(choice - 1);
-        
+
         String result = studentService.requestWithdrawal(selectedApp, repo);
         System.out.println(result);
     }
 
-    public void displayAcceptInternshipForm(Scanner sc, Student student, StudentService studentService) {
+    public void displayAcceptInternshipForm(Scanner sc, Student student,
+                                        StudentService studentService) {
         System.out.println("--- Accept Internship Offer ---");
         displayMyApplications(student);
 
@@ -113,21 +119,27 @@ public class StudentView {
         }
 
         System.out.println("Enter the application number to accept:");
-        int choice = InputUtil.getValidatedChoice(sc, 1, student.getApplications().size());
+        int choice = InputUtil.getValidatedChoice(sc, 1,
+                                        student.getApplications().size());
         if (choice == -1) return;
 
-        InternshipApplication appToAccept = student.getApplications().get(choice - 1);
-        
+        InternshipApplication appToAccept = student.getApplications()
+        .get(choice - 1);
+
         if (appToAccept.getApplicationStatus() != ApplicationStatus.SUCCESSFUL) {
-            System.out.println("You can only accept applications with a 'SUCCESSFUL' status.");
+            System.out.println("You can only accept applications " +
+                                "with a 'SUCCESSFUL' status.");
             return;
         }
 
-        boolean result = studentService.acceptInternship(student,appToAccept.getInternship());
+        boolean result = studentService
+        .acceptInternship(student,appToAccept.getInternship());
         if (result) {
-            System.out.println("Internship accepted successfully. All other applications have been withdrawn.");
+            System.out.println("Internship accepted successfully. " +
+            "All other applications have been withdrawn.");
         } else {
-            System.out.println("Acceptance failed. You may have already accepted another offer.");
+            System.out.println("Acceptance failed. " +
+            "You may have already accepted another offer.");
         }
     }
 }

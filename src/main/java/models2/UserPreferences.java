@@ -39,7 +39,8 @@ public class UserPreferences {
 
         if (majorFilter != null && !majorFilter.isEmpty()) {
             if (internship.getPreferredMajor() == null ||
-                    !internship.getPreferredMajor().equalsIgnoreCase(majorFilter)) {
+                    !internship.getPreferredMajor()
+                    .equalsIgnoreCase(majorFilter)) {
                 return false;
             }
         }
@@ -71,7 +72,7 @@ public class UserPreferences {
                 return false;
             }
         }
-        
+
         if (startDateFrom != null) {
             if (internship.getStartDate() == null ||
                     internship.getStartDate().isBefore(startDateFrom)) {
@@ -103,7 +104,8 @@ public class UserPreferences {
         if (companyNameFilter != null &&
                 !companyNameFilter.isEmpty()) {
             if (internship.getCompanyName() == null ||
-                    !internship.getCompanyName().equalsIgnoreCase(companyNameFilter)) {
+                    !internship.getCompanyName()
+                    .equalsIgnoreCase(companyNameFilter)) {
                 return false;
             }
         }

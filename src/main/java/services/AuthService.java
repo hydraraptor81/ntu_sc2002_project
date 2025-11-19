@@ -9,28 +9,29 @@ public class AuthService {
     private boolean isEmailUnique(String email, Repository repo) {
         for (User user : repo.getUsers()) {
             if (user.getUserID().equalsIgnoreCase(email)) {
-                return false; 
+                return false;
             }
         }
         for (CR cr : repo.getPendingCompanyReps()) {
             if (cr.getUserID().equalsIgnoreCase(email)) {
-                return false; 
+                return false;
             }
         }
         return true;
     }
 
-    public String registerCR(Repository repo, String email, String name, 
-                             String password, String companyName, 
+    public String registerCR(Repository repo, String email, String name,
+                             String password, String companyName,
                              String department, String position) {
-        
+
         if (!isEmailUnique(email, repo)) {
             return "Email already exists. Registration failed.";
         }
 
-        CR newCR = new CR(email, name, companyName, department, position,false, password);
+        CR newCR = new CR(email, name, companyName, department,
+        position,false, password);
         repo.getPendingCompanyReps().add(newCR);
-        
+
         return "Registration Successful! Your account is pending approval.";
     }
 
@@ -47,7 +48,8 @@ public class AuthService {
         return null;
     }
 
-    public String changePassword(User currentUser, String oldPassword, String newPassword) {
+    public String changePassword(User currentUser, String oldPassword,
+    String newPassword) {
         if (currentUser.changePassword(oldPassword, newPassword)) {
             return "Password changed successfully.";
         } else {

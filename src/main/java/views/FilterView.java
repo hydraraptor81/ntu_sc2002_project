@@ -40,7 +40,8 @@ public class FilterView {
                 case 9 -> setSortBy(sc, prefs);
                 case 10 -> {
                     prefs.setDefault();
-                    System.out.println("All filters and sorting reset to default.");
+                    System.out.println("All filters and sorting " +
+                                        "reset to default.");
                 }
                 case 11 -> keepFiltering = false;
             }
@@ -52,7 +53,8 @@ public class FilterView {
         for (int i = 0; i < InputUtil.VALID_MAJORS.length; i++) {
             System.out.println((i + 1) + ". " + InputUtil.VALID_MAJORS[i]);
         }
-        int majorIndex = InputUtil.getValidatedChoice(sc, 1, InputUtil.VALID_MAJORS.length);
+        int majorIndex = InputUtil.getValidatedChoice(sc, 1,
+        InputUtil.VALID_MAJORS.length);
         if (majorIndex == -1) return;
         String major = InputUtil.VALID_MAJORS[majorIndex - 1];
         prefs.setMajorFilter(major);
@@ -103,7 +105,7 @@ public class FilterView {
         prefs.setCompanyNameFilter(company);
         System.out.println("Filter set to: " + company);
     }
-    
+
     private void setStartDateFrom(Scanner sc, UserPreferences prefs) {
         System.out.println("Enter Start Date From (YYYY-MM-DD):");
         LocalDate date = InputUtil.getValidatedDate(sc);
@@ -159,6 +161,7 @@ public class FilterView {
         if (orderChoice == -1) return;
 
         prefs.setAscending(orderChoice == 1);
-        System.out.println("Sorting set to: " + sortBy + " " + (prefs.isAscending() ? "Ascending" : "Descending"));
+        System.out.println("Sorting set to: " + sortBy + " "
+        + (prefs.isAscending() ? "Ascending" : "Descending"));
     }
 }

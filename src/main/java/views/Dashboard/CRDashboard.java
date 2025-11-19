@@ -16,7 +16,9 @@ public class CRDashboard implements IUserDashboard {
     private final AuthService authService;
     private final FilterView filterView;
 
-    public CRDashboard(Repository repository, CRMenuView crMenuView,CRView crView, CRService crService, AuthView authView, AuthService authService, FilterView filterView) {
+    public CRDashboard(Repository repository, CRMenuView crMenuView,
+    CRView crView, CRService crService, AuthView authView,
+    AuthService authService, FilterView filterView) {
         this.repo = repository;
         this.crMenuView = crMenuView;
         this.crView = crView;
@@ -28,14 +30,15 @@ public class CRDashboard implements IUserDashboard {
 
     @Override
     public void runDashboard(User user, Scanner sc) {
-        
+
         CR cr = (CR) user;
         if (!cr.isApproved()) {
-            System.out.println("Your account is pending approval by CC Staff. Please log out.");
+            System.out.println("Your account is pending approval " +
+            "by CC Staff. Please log out.");
             crView.displayDashboard(cr);
             return;
         }
-        
+
         crView.displayDashboard(cr);
         boolean stayLoggedIn = true;
         while (stayLoggedIn) {

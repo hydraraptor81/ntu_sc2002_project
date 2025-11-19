@@ -24,11 +24,12 @@ public class Internship {
     private ArrayList<InternshipApplication> pending = new ArrayList<>();
     private ArrayList<InternshipApplication> accepted = new ArrayList<>();
 
-    public Internship(String title, String description, InternshipLevel level,
-                      String preferredMajor, LocalDate openDate, LocalDate closeDate,
-                      LocalDate startDate, LocalDate endDate,
-                      int monthlyPay,
-                      String companyName, CR representative, int slots) {
+    public Internship(String title, String description,
+                    InternshipLevel level, String preferredMajor,
+                    LocalDate openDate, LocalDate closeDate,
+                    LocalDate startDate, LocalDate endDate,
+                    int monthlyPay, String companyName,
+                    CR representative, int slots) {
         this.title = title;
         this.description = description;
         this.level = level;

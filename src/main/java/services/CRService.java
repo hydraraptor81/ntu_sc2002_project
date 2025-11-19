@@ -7,23 +7,26 @@ import java.time.LocalDate;
 public class CRService {
 
     public String createInternship(CR cr, String title, String description,
-                                     InternshipLevel level, String preferredMajors,
-                                     LocalDate openingDate, LocalDate closingDate,
-                                     LocalDate startDate, LocalDate endDate,
-                                     int monthlyPay, int slots, Repository repo) {
+                                InternshipLevel level, String preferredMajors,
+                                LocalDate openingDate, LocalDate closingDate,
+                                LocalDate startDate, LocalDate endDate,
+                                int monthlyPay, int slots, Repository repo) {
 
         if (cr.getCreatedInternships().size() >= 5) {
-            return "You have reached the maximum number of created internships (5). Cannot create more.";
+            return "You have reached the maximum number of " +
+            "created internships (5). Cannot create more.";
         }
 
         for (Internship internship : repo.getInternships()) {
             if (internship.getTitle().equalsIgnoreCase(title)) {
-                return "An internship with this title already exists. Please choose a different title.";
+                return "An internship with this title already exists. " +
+                "Please choose a different title.";
             }
         }
         for (Internship internship : repo.getPendingInternships()) {
             if (internship.getTitle().equalsIgnoreCase(title)) {
-                return "An internship with this title (pending approval) already exists. Please choose a different title.";
+                return "An internship with this title (pending approval) " +
+                "already exists. Please choose a different title.";
             }
         }
 

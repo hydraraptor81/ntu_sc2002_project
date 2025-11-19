@@ -12,7 +12,7 @@ public final class InputUtil {
             System.out.print("Enter your choice (Enter -1 to quit): ");
             if (sc.hasNextInt()) {
                 choice = sc.nextInt();
-                sc.nextLine(); 
+                sc.nextLine();
                 if (choice == -1){
                     return choice;
                 }
@@ -35,16 +35,18 @@ public final class InputUtil {
             System.out.print(prompt);
             if (sc.hasNextInt()) {
                 value = sc.nextInt();
-                sc.nextLine(); 
+                sc.nextLine();
                 if (value == -1) {
                     return -1;
                 }
                 if (value >= 0) {
                     return value;
                 }
-                System.out.println("Invalid input. Please enter a positive number.");
+                System.out.println("Invalid input. " +
+                "Please enter a positive number.");
             } else {
-                System.out.println("Invalid input. Please enter a valid number.");
+                System.out.println("Invalid input. " +
+                "Please enter a valid number.");
                 sc.nextLine();
             }
         }
@@ -86,10 +88,10 @@ public final class InputUtil {
                 return "-1";
             }
             if (userId.matches(studentIdPattern)){
-                return userId.toUpperCase(); 
+                return userId.toUpperCase();
             } else {
                 System.out.println("Invalid StudentID format. " +
-                        "It should start with U, followed by 7 digits and a letter.");
+                "It should start with U, followed by 7 digits and a letter.");
             }
         }
     }
