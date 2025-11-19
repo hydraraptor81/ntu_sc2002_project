@@ -34,6 +34,7 @@ public class StudentDashboard implements IUserDashboard {
         
         while (stayLoggedIn) {
             int choice = studentMenuView.displayMenu(sc);
+            if (choice == -1) return;
             switch (choice) {
                 case 1 -> {
                     var internships = studentService.getFilteredInternships(repo, student.getPrefs());

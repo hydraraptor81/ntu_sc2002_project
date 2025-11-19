@@ -38,6 +38,7 @@ public class CCStaffDashboard implements IUserDashboard {
         boolean stayLoggedIn = true;
         while (stayLoggedIn) {
             int choice = ccStaffMenuView.displayMenu(sc);
+            if (choice == -1) return;
             switch (choice) {
                 case 1 -> ccStaffView.displayApproveRepsForm(sc, ccStaffService, repo);
                 case 2 -> ccStaffView.displayApproveInternshipsForm(sc, ccStaffService, repo);

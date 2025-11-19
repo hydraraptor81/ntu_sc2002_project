@@ -40,6 +40,7 @@ public class CRDashboard implements IUserDashboard {
         boolean stayLoggedIn = true;
         while (stayLoggedIn) {
             int choice = crMenuView.displayMenu(sc);
+            if (choice == -1) return;
             switch (choice) {
                 case 1 -> crView.displayCreatedInternships(cr);
                 case 2 -> filterView.displayFilterMenu(sc, cr.getPrefs());
