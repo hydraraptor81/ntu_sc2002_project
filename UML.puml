@@ -409,51 +409,24 @@ enum SortBy {
 }
 
  ' App.java
-CCStaff --|> User
-CR --|> User
-Student --|> User
 
-StudentDashboard ..|> IUserDashboard
-CCStaffDashboard ..|> IUserDashboard
-CRDashboard ..|> IUserDashboard
-
-App --> Repository
-App --> AuthService
-App --> StudentService
-App --> CCStaffService
-App --> CRService
-App --> AuthView
-App --> StudentView
-App --> CCStaffView
-App --> CRView
-App --> FilterView
-App --> MainMenuView
-App --> StudentMenuView
-App --> CCStaffMenuView
-App --> CRMenuView
-App --> StudentDashboard
-App --> CCStaffDashboard
-App --> CRDashboard
-App --> User
-
-Repository --> Student : loads/saves
-Repository --> CCStaff : loads/saves
-Repository --> CR : loads/saves
-
-AuthService --> User : authenticates
-
-StudentService --> Student
-CCStaffService --> CCStaff
-CRService --> CR
-
-AuthView --> AuthService
-StudentView --> Student
-CCStaffView --> CCStaff
-CRView --> CR
-
-StudentDashboard --> StudentMenuView
-CCStaffDashboard --> CCStaffMenuView
-CRDashboard --> CRMenuView
+App o-- Repository
+App o-- AuthService
+App o-- StudentService
+App o-- CCStaffService
+App o-- CRService
+App o-- AuthView
+App o-- StudentView
+App o-- CCStaffView
+App o-- CRView
+App o-- FilterView
+App o-- MainMenuView
+App o-- StudentMenuView
+App o-- CCStaffMenuView
+App o-- CRMenuView
+App o-- StudentDashboard
+App o-- CCStaffDashboard
+App o-- CRDashboard
 
  ' CCStaff
 CCStaff --|> User
@@ -463,46 +436,32 @@ CCStaff ..> Repository
  ' CR
 CR --|> User
 CR ..|> ISaveable
-CR o-- "0..*" Internship
+CR "1" o-- "0..5" Internship
 
  ' Internship
-Internship --> "1" CR
-Internship *-- "0..*" InternshipApplication
-Internship ..> InternshipLevel
-Internship ..> Status
+Internship "1" *-- "0..*" InternshipApplication
 
  ' InternshipApplication
 InternshipApplication --> "1" Student : links to
 InternshipApplication --> "1" Internship : applies to
-InternshipApplication ..> ApplicationStatus
-InternshipApplication ..> Status
 
  ' Student
 Student --|> User
 Student ..|> ISaveable
 Student *-- "0..*" InternshipApplication
 Student --> Internship : accepts
-Student ..> InternshipLevel
-Student ..> ApplicationStatus
 
  ' User
 User *-- "1" UserPreferences : has
-User ..> InternshipLevel
 
  ' UserPreferences
 UserPreferences ..> Internship
-UserPreferences ..> InternshipLevel
-UserPreferences ..> Status
-UserPreferences ..> SortBy
-UserPreferences ..> Comparator
 
  ' Repository
 Repository o-- "0..*" User
 Repository o-- "0..*" CR
 Repository o-- "0..*" Internship
 Repository o-- "0..*" InternshipApplication
-Repository ..> Student
-Repository ..> CCStaff
 Repository ..> ISaveable
 
  ' AuthService
@@ -511,46 +470,35 @@ AuthService ..> CR
 AuthService ..> Repository
 
  ' CCStaffService
-CCStaffService --> CR
-CCStaffService --> Internship
-CCStaffService --> InternshipApplication
+CCStaffService ..> CR
+CCStaffService ..> Internship
+CCStaffService ..> InternshipApplication
 CCStaffService ..> Repository
 CCStaffService ..> UserPreferences
-CCStaffService ..> Status
-CCStaffService ..> Comparator
 
  ' CRService
 CRService ..> CR
-CRService --> Internship
+CRService ..> Internship
 CRService ..> Repository
-CRService ..> InternshipLevel
-CRService ..> LocalDate
 
  ' StudentService
-StudentService --> Internship
-StudentService --> InternshipApplication
+StudentService ..> Internship
+StudentService ..> InternshipApplication
 StudentService ..> UserPreferences
 StudentService ..> Repository
-StudentService ..> LocalDate
-StudentService ..> Comparator
 
  ' InputUtil (check if needed)
- ' InputUtil ..> Scanner
- 'InputUtil ..> LocalDate
 
  ' handleRegistration (check if needed)
 handleRegistration ..> Repository
 handleRegistration ..> CR
- ' handleRegistration ..> Scanner
 
  ' AuthView
-AuthView ..> Scanner
 AuthView ..> AuthService
 AuthView ..> Repository
 AuthView ..> User
 
  ' CCStaffMenuView
- ' CCStaffMenuView ..> Scanner
 CCStaffMenuView ..> InputUtil
 
  ' CCStaffView
@@ -559,14 +507,12 @@ CCStaffView ..> CR
 CCStaffView ..> Internship
 CCStaffView ..> InternshipApplication
 CCStaffView ..> Student
-CCStaffView ..> Scanner
 CCStaffView ..> CCStaffService
 CCStaffView ..> Repository
 CCStaffView ..> UserPreferences
 CCStaffView ..> InputUtil
 
  ' CRMenuView
- ' CRMenuView ..> Scanner
 CRMenuView ..> InputUtil
 
  ' CRView
@@ -574,79 +520,63 @@ CRView ..> CR
 CRView ..> Internship
 CRView ..> InternshipApplication
 CRView ..> Student
- ' CRView ..> Scanner
 CRView ..> CRService
 CRView ..> Repository
 CRView ..> InputUtil
-CRView ..> InternshipLevel
-CRView ..> Status
-CRView ..> LocalDate
 
  ' FilterView
 
-FilterView ..> Scanner
 FilterView ..> UserPreferences
 FilterView ..> InputUtil
-FilterView ..> InternshipLevel
-FilterView ..> Status
-FilterView ..> SortBy
-FilterView ..> LocalDate
 
  ' MainMenuView
- ' MainMenuView ..> Scanner
 MainMenuView ..> InputUtil
 
  ' StudentMenuView
- ' StudentMenuView ..> Scanner
 StudentMenuView ..> InputUtil
 
  ' StudentView
 StudentView ..> Student
 StudentView ..> Internship
 StudentView ..> InternshipApplication
-StudentView ..> Scanner
 StudentView ..> StudentService
 StudentView ..> Repository
 StudentView ..> InputUtil
-StudentView ..> ApplicationStatus
 
  ' CCStaffDashboard
 CCStaffDashboard ..|> IUserDashboard
-CCStaffDashboard --> Repository
-CCStaffDashboard --> CCStaffMenuView
-CCStaffDashboard --> CCStaffService
-CCStaffDashboard --> CCStaffView
-CCStaffDashboard --> FilterView
-CCStaffDashboard --> AuthService
-CCStaffDashboard --> AuthView
+CCStaffDashboard o-- Repository
+CCStaffDashboard o-- CCStaffMenuView
+CStaffDashboard o-- CCStaffService
+CCStaffDashboard o-- CCStaffView
+CCStaffDashboard o-- FilterView
+CCStaffDashboard o-- AuthService
+CCStaffDashboard o-- AuthView
 CCStaffDashboard ..> CCStaff
-CCStaffDashboard ..> Scanner
 CCStaffDashboard ..> User
 
  ' CRDashboard
 CRDashboard ..|> IUserDashboard
-CRDashboard --> Repository
-CRDashboard --> CRMenuView
-CRDashboard --> CRView
-CRDashboard --> CRService
-CRDashboard --> AuthView
-CRDashboard --> AuthService
-CRDashboard --> FilterView
+CRDashboard o-- Repository
+CRDashboard o-- CRMenuView
+CRDashboard o-- CRView
+CRDashboard o-- CRService
+CRDashboard o-- AuthView
+CRDashboard o-- AuthService
+CRDashboard o-- FilterView
 CRDashboard ..> CR
-CRDashboard ..> Scanner
 CRDashboard ..> User
 
  ' StudentDashboard
 StudentDashboard ..|> IUserDashboard
-StudentDashboard --> Repository
-StudentDashboard --> StudentMenuView
-StudentDashboard --> StudentView
-StudentDashboard --> StudentService
-StudentDashboard --> AuthView
-StudentDashboard --> AuthService
-StudentDashboard --> FilterView
+StudentDashboard o-- Repository
+StudentDashboard o-- StudentMenuView
+StudentDashboard o-- StudentView
+StudentDashboard o-- StudentService
+StudentDashboard o-- AuthView
+StudentDashboard o-- AuthService
+StudentDashboard o-- FilterView
 StudentDashboard ..> Student
-StudentDashboard ..> Scanner
 StudentDashboard ..> User
 @enduml
 
