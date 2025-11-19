@@ -75,6 +75,7 @@ public class App {
         try {
             repository.loadStudents(STUDENT_FILE);
             repository.loadCCStaff(STAFF_FILE);
+            repository.loadCR(CR_FILE);
             System.out.println("Data loaded successfully.");
         } catch (Exception e) {
             System.err.println("Failed to load data: " + e.getMessage());

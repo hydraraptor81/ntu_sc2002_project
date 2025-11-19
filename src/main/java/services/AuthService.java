@@ -28,7 +28,7 @@ public class AuthService {
             return "Email already exists. Registration failed.";
         }
 
-        CR newCR = new CR(email, name, password, companyName, department, position);
+        CR newCR = new CR(email, name, companyName, department, position,false, password);
         repo.getPendingCompanyReps().add(newCR);
         
         return "Registration Successful! Your account is pending approval.";

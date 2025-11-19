@@ -9,12 +9,13 @@ public class CR extends User implements ISaveable {
     private boolean approved = false;
     private ArrayList<Internship> createdInternships = new ArrayList<>();
 
-    public CR(String userID, String name, String Password, String companyName,
-              String department, String position) {
+    public CR(String userID, String name, String companyName,
+              String department, String position, Boolean status, String Password) {
         super(userID, name, Password);
         this.companyName = companyName;
         this.department = department;
         this.position = position;
+        this.approved = status;
     }
 
     public String getCompanyName() { return companyName; }
@@ -28,12 +29,14 @@ public class CR extends User implements ISaveable {
 
     public String toCsvString() {
         return String.join(",", 
-            this.UserID,
-            this.Name,
-            this.Password,
+            this.userID,
+            this.name,
             this.companyName,
             this.department,
-            this.position
+            this.position,
+            this.userID,
+            String.valueOf(this.approved),
+            this.password
         );
     }
 }

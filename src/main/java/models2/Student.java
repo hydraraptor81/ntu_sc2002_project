@@ -5,11 +5,12 @@ import java.util.ArrayList;
 public class Student extends User implements ISaveable {
     private int yearOfStudy;
     private String major;
+    private String email;
     private ArrayList<InternshipApplication> applications;
     private Internship acceptedInternship;
 
-    public Student(String UserID, String Name, String Password,
-                   int yearOfStudy, String major) {
+    public Student(String UserID, String Name,
+                    String major, int yearOfStudy, String email, String Password) {
         super(UserID, Name, Password);
         if (!isValidStudentID(UserID)) {
             throw new IllegalArgumentException("Invalid Student ID. " +
@@ -17,6 +18,7 @@ public class Student extends User implements ISaveable {
         }
         this.yearOfStudy = yearOfStudy;
         this.major = major;
+        this.email = email;
         this.applications = new ArrayList<>();
         this.acceptedInternship = null;
         
@@ -28,6 +30,7 @@ public class Student extends User implements ISaveable {
 
     public int getYearOfStudy() { return yearOfStudy; }
     public String getMajor() { return major; }
+    public String getEmail(){ return email; }
     public ArrayList<InternshipApplication> getApplications() { return applications; }
     public Internship getAcceptedInternship() { return acceptedInternship; }
     public void setAcceptedInternship(Internship internship) { acceptedInternship = internship; }
@@ -99,7 +102,7 @@ public class Student extends User implements ISaveable {
                     application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
                 } else {
                     application.setApplicationStatus(ApplicationStatus.ACCEPTED);
-                    application.getInternship().accept(this.UserID);
+                    application.getInternship().accept(this.userID);
                     acceptedInternship = application.getInternship();
                 }
             }
@@ -111,11 +114,12 @@ public class Student extends User implements ISaveable {
 
     public String toCsvString() {
         return String.join(",", 
-            this.UserID, 
-            this.Name, 
+            this.userID, 
+            this.name, 
             this.major, 
             String.valueOf(this.yearOfStudy),
-            this.Password
+            this.email,
+            this.password
         );
     }
 }

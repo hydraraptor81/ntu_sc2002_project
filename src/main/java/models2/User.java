@@ -1,36 +1,36 @@
 package models2;
 
 public abstract class User {
-    protected String Name, Password;
-    protected final String UserID;
+    protected String name, password;
+    protected final String userID;
     protected UserPreferences prefs = new UserPreferences();
 
     public User(String UserID, String Name, String Password){
-        this.UserID = UserID;
-        this.Name = Name;
-        this.Password = Password;
+        this.userID = UserID;
+        this.name = Name;
+        this.password = Password;
         this.prefs.setDefault();
     }
 
-    public String getName() {return Name;}
-    public String getUserID() {return UserID;}
-    public String getPassword() {return Password;} 
+    public String getName() {return name;}
+    public String getUserID() {return userID;}
+    public String getPassword() {return password;} 
     public UserPreferences getPrefs() {return this.prefs;}
 
     public void updateName(String Name) {
-        this.Name = Name;
+        this.name = Name;
     }
 
     public boolean login(String Password){
-        return this.Password.equals(Password);
+        return this.password.equals(Password);
     }
 
     public void logout(){
     };
 
     public boolean changePassword(String oldPassword, String newPassword){
-        if(this.Password.equals(oldPassword)){
-            this.Password = newPassword;
+        if(this.password.equals(oldPassword)){
+            this.password = newPassword;
             return true;
         }
         return false;

@@ -36,7 +36,7 @@ public class handleRegistration {
         String department = sc.next().trim();
         System.out.println("Pls enter Position:");
         String position = sc.next().trim();
-        CR newCR = new CR(companyEmail, name,pw,companyName,department,position);
+        CR newCR = new CR(companyEmail, name,companyName,department,position, false,pw);
         repo.getPendingCompanyReps().add(newCR);
         System.out.println("Registration Successful! " +
         "Your account is pending approval by CC Staff.");

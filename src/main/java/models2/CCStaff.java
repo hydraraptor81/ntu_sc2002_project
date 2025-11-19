@@ -3,15 +3,20 @@ package models2;
 import repo.Repository;
 
 public class CCStaff extends User implements ISaveable {
-    private final String staffDepartment;
+    private String staffDepartment;
+    private String role;
+    private String email;
 
-    public CCStaff(String userID, String name, String password, String staffDepartment) {
+    public CCStaff(String userID, String name,String role, String staffDepartment, String email, String password) {
         super(userID, name, password);
+        this.role = role;
         this.staffDepartment = staffDepartment;
+        this.email = email;
     }
 
+    public String getRole() { return role;}
     public String getStaffDepartment() { return staffDepartment; }
-
+    public String getEmail() { return email;}
 
     
     public void displayDashboard(Repository repository) {
@@ -45,10 +50,12 @@ public class CCStaff extends User implements ISaveable {
 
     public String toCsvString() {
         return String.join(",", 
-            this.UserID, 
-            this.Name, 
-            this.Password,
-            this.staffDepartment
+            this.userID, 
+            this.name, 
+            this.role,
+            this.staffDepartment,
+            this.email,
+            this.password
         );
     }
 }

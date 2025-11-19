@@ -126,7 +126,7 @@ public class Internship {
     public boolean accept(String UserId) {
         for (int i = 0; i < pending.size(); i++) {
             InternshipApplication application = pending.get(i);
-            if (application.getStudent().UserID.equalsIgnoreCase(UserId)) {
+            if (application.getStudent().userID.equalsIgnoreCase(UserId)) {
                 accepted.add(application);
                 availableSlots -= 1;
                 pending.remove(i);
@@ -140,7 +140,7 @@ public class Internship {
     public boolean rejectPending(String UserId) {
         for (int i = 0; i < pending.size(); i++) {
             InternshipApplication application = pending.get(i);
-            if (application.getStudent().UserID.equalsIgnoreCase(UserId)) {
+            if (application.getStudent().userID.equalsIgnoreCase(UserId)) {
                 pending.remove(i);
                 application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
                 return true;
@@ -152,7 +152,7 @@ public class Internship {
     public boolean reject(String UserId) {
         for (int i = 0; i < applications.size(); i++) {
             InternshipApplication application = applications.get(i);
-            if (application.getStudent().UserID.equalsIgnoreCase(UserId)) {
+            if (application.getStudent().userID.equalsIgnoreCase(UserId)) {
                 application.setApplicationStatus(ApplicationStatus.UNSUCCESSFUL);
                 applications.remove(i);
                 return true;
