@@ -1,0 +1,124 @@
+@startuml
+!theme plain
+skinparam responseMessageBelowArrow true
+skinparam wrapWidth 250
+skinparam maxmessagesize 60
+
+actor "Company Representative (CR)" as CR
+participant CRDashboard as dashboard
+participant CRMenuView as menuView
+participant CRView as view
+participant CRService as service
+participant Repository as repo
+participant Internship as internship
+participant "InternshipApplication" as app
+participant Student as student
+
+group CR Dashboard Initialization
+  CR -> dashboard : runDashboard(user, sc)
+  activate dashboard
+  dashboard -> menuView : displayMenu(sc)
+  activate menuView
+  menuView --> dashboard : 2 (Process Applications)
+  deactivate menuView
+end
+
+group View Created Internships
+  dashboard -> view : displayCreatedInternships(CR)
+  activate view
+  view --> dashboard : List of created internships
+  deactivate view
+  CR -> dashboard : Select internship ID "INT-2024-001"
+end
+
+group Fetch Pending Applications
+  dashboard -> service : getApplicationsForInternship("INT-2024-001", repo)
+  activate service
+  service -> repo : getInternship("INT-2024-001")
+  activate repo
+  repo --> service : internship
+  deactivate repo
+  service -> internship : getPending()
+  activate internship
+  internship --> service : [app1, app2, app3]
+  deactivate internship
+  service --> dashboard : pendingApplications
+  deactivate service
+  dashboard -> view : displayApplications(pendingApplications)
+  activate view
+  view --> dashboard : Displayed 3 pending applications
+  deactivate view
+end
+
+group Process Single Application
+  CR -> dashboard : Select app "STU-1001" + "APPROVE"
+
+  alt Approve Application
+    dashboard -> service : approveApplication(internship, "STU-1001")
+    activate service
+    service -> internship : approve("STU-1001")
+    activate internship
+
+    group Internal Processing
+      internship -> internship : findApplication("STU-1001")
+      internship --> internship : app
+      internship -> app : setApplicationStatus(ACCEPTED)
+      activate app
+      app --> internship : Status updated
+      deactivate app
+      internship -> app : getStudent()
+      app --> internship : student
+      internship -> student : setAcceptedInternship(internship)
+      activate student
+      student --> internship : Accepted internship set
+      deactivate student
+      internship -> internship : updateFilledStatus()
+    end
+
+    internship --> service : true
+    deactivate internship
+    service --> dashboard : Success
+    deactivate service
+    dashboard -> view : displayMessage("Application approved")
+    activate view
+    view --> dashboard : "Status updated successfully"
+    deactivate view
+
+  else Reject Application
+    CR -> dashboard : Select app "STU-1002" + "REJECT"
+    dashboard -> service : rejectApplication(internship, "STU-1002")
+    activate service
+    service -> internship : rejectPending("STU-1002")
+    activate internship
+    internship -> internship : findApplication("STU-1002")
+    internship --> internship : app
+    internship -> app : setApplicationStatus(UNSUCCESSFUL)
+    activate app
+    app --> internship : Status updated
+    deactivate app
+    internship --> service : true
+    deactivate internship
+    service --> dashboard : Success
+    deactivate service
+    dashboard -> view : displayMessage("Application rejected")
+    activate view
+    view --> dashboard : "Status updated successfully"
+    deactivate view
+  end
+end
+
+group Update System State
+  dashboard -> repo : saveData()
+  activate repo
+  repo -> repo : Persist internship/student changes
+  repo --> dashboard : Data saved
+  deactivate repo
+  dashboard -> view : displayCreatedInternships(CR)
+  activate view
+  view --> dashboard : Updated internship status
+  deactivate view
+end
+
+deactivate dashboard
+@enduml
+

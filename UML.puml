@@ -17,7 +17,7 @@ class App {
     -filterView : FilterView
     -mainMenuView : MainMenuView
     -studentMenuView : StudentMenuView
-    -ccStaffMenuView : CCStaffMenuView
+     -ccStaffMenuView : CCStaffMenuView
     -crMenuView : CRMenuView
     -dashboardStrategies : Map<Class<? extends User>, IUserDashboard>
     -initializeStrategies() : void
@@ -28,8 +28,13 @@ class App {
 
 class CCStaff {
     -staffDepartment : String
-    +CCStaff(String userID, String name, String password, String staffDepartment)
+    -role : String
+    -email : String
+    +CCStaff(String userID, String name, String role, String staffDepartment
+    String email, String password)
+    +getRole() : String
     +getStaffDepartment() : String
+    +getEmail() : String
     +displayDashboard(repository: Repository) : void
     +toCsvString() : String
 }
@@ -40,7 +45,8 @@ class CR {
     -position : String
     -approved : boolean
     -createdInternships : ArrayList<Internship>
-    +CR(String userID, String name, String password, String companyName, String department, String position)
+    +CR(String userID, String name, String companyName, String department,
+    String position, Boolean status, String Password)
     +getCompanyName() : String
     +getDepartment() : String
     +getPosition() : String
@@ -70,7 +76,10 @@ class Internship {
     -applications : ArrayList<InternshipApplication>
     -pending : ArrayList<InternshipApplication>
     -accepted : ArrayList<InternshipApplication>
-    +Internship(String title, String description, InternshipLevel level, String preferredMajor, LocalDate openDate, LocalDate closeDate, LocalDate startDate, LocalDate endDate, int monthlyPay, String companyName, CR representative, int slots)
+    +Internship(String title, String description, InternshipLevel level,
+    String preferredMajor, LocalDate openDate, LocalDate closeDate,
+    LocalDate startDate, LocalDate endDate, int monthlyPay, String companyName,
+    CR representative, int slots)
     +getTitle() : String
     +getDescription() : String
     +getLevel() : InternshipLevel
@@ -127,11 +136,14 @@ class InternshipApplication {
 class Student {
     -yearOfStudy : int
     -major : String
+    -email : String
     -applications : ArrayList<InternshipApplication>
     -acceptedInternship : Internship
-    +Student(String UserID, String Name, String Password, int yearOfStudy, String major)
+    +Student(String UserID, String Name, String major, int yearOfStudy,
+    String email, String major)
     +getYearOfStudy() : int
     +getMajor() : String
+    +getEmail() : String
     +getApplications() : ArrayList<InternshipApplication>
     +getAcceptedInternship() : Internship
     +setAcceptedInternship(Internship internship) : void
@@ -142,8 +154,8 @@ class Student {
 }
 
 abstract class User {
-    #Name : String
-    #Password : String
+    #name : String
+    #password : String
     #UserID : String
     #prefs : UserPreferences
     +User(String UserID, String Name, String Password)
