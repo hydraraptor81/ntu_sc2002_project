@@ -43,7 +43,7 @@ public class StudentDashboard implements IUserDashboard {
                 case 2 -> studentView.displayMyApplications(student);
                 case 3 -> studentView.displayApplyForInternshipForm(sc, student, studentService, repo);
                 case 4 -> studentView.displayWithdrawApplicationForm(sc, student, studentService, repo);
-                case 5 -> studentView.displayAcceptInternshipForm(sc, student); 
+                case 5 -> studentView.displayAcceptInternshipForm(sc, student, studentService); 
                 case 6 -> filterView.displayFilterMenu(sc, student.getPrefs());
                 case 7 -> authView.displayChangePasswordForm(sc, authService, student);
                 case 8 -> stayLoggedIn = false;

@@ -77,7 +77,7 @@ public class StudentView {
         }
 
         Internship selectedInternship = internships.get(choice - 1);
-        String result = student.applyForInternship(selectedInternship);
+        String result = studentService.applyForInternship(student,selectedInternship);
         System.out.println(result);
     }
 
@@ -103,7 +103,7 @@ public class StudentView {
         System.out.println(result);
     }
 
-    public void displayAcceptInternshipForm(Scanner sc, Student student) {
+    public void displayAcceptInternshipForm(Scanner sc, Student student, StudentService studentService) {
         System.out.println("--- Accept Internship Offer ---");
         displayMyApplications(student);
 
@@ -123,7 +123,7 @@ public class StudentView {
             return;
         }
 
-        boolean result = student.acceptInternship(appToAccept.getInternship());
+        boolean result = studentService.acceptInternship(student,appToAccept.getInternship());
         if (result) {
             System.out.println("Internship accepted successfully. All other applications have been withdrawn.");
         } else {
