@@ -42,6 +42,7 @@ public class App {
         while (true) {
             if (currentUser == null) {
                 int choice = mainMenuView.displayMenu(sc);
+                if (choice == -1) return;
                 switch (choice) {
                     case 1 -> currentUser = authView.displayLoginForm(sc, authService, repository);
                     case 2 -> authView.displayRegistrationForm(sc, authService, repository);
