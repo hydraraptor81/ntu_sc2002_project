@@ -83,6 +83,9 @@ public class Internship {
      * @return int
      */
     public int changeSlots(int newTotal) {
+        if (status == Status.APPROVED){
+            System.err.println("Cant change slots when Internship is already approved");
+        }
         this.totalSlots = Math.min(newTotal, maxSlots);
         int confirmed = accepted.size();
         this.availableSlots = Math.max(0, totalSlots - confirmed);

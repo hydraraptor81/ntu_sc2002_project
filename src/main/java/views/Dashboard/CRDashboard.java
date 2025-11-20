@@ -54,8 +54,9 @@ public class CRDashboard implements IUserDashboard {
                 case 3 -> crView.displayCreateInternshipForm(sc, crService, cr, repo);
                 case 4 -> crView.displayProcessApplicationsForm(sc, crService, cr, repo);
                 case 5 -> crView.displayToggleVisibilityForm(sc, crService, cr);
-                case 6 -> authView.displayChangePasswordForm(sc, authService, cr);
-                case 7 -> stayLoggedIn = false;
+                case 6 -> crView.displayChangeSlotsForm(sc, crService, cr);
+                case 7 -> authView.displayChangePasswordForm(sc, authService, cr);
+                case 8 -> stayLoggedIn = false;
             }
         }
     }

@@ -15,8 +15,9 @@ public class CRMenuView {
         System.out.println("3. Create New Internship");
         System.out.println("4. View/Process Applications for my Internships");
         System.out.println("5. Toggle Internship Visibility");
-        System.out.println("6. Change Password");
-        System.out.println("7. Logout");
-        return InputUtil.getValidatedChoice(sc, 1, 7);
+        System.out.println("6. Change Slots");
+        System.out.println("7. Change Password");
+        System.out.println("8. Logout");
+        return InputUtil.getValidatedChoice(sc, 1, 8);
     }
 }

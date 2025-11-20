@@ -230,7 +230,40 @@ public class CRView {
                             (selectedInternship.isVisible() ?
                             "Visible" : "Hidden"));
     }
+    /** 
+     * @param sc
+     * @param crService
+     * @param cr
+     */
+    public void displayChangeSlotsForm(Scanner sc,
+                                        CRService crService, CR cr) {
+        System.out.println("--- Change Internships Slots ---");
+        if (cr.getCreatedInternships().isEmpty()) {
+            System.out.println("You have not created any internships.");
+            return;
+        }
 
+        System.out.println("Select an internship to change slots:");
+        displayCreatedInternships(cr);
+        int choice = InputUtil.getValidatedChoice(sc, 1,
+        cr.getCreatedInternships().size());
+        if (choice == -1) return;
+
+        Internship selectedInternship = cr.getCreatedInternships()
+        .get(choice - 1);
+
+        if (selectedInternship.getStatus() == Status.APPROVED) {
+            System.out.println("Only UNAPPROVED internships can have " +
+            "their slots changed.");
+            return;
+        }
+        System.out.println("Current number of slots are: " + selectedInternship.getSlots());
+        int slots = InputUtil.getValidatedChoice(sc, 1,10);
+        if (slots == -1) return;
+        crService.changeSlots(selectedInternship,slots);
+        System.out.println("Changed Slots. New number of slots: " +
+                            (selectedInternship.getSlots()));
+    }
     /** 
      * @param sc
      * @return InternshipLevel
