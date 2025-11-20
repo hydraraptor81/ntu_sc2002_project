@@ -28,28 +28,77 @@ group View Created Internships
   activate view
   view --> dashboard : List of created internships
   deactivate view
-  CR -> dashboard : Select internship ID "Application ID"
+  CR -> dashboard : Select internship ID "Internship ID"
+end
+
+group Create Internship
+  CR -> dashboard : Select menu option 1
+  dashboard -> view : displayCreateInternshipForm(sc, service, CR, repo)
+  activate view
+  view -> service : createInternship(CR, title, description, level, majors, openDate, closeDate, startDate, endDate, pay, slots, repo)
+  activate service
+  service -> repo : Add new internship
+  activate repo
+  repo --> service : Internship created
+  deactivate repo
+  service --> view : Success message
+  deactivate service
+  view --> dashboard : "Internship created successfully"
+  deactivate view
+
+  alt Error Case
+    dashboard -> view : displayMessage("Invalid data provided")
+    activate view
+    view --> dashboard : "Failed to create internship"
+    deactivate view
+  end
+end
+
+group Toggle Visibility
+  dashboard -> view : displayToggleVisibilityForm(sc, service, CR)
+  activate view
+  view -> view : displayCreatedInternships(CR)
+  activate view
+  view --> view : List of internships
+  deactivate view
+  CR -> view : Select internship by ID
+  view -> service : toggleVisibility(selectedInternship)
+  activate service
+  service -> internship : setVisible(!isVisible)
+  activate internship
+  internship --> service : Visibility toggled
+  deactivate internship
+  service --> view : Success
+  deactivate service
+
+  alt Error Case
+    view -> service : toggleVisibility(invalidID)
+    activate service
+    service --> view : Error (Invalid ID)
+    deactivate service
+    view --> dashboard : "Invalid internship selection"
+  end
+
+  view --> dashboard : "Visibility updated"
+  deactivate view
 end
 
 group Fetch Pending Applications
-  dashboard -> view : displayApplication(internship)
+  dashboard -> view : displayApplications(internship)
   activate view
-  view -> service : getApplications
-  deactivate view
-  activate service
-  service -> repo : getInternship("Application ID")
-  activate repo
-  repo --> service : internship
-  deactivate repo
-  service -> internship : getPending()
+  view -> internship : getApplications()
   activate internship
-  internship --> service : [app1, app2, app3]
+  internship --> view : applications
   deactivate internship
-  service --> dashboard : pendingApplications
-  deactivate service
-  dashboard -> view : displayApplications(pendingApplications)
-  activate view
-  view --> dashboard : Displayed 3 pending applications
+  view -> internship : getPending()
+  activate internship
+  internship --> view : pending
+  deactivate internship
+  view -> internship : getAccepted()
+  activate internship
+  internship --> view : accepted
+  deactivate internship
+  view --> dashboard : Displayed applications
   deactivate view
 end
 
@@ -57,14 +106,27 @@ group Process Single Application
   CR -> dashboard : Select app "Student ID" + "APPROVE"
 
   alt Approve Application
-    dashboard -> service : approveApplication(internship, "Student ID")
+    dashboard -> view : displayProcessApplicationForm()
+    activate view
+    view -> service : approveApplication(internship, "Student ID")
+    deactivate view
     activate service
+
+    alt Pre-validation Failed
+      service --> dashboard : "No available slots"
+      deactivate service
+    end
+
     service -> internship : approve("Student ID")
     activate internship
 
     group Internal Processing
       internship -> internship : findApplication("Student ID")
       internship --> internship : app
+      internship -> internship : pending.remove(app)
+      internship -> internship : accepted.add(app)
+      internship -> internship : availableSlots--
+      internship -> internship : updateFilledStatus()
       internship -> app : setApplicationStatus(ACCEPTED)
       activate app
       app --> internship : Status updated
@@ -75,7 +137,6 @@ group Process Single Application
       activate student
       student --> internship : Accepted internship set
       deactivate student
-      internship -> internship : updateFilledStatus()
     end
 
     internship --> service : true
@@ -93,19 +154,34 @@ group Process Single Application
     activate service
     service -> internship : rejectPending("Student ID")
     activate internship
-    internship -> internship : findApplication("Student ID")
-    internship --> internship : app
-    internship -> app : setApplicationStatus(UNSUCCESSFUL)
-    activate app
-    app --> internship : Status updated
-    deactivate app
-    internship --> service : true
-    deactivate internship
-    service --> dashboard : Success
-    deactivate service
-    dashboard -> view : displayMessage("Application rejected")
+
+    alt Application Not Found
+      internship --> service : false
+      deactivate internship
+      service --> dashboard : "Application not found"
+      deactivate service
+    else Valid Application
+      internship -> internship : findApplication("Student ID")
+      internship --> internship : app
+      internship -> internship : pending.remove(app)
+      internship -> app : setApplicationStatus(UNSUCCESSFUL)
+      activate app
+      app --> internship : Status updated
+      deactivate app
+      internship --> service : true
+      deactivate internship
+      service --> dashboard : Success
+      deactivate service
+      dashboard -> view : displayMessage("Application rejected")
+      activate view
+      view --> dashboard : "Status updated successfully"
+      deactivate view
+    end
+
+  else Unsupported Action
+    dashboard -> view : displayMessage("Invalid action")
     activate view
-    view --> dashboard : "Status updated successfully"
+    view --> dashboard : "Please select APPROVE or REJECT"
     deactivate view
   end
 end
@@ -116,6 +192,15 @@ group Update System State
   repo -> repo : Persist internship/student changes
   repo --> dashboard : Data saved
   deactivate repo
+
+  alt Save Failed
+    repo --> dashboard : IOException
+    dashboard -> view : displayMessage("Warning: Data not saved")
+    activate view
+    view --> dashboard : "System state may be inconsistent"
+    deactivate view
+  end
+
   dashboard -> view : displayCreatedInternships(CR)
   activate view
   view --> dashboard : Updated internship status
