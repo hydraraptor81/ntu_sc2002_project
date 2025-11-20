@@ -6,6 +6,21 @@ import java.time.LocalDate;
 
 public class CRService {
 
+    /** 
+     * @param cr
+     * @param title
+     * @param description
+     * @param level
+     * @param preferredMajors
+     * @param openingDate
+     * @param closingDate
+     * @param startDate
+     * @param endDate
+     * @param monthlyPay
+     * @param slots
+     * @param repo
+     * @return String
+     */
     public String createInternship(CR cr, String title, String description,
                                 InternshipLevel level, String preferredMajors,
                                 LocalDate openingDate, LocalDate closingDate,
@@ -40,18 +55,33 @@ public class CRService {
         return "Internship created successfully and is pending approval.";
     }
 
+    /** 
+     * @param internship
+     * @param UserID
+     */
     public void approveApplication(Internship internship, String UserID) {
         internship.approve(UserID);
     }
 
+    /** 
+     * @param internship
+     * @param UserID
+     */
     public void rejectApplication(Internship internship, String UserID) {
         internship.reject(UserID);
     }
 
+    /** 
+     * @param internship
+     * @param newSlots
+     */
     public void changeSlots(Internship internship, int newSlots) {
         internship.changeSlots(newSlots);
     }
 
+    /** 
+     * @param internship
+     */
     public void toggleVisibility(Internship internship) {
         boolean visible = internship.isVisible();
         internship.setVisible(!visible);

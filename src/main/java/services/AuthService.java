@@ -6,6 +6,11 @@ import repo.Repository;
 
 public class AuthService {
 
+    /** 
+     * @param email
+     * @param repo
+     * @return boolean
+     */
     private boolean isEmailUnique(String email, Repository repo) {
         for (User user : repo.getUsers()) {
             if (user.getUserID().equalsIgnoreCase(email)) {
@@ -20,6 +25,16 @@ public class AuthService {
         return true;
     }
 
+    /** 
+     * @param repo
+     * @param email
+     * @param name
+     * @param password
+     * @param companyName
+     * @param department
+     * @param position
+     * @return String
+     */
     public String registerCR(Repository repo, String email, String name,
                              String password, String companyName,
                              String department, String position) {
@@ -35,6 +50,12 @@ public class AuthService {
         return "Registration Successful! Your account is pending approval.";
     }
 
+    /** 
+     * @param repo
+     * @param userID
+     * @param password
+     * @return User
+     */
     public User login(Repository repo, String userID, String password) {
         for (User user : repo.getUsers()) {
             if (user.getUserID().equalsIgnoreCase(userID)) {
@@ -48,6 +69,12 @@ public class AuthService {
         return null;
     }
 
+    /** 
+     * @param currentUser
+     * @param oldPassword
+     * @param newPassword
+     * @return String
+     */
     public String changePassword(User currentUser, String oldPassword,
     String newPassword) {
         if (currentUser.changePassword(oldPassword, newPassword)) {

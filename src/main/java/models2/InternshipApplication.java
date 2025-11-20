@@ -23,10 +23,16 @@ public class InternshipApplication {
     public boolean getWithdrawalRequested() { return withdrawalRequested; }
     public boolean isWithdrawalApproved() { return withdrawalApproved; }
     
+    /** 
+     * @param status
+     */
     public void setApplicationStatus(ApplicationStatus status){
         this.applicationStatus = status;
     }
     
+    /** 
+     * @param withdrawalRequested
+     */
     public void setWithdrawalRequested(boolean withdrawalRequested){
         this.withdrawalRequested = withdrawalRequested;
     }
@@ -63,6 +69,9 @@ public class InternshipApplication {
         this.withdrawalRequested = false;
     }
 
+    /** 
+     * @return String
+     */
     @Override
     public String toString() {
         return "Application{" +

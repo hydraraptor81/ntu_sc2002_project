@@ -68,6 +68,9 @@ public class Internship {
 
     public void setVisible(boolean visible) { this.isVisible = visible; }
 
+    /** 
+     * @param status
+     */
     public void setStatus(Status status) {
         this.status = status;
         if (status == Status.APPROVED) {
@@ -75,6 +78,10 @@ public class Internship {
         }
     }
 
+    /** 
+     * @param newTotal
+     * @return int
+     */
     public int changeSlots(int newTotal) {
         this.totalSlots = Math.min(newTotal, maxSlots);
         int confirmed = accepted.size();
@@ -87,10 +94,16 @@ public class Internship {
         return this.totalSlots;
     }
 
+    /** 
+     * @param app
+     */
     public void addApplication(InternshipApplication app) {
         applications.add(app);
     }
 
+    /** 
+     * @return boolean
+     */
     public boolean isOpenForApplications() {
         LocalDate now = LocalDate.now();
         return (status == Status.APPROVED) && isVisible &&
@@ -98,6 +111,9 @@ public class Internship {
                 now.isBefore(closeDate.plusDays(1));
     }
 
+    /** 
+     * @return boolean
+     */
     public boolean hasAvailableSlot() {
         return availableSlots > 0;
     }
@@ -108,6 +124,10 @@ public class Internship {
         }
     }
 
+    /** 
+     * @param UserId
+     * @return boolean
+     */
     public boolean approve(String UserId) {
         for (int i = 0; i < applications.size(); i++) {
             InternshipApplication application = applications.get(i);
@@ -124,6 +144,10 @@ public class Internship {
         return false;
     }
 
+    /** 
+     * @param UserId
+     * @return boolean
+     */
     public boolean accept(String UserId) {
         for (int i = 0; i < pending.size(); i++) {
             InternshipApplication application = pending.get(i);
@@ -138,6 +162,10 @@ public class Internship {
         return false;
     }
 
+    /** 
+     * @param UserId
+     * @return boolean
+     */
     public boolean rejectPending(String UserId) {
         for (int i = 0; i < pending.size(); i++) {
             InternshipApplication application = pending.get(i);
@@ -150,6 +178,10 @@ public class Internship {
         return false;
     }
 
+    /** 
+     * @param UserId
+     * @return boolean
+     */
     public boolean reject(String UserId) {
         for (int i = 0; i < applications.size(); i++) {
             InternshipApplication application = applications.get(i);
@@ -162,6 +194,9 @@ public class Internship {
         return false;
     }
 
+    /** 
+     * @return String
+     */
     @Override
     public String toString() {
         return "Internship{" +

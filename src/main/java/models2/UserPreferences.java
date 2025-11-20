@@ -32,6 +32,10 @@ public class UserPreferences {
         ascending = true;
     }
 
+    /** 
+     * @param internship
+     * @return boolean
+     */
     public boolean passesFilters(Internship internship) {
         if (internship == null) {
             return false;
@@ -112,6 +116,9 @@ public class UserPreferences {
         return true;
     }
 
+    /** 
+     * @return Comparator<Internship>
+     */
     public Comparator<Internship> getComparator() {
         if (sortBy == null) {
             sortBy = SortBy.TITLE;

@@ -10,6 +10,12 @@ import java.util.Scanner;
 
 public class CCStaffView {
 
+    /** 
+     * @param staff
+     * @param pendingReps
+     * @param pendingInternships
+     * @param pendingWithdrawals
+     */
     public void displayDashboard(CCStaff staff, int pendingReps,
     int pendingInternships, int pendingWithdrawals) {
         System.out.println("=== CC Staff Dashboard ===");
@@ -39,6 +45,9 @@ public class CCStaffView {
         System.out.println();
     }
 
+    /** 
+     * @param pendingReps
+     */
     public void displayPendingCompanyReps(ArrayList<CR> pendingReps) {
         if (pendingReps.isEmpty()) {
             System.out.println("No pending company representatives " +
@@ -53,6 +62,9 @@ public class CCStaffView {
         }
     }
 
+    /** 
+     * @param pendingInternships
+     */
     public void displayPendingInternships(ArrayList<Internship> pendingInternships) {
         if (pendingInternships.isEmpty()) {
             System.out.println("No pending internships for approval.");
@@ -66,6 +78,9 @@ public class CCStaffView {
         }
     }
 
+    /** 
+     * @param withdrawals
+     */
     public void displayPendingWithdrawals(ArrayList<InternshipApplication> withdrawals) {
         if (withdrawals.isEmpty()) {
             System.out.println("No pending withdrawal requests.");
@@ -80,10 +95,18 @@ public class CCStaffView {
         }
     }
 
+    /** 
+     * @param message
+     */
     public void displayMessage(String message) {
         System.out.println(message);
     }
 
+    /** 
+     * @param sc
+     * @param CCStaffServiceccStaffService
+     * @param repo
+     */
     public void displayApproveRepsForm(Scanner sc, CCStaffService
                                     ccStaffService, Repository repo) {
         System.out.println("--- Approve Company Representatives ---");
@@ -106,6 +129,11 @@ public class CCStaffView {
         System.out.println(result);
     }
 
+    /** 
+     * @param sc
+     * @param CCStaffServiceccStaffService
+     * @param repo
+     */
     public void displayApproveInternshipsForm(Scanner sc, CCStaffService
                                             ccStaffService, Repository repo) {
         System.out.println("--- Approve/Reject Internships ---");
@@ -142,6 +170,11 @@ public class CCStaffView {
         System.out.println(result);
     }
 
+    /** 
+     * @param sc
+     * @param CCStaffServiceccStaffService
+     * @param repo
+     */
     public void displayApproveWithdrawalsForm(Scanner sc, CCStaffService
                                         ccStaffService, Repository repo) {
         System.out.println("--- Approve/Reject Withdrawals ---");
@@ -175,6 +208,11 @@ public class CCStaffView {
         System.out.println(result);
     }
 
+    /** 
+     * @param ccStaffService
+     * @param repo
+     * @param prefs
+     */
     public void displayInternshipReportForm(CCStaffService ccStaffService,
                                     Repository repo, UserPreferences prefs) {
         System.out.println("--- Internship Report ---");
@@ -184,6 +222,9 @@ public class CCStaffView {
         System.out.println(report);
     }
 
+    /** 
+     * @param repo
+     */
     public void displayStudentList(Repository repo) {
         System.out.println("--- All Students ---");
         ArrayList<Student> students = repo.getStudents();
@@ -198,6 +239,9 @@ public class CCStaffView {
         }
     }
 
+    /** 
+     * @param repo
+     */
     public void displayCompanyRepList(Repository repo) {
         System.out.println("--- All Approved Company Reps ---");
         ArrayList<CR> reps = repo.getCompanyReps();

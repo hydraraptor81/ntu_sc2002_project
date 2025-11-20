@@ -10,6 +10,11 @@ import java.util.stream.Collectors;
 
 public class StudentService {
 
+    /** 
+     * @param repo
+     * @param prefs
+     * @return ArrayList<Internship>
+     */
     public ArrayList<Internship> getFilteredInternships(Repository repo,
     UserPreferences prefs) {
 
@@ -32,6 +37,11 @@ public class StudentService {
         return sortedList;
     }
 
+    /** 
+     * @param application
+     * @param repo
+     * @return String
+     */
     public String requestWithdrawal(InternshipApplication application,
     Repository repo) {
         if (application.getWithdrawalRequested()) {
@@ -51,6 +61,11 @@ public class StudentService {
         "A CC Staff will review it.";
     }
 
+    /** 
+     * @param student
+     * @param internship
+     * @return String
+     */
     public String applyForInternship(Student student, Internship internship) {
         if (student.getApplications().size() >= 3) {
             return "You have reached the cap of 3 internship applications. " +
@@ -87,6 +102,11 @@ public class StudentService {
         }
     }
 
+    /** 
+     * @param student
+     * @param internship
+     * @return boolean
+     */
     public boolean acceptInternship(Student student,Internship internship) {
         Internship acceptedInternship = student.getAcceptedInternship();
         ArrayList<InternshipApplication> applications = student.getApplications();

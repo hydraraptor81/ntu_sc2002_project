@@ -11,6 +11,9 @@ import java.util.Scanner;
 
 public class CRView {
 
+    /** 
+     * @param cr
+     */
     public void displayDashboard(CR cr) {
         System.out.println("=== Company Representative Dashboard ===");
         System.out.println("UserID: " + cr.getUserID() + " Company: " +
@@ -20,6 +23,9 @@ public class CRView {
         System.out.println();
     }
 
+    /** 
+     * @param cr
+     */
     public void displayCreatedInternships(CR cr) {
         if (cr.getCreatedInternships().isEmpty()) {
             System.out.println("No internships created yet.");
@@ -37,6 +43,9 @@ public class CRView {
         System.out.println();
     }
 
+    /** 
+     * @param internship
+     */
     public void displayApplications(Internship internship) {
         ArrayList<InternshipApplication> applications = internship.getApplications();
         ArrayList<InternshipApplication> pending = internship.getPending();
@@ -74,10 +83,19 @@ public class CRView {
         System.out.println();
     }
 
+    /** 
+     * @param message
+     */
     public void displayMessage(String message) {
         System.out.println(message);
     }
 
+    /** 
+     * @param sc
+     * @param crService
+     * @param cr
+     * @param repo
+     */
     public void displayCreateInternshipForm(Scanner sc, CRService crService,
                                             CR cr, Repository repo) {
         System.out.println("--- Create New Internship ---");
@@ -131,6 +149,12 @@ public class CRView {
         System.out.println(result);
     }
 
+    /** 
+     * @param sc
+     * @param crService
+     * @param cr
+     * @param repo
+     */
     public void displayProcessApplicationsForm(Scanner sc,
                                 CRService crService, CR cr, Repository repo) {
         System.out.println("--- Process Applications ---");
@@ -173,6 +197,11 @@ public class CRView {
         }
     }
 
+    /** 
+     * @param sc
+     * @param crService
+     * @param cr
+     */
     public void displayToggleVisibilityForm(Scanner sc,
                                         CRService crService, CR cr) {
         System.out.println("--- Toggle Internship Visibility ---");
@@ -202,6 +231,10 @@ public class CRView {
                             "Visible" : "Hidden"));
     }
 
+    /** 
+     * @param sc
+     * @return InternshipLevel
+     */
     private InternshipLevel selectInternshipLevel(Scanner sc) {
         System.out.println("Select Level:");
         System.out.println("1. BASIC");
@@ -217,6 +250,10 @@ public class CRView {
         };
     }
 
+    /** 
+     * @param sc
+     * @return String
+     */
     private String selectMajor(Scanner sc) {
         System.out.println("Select Preferred Major (1 only):");
         for (int i = 0; i < InputUtil.VALID_MAJORS.length; i++) {

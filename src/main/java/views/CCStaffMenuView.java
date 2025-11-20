@@ -4,6 +4,10 @@ import java.util.Scanner;
 import utils.InputUtil;
 
 public class CCStaffMenuView {
+    /** 
+     * @param sc
+     * @return int
+     */
     public int displayMenu(Scanner sc) {
         System.out.println("\n--- CC Staff Menu ---");
         System.out.println("1. Approve Company Representatives");

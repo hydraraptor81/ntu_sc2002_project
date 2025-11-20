@@ -5,6 +5,11 @@ import models2.*;
 
 public class handleRegistration {
     private static Repository repo;
+    /** 
+     * @param repository
+     * @param sc
+     * @return boolean
+     */
     public static boolean registerUser(Repository repository, Scanner sc) {
         repo = repository;
         System.out.println("=== Company Representative Registration ===");
@@ -44,6 +49,10 @@ public class handleRegistration {
         return true;
     }
 
+    /** 
+     * @param email
+     * @return boolean
+     */
     public static boolean isValidEmail(String email) {
         for (CR cr : repo.getCompanyReps()) {
             if (cr.getUserID().equalsIgnoreCase(email)) {

@@ -6,6 +6,12 @@ import java.util.Scanner;
 public final class InputUtil {
     private InputUtil() { }
 
+    /** 
+     * @param sc
+     * @param min
+     * @param max
+     * @return int
+     */
     public static int getValidatedChoice(Scanner sc, int min, int max) {
         int choice;
         while (true) {
@@ -29,6 +35,11 @@ public final class InputUtil {
         }
     }
 
+    /** 
+     * @param sc
+     * @param prompt
+     * @return int
+     */
     public static int getValidatedInt(Scanner sc, String prompt) {
         int value;
         while (true) {
@@ -52,6 +63,10 @@ public final class InputUtil {
         }
     }
 
+    /** 
+     * @param sc
+     * @return LocalDate
+     */
     public static LocalDate getValidatedDate(Scanner sc) {
         String datePattern = "\\d{4}-\\d{2}-\\d{2}";
         LocalDate date;
@@ -77,6 +92,10 @@ public final class InputUtil {
         }
     }
 
+    /** 
+     * @param sc
+     * @return String
+     */
     public static String getValidStudentID(Scanner sc) {
         String userId;
         String studentIdPattern = "[uU]\\d{7}[a-zA-Z]";

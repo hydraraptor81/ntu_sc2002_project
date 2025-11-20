@@ -29,6 +29,10 @@ public class CCStaffDashboard implements IUserDashboard {
         this.filterView = filterView;
     }
 
+    /** 
+     * @param user
+     * @param sc
+     */
     @Override
     public void runDashboard(User user, Scanner sc) {
 

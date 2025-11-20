@@ -10,6 +10,10 @@ import utils.InputUtil;
 
 public class FilterView {
 
+    /** 
+     * @param sc
+     * @param prefs
+     */
     public void displayFilterMenu(Scanner sc, UserPreferences prefs) {
         boolean keepFiltering = true;
         while (keepFiltering) {
@@ -48,6 +52,10 @@ public class FilterView {
         }
     }
 
+    /** 
+     * @param sc
+     * @param prefs
+     */
     private void setMajorFilter(Scanner sc, UserPreferences prefs) {
         System.out.println("Select Preferred Major:");
         for (int i = 0; i < InputUtil.VALID_MAJORS.length; i++) {
@@ -61,6 +69,10 @@ public class FilterView {
         System.out.println("Filter set to: " + major);
     }
 
+    /** 
+     * @param sc
+     * @param prefs
+     */
     private void setLevelFilter(Scanner sc, UserPreferences prefs) {
         System.out.println("Select Level:");
         System.out.println("1. BASIC");
@@ -79,6 +91,10 @@ public class FilterView {
         System.out.println("Filter set to: " + level);
     }
 
+    /** 
+     * @param sc
+     * @param prefs
+     */
     private void setStatusFilter(Scanner sc, UserPreferences prefs) {
         System.out.println("Select Status:");
         System.out.println("1. PENDING");
@@ -99,6 +115,10 @@ public class FilterView {
         System.out.println("Filter set to: " + status);
     }
 
+    /** 
+     * @param sc
+     * @param prefs
+     */
     private void setCompanyNameFilter(Scanner sc, UserPreferences prefs) {
         System.out.println("Enter Company Name to filter by:");
         String company = sc.nextLine().trim();
@@ -106,6 +126,10 @@ public class FilterView {
         System.out.println("Filter set to: " + company);
     }
 
+    /** 
+     * @param sc
+     * @param prefs
+     */
     private void setStartDateFrom(Scanner sc, UserPreferences prefs) {
         System.out.println("Enter Start Date From (YYYY-MM-DD):");
         LocalDate date = InputUtil.getValidatedDate(sc);
@@ -113,6 +137,10 @@ public class FilterView {
         if (date != null) System.out.println("Filter set.");
     }
 
+    /** 
+     * @param sc
+     * @param prefs
+     */
     private void setStartDateTo(Scanner sc, UserPreferences prefs) {
         System.out.println("Enter Start Date To (YYYY-MM-DD):");
         LocalDate date = InputUtil.getValidatedDate(sc);
@@ -120,6 +148,10 @@ public class FilterView {
         if (date != null) System.out.println("Filter set.");
     }
 
+    /** 
+     * @param sc
+     * @param prefs
+     */
     private void setEndDateFrom(Scanner sc, UserPreferences prefs) {
         System.out.println("Enter End Date From (YYYY-MM-DD):");
         LocalDate date = InputUtil.getValidatedDate(sc);
@@ -127,6 +159,10 @@ public class FilterView {
         if (date != null) System.out.println("Filter set.");
     }
 
+    /** 
+     * @param sc
+     * @param prefs
+     */
     private void setEndDateTo(Scanner sc, UserPreferences prefs) {
         System.out.println("Enter End Date To (YYYY-MM-DD):");
         LocalDate date = InputUtil.getValidatedDate(sc);
@@ -134,6 +170,10 @@ public class FilterView {
         if (date != null) System.out.println("Filter set.");
     }
 
+    /** 
+     * @param sc
+     * @param prefs
+     */
     private void setSortBy(Scanner sc, UserPreferences prefs) {
         System.out.println("Select Sort By:");
         System.out.println("1. Title");

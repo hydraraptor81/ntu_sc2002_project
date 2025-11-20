@@ -36,10 +36,17 @@ public class Student extends User implements ISaveable {
     public Internship getAcceptedInternship() { return acceptedInternship; }
     public void setAcceptedInternship(Internship internship) { acceptedInternship = internship; }
 
+    /** 
+     * @param userID
+     * @return boolean
+     */
     private boolean isValidStudentID(String userID) {
         return userID.matches("U\\d{7}[A-Za-z]");
     }
 
+    /** 
+     * @return String
+     */
     public String toCsvString() {
         return String.join(",",
             this.userID,
