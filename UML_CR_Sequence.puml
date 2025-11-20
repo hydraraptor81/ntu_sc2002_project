@@ -28,13 +28,16 @@ group View Created Internships
   activate view
   view --> dashboard : List of created internships
   deactivate view
-  CR -> dashboard : Select internship ID "INT-2024-001"
+  CR -> dashboard : Select internship ID "Application ID"
 end
 
 group Fetch Pending Applications
-  dashboard -> service : getApplicationsForInternship("INT-2024-001", repo)
+  dashboard -> view : displayApplication(internship)
+  activate view
+  view -> service : getApplications
+  deactivate view
   activate service
-  service -> repo : getInternship("INT-2024-001")
+  service -> repo : getInternship("Application ID")
   activate repo
   repo --> service : internship
   deactivate repo
@@ -51,16 +54,16 @@ group Fetch Pending Applications
 end
 
 group Process Single Application
-  CR -> dashboard : Select app "STU-1001" + "APPROVE"
+  CR -> dashboard : Select app "Student ID" + "APPROVE"
 
   alt Approve Application
-    dashboard -> service : approveApplication(internship, "STU-1001")
+    dashboard -> service : approveApplication(internship, "Student ID")
     activate service
-    service -> internship : approve("STU-1001")
+    service -> internship : approve("Student ID")
     activate internship
 
     group Internal Processing
-      internship -> internship : findApplication("STU-1001")
+      internship -> internship : findApplication("Student ID")
       internship --> internship : app
       internship -> app : setApplicationStatus(ACCEPTED)
       activate app
@@ -85,12 +88,12 @@ group Process Single Application
     deactivate view
 
   else Reject Application
-    CR -> dashboard : Select app "STU-1002" + "REJECT"
-    dashboard -> service : rejectApplication(internship, "STU-1002")
+    CR -> dashboard : Select app "Student ID" + "REJECT"
+    dashboard -> service : rejectApplication(internship, "Student ID")
     activate service
-    service -> internship : rejectPending("STU-1002")
+    service -> internship : rejectPending("Student ID")
     activate internship
-    internship -> internship : findApplication("STU-1002")
+    internship -> internship : findApplication("Student ID")
     internship --> internship : app
     internship -> app : setApplicationStatus(UNSUCCESSFUL)
     activate app
