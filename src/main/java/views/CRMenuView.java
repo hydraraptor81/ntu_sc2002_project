@@ -4,6 +4,10 @@ import java.util.Scanner;
 import utils.InputUtil;
 
 public class CRMenuView {
+    /** 
+     * @param sc
+     * @return int
+     */
     public int displayMenu(Scanner sc) {
         System.out.println("\n--- Company Representative Menu ---");
         System.out.println("1. View My Created Internships");

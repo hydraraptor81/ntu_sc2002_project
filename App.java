@@ -34,6 +34,9 @@ public class App {
 
     private static Map<Class<? extends User>, IUserDashboard> dashboardStrategies = new HashMap<>();
 
+    /** 
+     * @param args
+     */
     public static void main(String[] args) {
         loadData();
         initializeStrategies();

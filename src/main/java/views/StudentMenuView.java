@@ -4,6 +4,10 @@ import java.util.Scanner;
 import utils.InputUtil;
 
 public class StudentMenuView {
+    /** 
+     * @param sc
+     * @return int
+     */
     public int displayMenu(Scanner sc) {
         System.out.println("\n--- Student Menu ---");
         System.out.println("1. View All Internships");

@@ -17,10 +17,17 @@ public abstract class User {
     public String getPassword() {return password;} 
     public UserPreferences getPrefs() {return this.prefs;}
 
+    /** 
+     * @param Name
+     */
     public void updateName(String Name) {
         this.name = Name;
     }
 
+    /** 
+     * @param Password
+     * @return boolean
+     */
     public boolean login(String Password){
         return this.password.equals(Password);
     }
@@ -28,6 +35,11 @@ public abstract class User {
     public void logout(){
     };
 
+    /** 
+     * @param oldPassword
+     * @param newPassword
+     * @return boolean
+     */
     public boolean changePassword(String oldPassword, String newPassword){
         if(this.password.equals(oldPassword)){
             this.password = newPassword;

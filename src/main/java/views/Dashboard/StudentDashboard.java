@@ -29,6 +29,10 @@ public class StudentDashboard implements IUserDashboard {
         this.filterView = filterView;
     }
 
+    /** 
+     * @param user
+     * @param sc
+     */
     public void runDashboard(User user, Scanner sc) {
 
         Student student = (Student) user;

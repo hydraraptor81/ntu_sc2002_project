@@ -8,6 +8,11 @@ import java.util.stream.Collectors;
 
 public class CCStaffService {
 
+    /** 
+     * @param rep
+     * @param repo
+     * @return String
+     */
     public String approveCompanyRep(CR rep, Repository repo) {
         if (rep == null) {
             return "Invalid company representative";
@@ -22,6 +27,11 @@ public class CCStaffService {
         "or was already approved";
     }
 
+    /** 
+     * @param internship
+     * @param repo
+     * @return String
+     */
     public String approveInternshipOpportunity(Internship internship,
     Repository repo) {
         if (internship == null) {
@@ -38,6 +48,11 @@ public class CCStaffService {
         "or was already approved";
     }
 
+    /** 
+     * @param internship
+     * @param repo
+     * @return String
+     */
     public String rejectInternshipOpportunity(Internship internship,
     Repository repo) {
         if (internship == null) {
@@ -52,6 +67,11 @@ public class CCStaffService {
         return "Internship opportunity was not in the pending list";
     }
 
+    /** 
+     * @param application
+     * @param repo
+     * @return String
+     */
     public String approveWithdrawal(InternshipApplication application,
     Repository repo) {
         if (application == null) {
@@ -68,6 +88,11 @@ public class CCStaffService {
         return "Application was not in the pending withdrawal list";
     }
 
+    /** 
+     * @param application
+     * @param repo
+     * @return String
+     */
     public String rejectWithdrawal(InternshipApplication application,
     Repository repo) {
         if (application == null) {
@@ -81,6 +106,11 @@ public class CCStaffService {
         return "Application was not in the pending withdrawal list";
     }
 
+    /** 
+     * @param repo
+     * @param prefs
+     * @return ArrayList<Internship>
+     */
     public ArrayList<Internship> getFilteredInternships(Repository repo,
     UserPreferences prefs) {
         ArrayList<Internship> allInternships = new ArrayList<>();
@@ -100,6 +130,10 @@ public class CCStaffService {
                 .collect(Collectors.toCollection(ArrayList::new));
     }
 
+    /** 
+     * @param internships
+     * @return String
+     */
     public String generateReport(ArrayList<Internship> internships) {
         if (internships == null || internships.isEmpty()) {
             return "No internships to report.";

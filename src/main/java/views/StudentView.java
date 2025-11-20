@@ -13,6 +13,9 @@ import java.util.Scanner;
 
 public class StudentView {
 
+    /** 
+     * @param student
+     */
     public void displayDashboard(Student student) {
         System.out.println("=== Student Dashboard ===");
         System.out.println("UserID: " + student.getUserID() + " Major: " +
@@ -29,6 +32,9 @@ public class StudentView {
         System.out.println();
     }
 
+    /** 
+     * @param student
+     */
     public void displayMyApplications(Student student) {
         if (student.getApplications().isEmpty()) {
             System.out.println("No applications found.");
@@ -41,6 +47,9 @@ public class StudentView {
         System.out.println();
     }
 
+    /** 
+     * @param filteredInternships
+     */
     public void displayInternshipList(ArrayList<Internship> filteredInternships) {
         if (filteredInternships.isEmpty()) {
             System.out.println("No internships found matching your filters.");
@@ -60,6 +69,12 @@ public class StudentView {
         System.out.println();
     }
 
+    /** 
+     * @param sc
+     * @param student
+     * @param studentService
+     * @param repo
+     */
     public void displayApplyForInternshipForm(Scanner sc, Student student,
     StudentService studentService, Repository repo) {
         System.out.println("--- Apply for Internship ---");
@@ -83,6 +98,12 @@ public class StudentView {
         System.out.println(result);
     }
 
+    /** 
+     * @param sc
+     * @param student
+     * @param studentService
+     * @param repo
+     */
     public void displayWithdrawApplicationForm(Scanner sc, Student student,
                             StudentService studentService, Repository repo) {
         System.out.println("--- Withdraw Application ---");
@@ -108,6 +129,11 @@ public class StudentView {
         System.out.println(result);
     }
 
+    /** 
+     * @param sc
+     * @param student
+     * @param studentService
+     */
     public void displayAcceptInternshipForm(Scanner sc, Student student,
                                         StudentService studentService) {
         System.out.println("--- Accept Internship Offer ---");

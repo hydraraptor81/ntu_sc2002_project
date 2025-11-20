@@ -18,10 +18,16 @@ public class Repository {
     private ArrayList<Internship> internships = new ArrayList<>();
     private ArrayList<InternshipApplication> withdrawals = new ArrayList<>();
 
+    /** 
+     * @return ArrayList<User>
+     */
     public ArrayList<User> getUsers() {
         return users;
     }
 
+    /** 
+     * @return ArrayList<Student>
+     */
     public ArrayList<Student> getStudents() {
         return users.stream()
                 .filter(user -> user instanceof Student)
@@ -29,6 +35,9 @@ public class Repository {
                 .collect(Collectors.toCollection(ArrayList::new));
     }
 
+    /** 
+     * @return ArrayList<CCStaff>
+     */
     public ArrayList<CCStaff> getStaff() {
         return users.stream()
                 .filter(user -> user instanceof CCStaff)
@@ -36,6 +45,9 @@ public class Repository {
                 .collect(Collectors.toCollection(ArrayList::new));
     }
 
+    /** 
+     * @return ArrayList<CR>
+     */
     public ArrayList<CR> getCompanyReps() {
         return users.stream()
                 .filter(user -> user instanceof CR)
@@ -48,6 +60,10 @@ public class Repository {
     public ArrayList<Internship> getInternships() { return internships; }
     public ArrayList<InternshipApplication> getWithdrawals() { return withdrawals; }
 
+    /** 
+     * @param filePath
+     * @return ArrayList<ArrayList<String>>
+     */
     public ArrayList<ArrayList<String>> openFile(String filePath){
         ArrayList<ArrayList<String>> data = new ArrayList<>();
         try (Scanner scanner = new Scanner(new File(filePath))) {
@@ -64,6 +80,9 @@ public class Repository {
         return data;
     }
 
+    /** 
+     * @param filePath
+     */
     public void loadCCStaff(String filePath){
         ArrayList<ArrayList<String>> data = openFile(filePath);
         boolean isFirstLine = true;
@@ -90,6 +109,9 @@ public class Repository {
         }
     }
 
+    /** 
+     * @param filePath
+     */
     public void loadStudents(String filePath){
         ArrayList<ArrayList<String>> data = openFile(filePath);
         boolean isFirstLine = true;
@@ -117,6 +139,9 @@ public class Repository {
         }
     }
 
+    /** 
+     * @param filePath
+     */
     public void loadCR(String filePath){
         ArrayList<ArrayList<String>> data = openFile(filePath);
         boolean isFirstLine = true;
@@ -149,6 +174,11 @@ public class Repository {
         }
     }
 
+    /** 
+     * @param studentsPath
+     * @param staffPath
+     * @param crPath
+     */
     public void saveData(String studentsPath, String staffPath, String crPath) {
         saveToFile(studentsPath, Student.class,
         "StudentID,Name,Major,Year,Email,Password");
@@ -158,6 +188,11 @@ public class Repository {
         "CompanyRepID,Name,CompanyName,Department,Position,Email,Status,Password");
     }
 
+    /** 
+     * @param filePath
+     * @param type
+     * @param header
+     */
     private <T extends User & ISaveable> void saveToFile(String filePath,
     Class<T> type, String header) {
         try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {

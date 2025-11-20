@@ -7,6 +7,12 @@ import models2.User;
 
 public class AuthView {
 
+    /** 
+     * @param sc
+     * @param authService
+     * @param repo
+     * @return User
+     */
     public User displayLoginForm(Scanner sc, AuthService authService, Repository repo) {
         System.out.println("=== Login ===");
         System.out.println("Enter UserID (Email):");
@@ -27,6 +33,11 @@ public class AuthView {
         }
     }
 
+    /** 
+     * @param sc
+     * @param authService
+     * @param repo
+     */
     public void displayRegistrationForm(Scanner sc, AuthService authService,
                                         Repository repo) {
         System.out.println("=== Company Representative Registration ===");
@@ -65,6 +76,11 @@ public class AuthView {
         System.out.println(message);
     }
 
+    /** 
+     * @param sc
+     * @param authService
+     * @param currentUser
+     */
     public void displayChangePasswordForm(Scanner sc, AuthService authService,
                                         User currentUser) {
         System.out.println("=== Change Password ===");

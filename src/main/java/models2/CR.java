@@ -23,11 +23,17 @@ public class CR extends User implements ISaveable {
     public String getDepartment() { return department; }
     public String getPosition() { return position; }
     public boolean isApproved() { return approved; }
+    /** 
+     * @return ArrayList<Internship>
+     */
     public ArrayList<Internship> getCreatedInternships() {
         return createdInternships;
     }
     public void setApproved(boolean approved) { this.approved = approved; }
 
+    /** 
+     * @return String
+     */
     public String toCsvString() {
         return String.join(",",
             this.userID,

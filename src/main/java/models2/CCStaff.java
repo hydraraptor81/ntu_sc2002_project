@@ -20,6 +20,9 @@ public class CCStaff extends User implements ISaveable {
     public String getEmail() { return email;}
 
 
+    /** 
+     * @param repository
+     */
     public void displayDashboard(Repository repository) {
         int pendingReps = repository.getPendingCompanyReps().size();
         int pendingInternships = repository.getPendingInternships().size();
@@ -52,6 +55,9 @@ public class CCStaff extends User implements ISaveable {
         System.out.println();
     }
 
+    /** 
+     * @return String
+     */
     public String toCsvString() {
         return String.join(",",
             this.userID,
